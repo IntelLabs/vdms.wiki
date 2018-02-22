@@ -14,7 +14,7 @@ Time and blob are special properties
 that can be difficult to specify due to their representation as strings.
 So we have the following way to help applications call them out:
 
-    "key3" : {"_date", "Sat Nov 1 18:59:24 PDT 1930"}
+    "key3": {"_date", "Sat Nov 1 18:59:24 PDT 1930"}
     "key4": {"_blob", "ajhgjkfdhsghfdkjgdf"}
 
 #### Example

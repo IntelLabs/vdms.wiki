@@ -21,6 +21,19 @@
   * sudo make install
   * sudo ldconfg
 
+* gtest ([Google Test](https://github.com/google/googletest)), used for the unit tests included in the test folder.
+
+    sudo apt-get install cmake
+    sudo apt-get install libgtest-dev
+
+    // Unfortunately this doesn't actually install gtest; you need to do the
+    // following steps to get it to work correctly:
+
+    cd /usr/src/gtest/
+    sudo cmake CMakeLists.txt
+    sudo make
+    sudo cp *.a /usr/lib
+
 * valijson
   * git clone https://github.com/tristanpenman/valijson.git
   * cd valijson
