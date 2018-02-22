@@ -13,7 +13,7 @@
 
 ## External Libraries
 
-#### protobuf
+### protobuf
 
 Google protobufs are used for serialize/deserialize messages. Default install location is /usr/local.
 
@@ -25,7 +25,7 @@ Google protobufs are used for serialize/deserialize messages. Default install lo
     sudo make install
     sudo ldconfg
 
-#### gtest ([Google Test](https://github.com/google/googletest))
+### gtest ([Google Test](https://github.com/google/googletest))
 
 Used for the unit tests included in the test folder.
 
@@ -40,7 +40,7 @@ following steps to get it to work correctly:
     sudo make
     sudo cp *.a /usr/lib
 
-#### valijson
+### valijson
 
 This is a headers-only library, no compilation/installation necessary
 
@@ -48,12 +48,12 @@ This is a headers-only library, no compilation/installation necessary
     cd valijson
     cp include/* /usr/local/include
 
-#### Persistent Memory Graph Database (PMGD)
+### Persistent Memory Graph Database (PMGD)
 
 * Download version 1.0.0 from: https://github.com/IntelLabs/pmgd/releases
 * Follow installation instructions
 
-#### Visual Compute Library
+### Visual Compute Library
 
 * Download version 0.1.0 from: https://github.com/IntelLabs/vcl/releases
 * Follow installation instructions
