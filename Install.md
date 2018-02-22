@@ -12,16 +12,21 @@
     sudo apt-get install mpich
 
 ## External Libraries
-* protobuf (default install location is /usr/local)
-  * git clone https://github.com/google/protobuf.git
-  * cd protobuf/
-  * ./autogen.sh
-  * ./configure
-  * make && make check
-  * sudo make install
-  * sudo ldconfg
 
-* gtest ([Google Test](https://github.com/google/googletest)), used for the unit tests included in the test folder.
+#### protobuf
+
+    // (default install location is /usr/local)
+    git clone https://github.com/google/protobuf.git
+    cd protobuf/
+    ./autogen.sh
+    ./configure
+    make && make check
+    sudo make install
+    sudo ldconfg
+
+#### gtest ([Google Test](https://github.com/google/googletest))
+
+    // Used for the unit tests included in the test folder.
 
     sudo apt-get install cmake
     sudo apt-get install libgtest-dev
@@ -34,19 +39,19 @@
     sudo make
     sudo cp *.a /usr/lib
 
-* valijson
-  * git clone https://github.com/tristanpenman/valijson.git
-  * cd valijson
-  * cp include/* /usr/local/include
-  * This is a headers-only library, no compilation/installation necessary
+#### valijson
+    git clone https://github.com/tristanpenman/valijson.git
+    cd valijson
+    cp include/* /usr/local/include
+    This is a headers-only library, no compilation/installation necessary
 
-* Persistent Memory Graph Database (PMGD)
-  * Download version 1.0.0 from: https://github.com/IntelLabs/pmgd/releases
-  * Follow installation instructions
+#### Persistent Memory Graph Database (PMGD)
+    Download version 1.0.0 from: https://github.com/IntelLabs/pmgd/releases
+    Follow installation instructions
 
-* Visual Compute Library
-  * Download version 0.1.0 from: https://github.com/IntelLabs/vcl/releases
-  * Follow installation instructions
+#### Visual Compute Library
+    Download version 0.1.0 from: https://github.com/IntelLabs/vcl/releases
+    Follow installation instructions
 
 ## Requirement for Python Client
 
