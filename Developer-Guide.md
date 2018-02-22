@@ -45,36 +45,69 @@ Make sure all the tests passes, if not, please fix the code, or the failing test
 Make sure that when running the tests, nothing else is printed on the screen other than gtest information.
 After running, all you should see on screen is something like:
 
-    user@machine:~/vcs/vdms/tests$ sh run_tests.sh
-
-    [==========] Running 10 tests from 2 test cases.
+    user@machine:~/vdms/tests$ sh run_tests.sh
+    scons: Reading SConscript files ...
+    scons: done reading SConscript files.
+    scons: Building targets ...
+    scons: `.' is up to date.
+    scons: done building targets.
+    [==========] Running 16 tests from 3 test cases.
     [----------] Global test environment set-up.
-    [----------] 9 tests from PMGDQueryHandler
+    [----------] 13 tests from PMGDQueryHandler
     [ RUN      ] PMGDQueryHandler.addTest
-    [       OK ] PMGDQueryHandler.addTest (6 ms)
+    [       OK ] PMGDQueryHandler.addTest (2 ms)
     [ RUN      ] PMGDQueryHandler.queryTestList
-    [       OK ] PMGDQueryHandler.queryTestList (0 ms)
+    [       OK ] PMGDQueryHandler.queryTestList (1 ms)
     [ RUN      ] PMGDQueryHandler.queryTestAverage
-    [       OK ] PMGDQueryHandler.queryTestAverage (1 ms)
+    [       OK ] PMGDQueryHandler.queryTestAverage (0 ms)
     [ RUN      ] PMGDQueryHandler.queryTestUnique
-    [       OK ] PMGDQueryHandler.queryTestUnique (0 ms)
+    [       OK ] PMGDQueryHandler.queryTestUnique (1 ms)
     [ RUN      ] PMGDQueryHandler.queryNeighborTestList
     [       OK ] PMGDQueryHandler.queryNeighborTestList (1 ms)
     [ RUN      ] PMGDQueryHandler.queryConditionalNeighborTestList
     [       OK ] PMGDQueryHandler.queryConditionalNeighborTestList (0 ms)
     [ RUN      ] PMGDQueryHandler.queryNeighborTestSum
-    [       OK ] PMGDQueryHandler.queryNeighborTestSum (0 ms)
+    [       OK ] PMGDQueryHandler.queryNeighborTestSum (1 ms)
     [ RUN      ] PMGDQueryHandler.addConstrainedTest
-    [       OK ] PMGDQueryHandler.addConstrainedTest (1 ms)
+    [       OK ] PMGDQueryHandler.addConstrainedTest (38 ms)
     [ RUN      ] PMGDQueryHandler.queryNeighborLinksTestList
-    [       OK ] PMGDQueryHandler.queryNeighborLinksTestList (0 ms)
-    [----------] 9 tests from PMGDQueryHandler (9 ms total)
+    [       OK ] PMGDQueryHandler.queryNeighborLinksTestList (1 ms)
+    [ RUN      ] PMGDQueryHandler.queryNeighborLinksReuseTestList
+    [       OK ] PMGDQueryHandler.queryNeighborLinksReuseTestList (0 ms)
+    [ RUN      ] PMGDQueryHandler.querySortedNeighborLinksReuseTestList
+    [       OK ] PMGDQueryHandler.querySortedNeighborLinksReuseTestList (1 ms)
+    [ RUN      ] PMGDQueryHandler.queryTestListLimit
+    [       OK ] PMGDQueryHandler.queryTestListLimit (0 ms)
+    [ RUN      ] PMGDQueryHandler.queryTestSortedLimitedAverage
+    [       OK ] PMGDQueryHandler.queryTestSortedLimitedAverage (1 ms)
+    [----------] 13 tests from PMGDQueryHandler (47 ms total)
+
+    [----------] 2 tests from AddImage
+    [ RUN      ] AddImage.simpleAdd
+    [       OK ] AddImage.simpleAdd (17 ms)
+    [ RUN      ] AddImage.simpleAddx10
+    [       OK ] AddImage.simpleAddx10 (23 ms)
+    [----------] 2 tests from AddImage (40 ms total)
 
     [----------] 1 test from QueryHandler
-    [ RUN      ] QueryHandler.addTest
-    [       OK ] QueryHandler.addTest (7 ms)
-    [----------] 1 test from QueryHandler (7 ms total)
+    [ RUN      ] QueryHandler.AddAndFind
+    [       OK ] QueryHandler.AddAndFind (52 ms)
+    [----------] 1 test from QueryHandler (52 ms total)
 
     [----------] Global test environment tear-down
-    [==========] 10 tests from 2 test cases ran. (16 ms total)
-    [  PASSED  ] 10 tests.
+    [==========] 16 tests from 3 test cases ran. (139 ms total)
+    [  PASSED  ] 16 tests.
+    Running python tests...
+    test_addImage (__main__.TestAddImage) ... ok
+    test_addImageWithLink (__main__.TestAddImage) ... ok
+    test_findEntityImage (__main__.TestAddImage) ... ok
+    test_findImage (__main__.TestAddImage) ... ok
+    test_findImage_multiple_res (__main__.TestAddImage) ... ok
+    test_addEntityWithLink (__main__.TestMultiClient) ... ok
+    test_addFindEntity (__main__.TestMultiClient) ... ok
+    test_runMultipleAdds (__main__.TestMultiClient) ... ok
+
+    ----------------------------------------------------------------------
+    Ran 8 tests in 1.751s
+
+    OK
