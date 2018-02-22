@@ -15,7 +15,8 @@
 
 #### protobuf
 
-    // (default install location is /usr/local)
+Google protobufs are used for serialize/deserialize messages. Default install location is /usr/local.
+
     git clone https://github.com/google/protobuf.git
     cd protobuf/
     ./autogen.sh
@@ -26,13 +27,13 @@
 
 #### gtest ([Google Test](https://github.com/google/googletest))
 
-    // Used for the unit tests included in the test folder.
+Used for the unit tests included in the test folder.
 
     sudo apt-get install cmake
     sudo apt-get install libgtest-dev
 
-    // Unfortunately this doesn't actually install gtest; you need to do the
-    // following steps to get it to work correctly:
+Unfortunately this doesn't actually install gtest; you need to do the
+following steps to get it to work correctly:
 
     cd /usr/src/gtest/
     sudo cmake CMakeLists.txt
@@ -40,18 +41,22 @@
     sudo cp *.a /usr/lib
 
 #### valijson
+
+This is a headers-only library, no compilation/installation necessary
+
     git clone https://github.com/tristanpenman/valijson.git
     cd valijson
     cp include/* /usr/local/include
-    This is a headers-only library, no compilation/installation necessary
 
 #### Persistent Memory Graph Database (PMGD)
-    Download version 1.0.0 from: https://github.com/IntelLabs/pmgd/releases
-    Follow installation instructions
+
+* Download version 1.0.0 from: https://github.com/IntelLabs/pmgd/releases
+* Follow installation instructions
 
 #### Visual Compute Library
-    Download version 0.1.0 from: https://github.com/IntelLabs/vcl/releases
-    Follow installation instructions
+
+* Download version 0.1.0 from: https://github.com/IntelLabs/vcl/releases
+* Follow installation instructions
 
 ## Requirement for Python Client
 
