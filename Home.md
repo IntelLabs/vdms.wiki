@@ -1,16 +1,22 @@
 # VDMS: Your Favourite Visual Data Management System
 
-VDMS is a tiered storage system design to enable storing and
-processing of large scale visual data.
-We use an in-persistent-memory graph database developed in
-our team called Persisten Memory Graph Database (PMGD) as the metadata tier
-and we are exploring the use of TileDB and other formats for
-images, visual descriptors, and videos as part of our Visual Compute
-Library (VCL). This project aims to research the use of a scalable multi-node
-graph based metadata store as part of a hierarchical storage framework
-specifically aimed at processing visual data, and also it includes an
-investigation into the right hardware and software optimizations to store and
-efficiently access large scale (pre-processed) visual data.
+VDMS is a storage solution for efficient access of big-”visual”-data that aims
+to achieve cloud scale by searching for relevant visual data via visual
+metadata stored as a graph and enabling machine friendly enhancements to
+visual data for faster access.  We use an in-persistent-memory graph database
+developed in our team called Persistent Memory Graph Database (PMGD) as the
+metadata tier and we are exploring the use of an array data manager, TileDB
+and other formats for images, visual descriptors, and videos as part of our
+Visual Compute Library (VCL). VDMS is run as a server listening for client
+requests and we provide client side bindings to enable communication between (
+python, C++) applications and the server. Hence, it also has a Request Server
+component defined to implement the VDMS API, handle concurrent client
+requests, and coordinate the request execution across its metadata and data
+components to return unified responses. This project aims to research the use
+of a scalable multi-node graph based metadata store as part of a hierarchical
+storage framework specifically aimed at processing visual data, and also it
+includes an investigation into the right hardware and software optimizations
+to store and efficiently access large scale (pre-processed) visual data.
 
 ## Motivation
 
