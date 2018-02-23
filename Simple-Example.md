@@ -19,7 +19,7 @@ Now, let's add some metadata about the place of the hiking.
 ```python
     props = {}
     props["place"] = "Mt Rainier"
-    props["id"] = 04543
+    props["id"] = 4543
     props["type"] = "Volcano"
 
     addEntity = {}
@@ -89,7 +89,7 @@ query = {
              "class": "Hike",
              "_ref": 3,
              "constraints": {
-                 "id": ["==", 04543]
+                 "id": ["==", 4543]
              }
           }
        }
@@ -148,7 +148,7 @@ The query sent will be:
                 "_ref": 3,
                 "class": "Hike",
                 "constraints": {
-                    "id": [ "==", 04543 ]
+                    "id": [ "==", 4543 ]
                 }
             }
         },
