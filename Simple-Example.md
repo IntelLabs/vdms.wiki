@@ -7,6 +7,7 @@ We will use the Python Client module to connect to VDMS and send queries.
 
 Let's start by connectin to VDMS.
 
+    python
     import vdms
 
     db = vdms.VDMS()
@@ -175,6 +176,7 @@ The query sent will be:
 
 Now let's print the response we get from VDMS
 
+    python
     response = json.loads(response)
 
     print "VDMS Response:"
