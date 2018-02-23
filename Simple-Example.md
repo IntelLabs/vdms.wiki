@@ -81,6 +81,9 @@ This will print:
 
 Alright! This means that the server added that entity successfully. Now lets
 add two people and connect them to this hike.
+For this, we will use the [FindEntity](FindEntity) command (to get a reference
+to the "Hike" entity we added), and the [link](Block-link) block inside
+the [AddEntity](AddEntity) (for adding a "Person") to define the connection.
 
 ```python
 # As an example, we build the FindEntity command directly
