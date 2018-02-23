@@ -3,12 +3,15 @@
 ## Tutorials
 
 [Simple Example](Simple-Example)
+
 [Images Example](Images-Example)
 
 
 ## API (v1.0.0)
 [Description](API-Description)
+
 [Schema Definition](Schema)
+
 [Keywords](Keywords)
 
 Basic Building Blocks
