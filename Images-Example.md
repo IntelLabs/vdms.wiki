@@ -89,7 +89,7 @@ all_queries.append(query)
 print "Query Sent:"
 vdms.aux_print_json(all_queries)
 
-response, res_arr = db.query(all_queries, blob_arr)
+response, res_arr = db.query(all_queries, [blob_arr])
 ```
 
 We should see:
@@ -155,3 +155,4 @@ vdms.aux_print_json(response)
             }
         ]
 
+Awesome! we have our first image and its metadata pushed to VDMS.
