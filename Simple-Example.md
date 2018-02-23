@@ -17,46 +17,46 @@ db.connect("localhost") // Will connecto to localhost on port 55555
 Now, let's add some metadata about the place of the hiking.
 
 ```python
-    props = {}
-    props["place"] = "Mt Rainier"
-    props["id"] = 4543
-    props["type"] = "Volcano"
+props = {}
+props["place"] = "Mt Rainier"
+props["id"] = 4543
+props["type"] = "Volcano"
 
-    addEntity = {}
-    addEntity["properties"] = props
-    addEntity["class"] = "Hike"
+addEntity = {}
+addEntity["properties"] = props
+addEntity["class"] = "Hike"
 ```
 
 Finally, lets create a query and send it to VDMS.
 
 ```python
-    query = {}
-    query["AddEntity"] = addEntity
+query = {}
+query["AddEntity"] = addEntity
 
-    all_queries = []
-    all_queries.append(query)
+all_queries = []
+all_queries.append(query)
 
-    print "Query Sent: "
-    vdms.aux_print_json(all_queries)
+print "Query Sent: "
+vdms.aux_print_json(all_queries)
 
-    response, res_arr = db.query(all_queries)
+response, res_arr = db.query(all_queries)
 ```
 
 This will print:
 
-    Query Sent:
-    [
-        {
-            "AddEntity": {
-                "properties": {
-                    "type": "Volcano",
-                    "place": "Mt Rainier",
-                    "id": 2403
-                },
-                "class": "Hike"
+        Query Sent:
+        [
+            {
+                "AddEntity": {
+                    "properties": {
+                        "type": "Volcano",
+                        "place": "Mt Rainier",
+                        "id": 2403
+                    },
+                    "class": "Hike"
+                }
             }
-        }
-    ]
+        ]
 
 
 Now, lets print the response we get from VDMS
@@ -70,14 +70,14 @@ vdms.aux_print_json(response)
 
 This will print:
 
-    VDMS Response:
-    [
-        {
-            "AddEntity": {
-                "status": 0
+        VDMS Response:
+        [
+            {
+                "AddEntity": {
+                    "status": 0
+                }
             }
-        }
-    ]
+        ]
 
 Alright! This means that the server added that entity successfully. Now lets
 add two people and connect them to this hike.
@@ -141,44 +141,44 @@ response, res_arr = db.query(all_queries)
 
 The query sent will be:
 
-    Query Sent:
-    [
-        {
-            "FindEntity": {
-                "_ref": 3,
-                "class": "Hike",
-                "constraints": {
-                    "id": [ "==", 4543 ]
+        Query Sent:
+        [
+            {
+                "FindEntity": {
+                    "_ref": 3,
+                    "class": "Hike",
+                    "constraints": {
+                        "id": [ "==", 4543 ]
+                    }
+                }
+            },
+            {
+                "AddEntity": {
+                    "link": {
+                        "ref": 3
+                    },
+                    "properties": {
+                        "lastname": "Tom",
+                        "name": "Lluhs",
+                        "id": 0
+                    },
+                    "class": "Person"
+                }
+            },
+            {
+                "AddEntity": {
+                    "link": {
+                        "ref": 3
+                    },
+                    "properties": {
+                        "lastname": "Ferdinand",
+                        "name": "Isof",
+                        "id": 2
+                    },
+                    "class": "Person"
                 }
             }
-        },
-        {
-            "AddEntity": {
-                "link": {
-                    "ref": 3
-                },
-                "properties": {
-                    "lastname": "Tom",
-                    "name": "Lluhs",
-                    "id": 0
-                },
-                "class": "Person"
-            }
-        },
-        {
-            "AddEntity": {
-                "link": {
-                    "ref": 3
-                },
-                "properties": {
-                    "lastname": "Ferdinand",
-                    "name": "Isof",
-                    "id": 2
-                },
-                "class": "Person"
-            }
-        }
-    ]
+        ]
 
 
 Now let's print the response we get from VDMS
@@ -190,23 +190,23 @@ print "VDMS Response:"
 vdms.aux_print_json(response)
 ```
 
-    VDMS Response:
-    [
-        {
-            "FindEntity": {
-                "status": 0,
-                "returned": 1
+        VDMS Response:
+        [
+            {
+                "FindEntity": {
+                    "status": 0,
+                    "returned": 1
+                }
+            },
+            {
+                "AddEntity": {
+                    "status": 0
+                }
+            },
+            {
+                "AddEntity": {
+                    "status": 0
+                }
             }
-        },
-        {
-            "AddEntity": {
-                "status": 0
-            }
-        },
-        {
-            "AddEntity": {
-                "status": 0
-            }
-        }
-    ]
+        ]
 
