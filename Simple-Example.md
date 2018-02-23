@@ -183,6 +183,10 @@ The query sent will be:
             }
         ]
 
+**Note** that nothing prevent us from inserting the "Hike" entity together
+with the "Person" entities all together in a single transaction. We use
+separate transactions just for demonstration purposes.
+
 
 Now let's print the response we get from VDMS
 

@@ -26,8 +26,7 @@
 #### Tutorials
 
 * [Simple Example](Simple-Example)
-* [Complex Example](Complex-Example)
-* [Unnecessary Complex Example](Unnecessary-Complex-Example)
+* [Images Example](Images-Example)
 
 #### Contribute
 
