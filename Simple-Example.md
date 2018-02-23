@@ -59,7 +59,7 @@ Now, lets print the response we get from VDMS
     response = json.loads(response)
 
     print "VDMS Response:"
-    vdms.aux_print_json(response))
+    vdms.aux_print_json(response)
 
 
 This will print:
@@ -73,5 +73,130 @@ This will print:
         }
     ]
 
-Alright! This means that the server added that entity successfully.
+Alright! This means that the server added that entity successfully. Now lets
+add two people and connect them to this hike.
+
+    # As an example, we build the FindEntity command directly
+    query = {
+              "FindEntity" : {
+                 "class": "Hike",
+                 "_ref": 3,
+                 "constraints": {
+                     "id": ["==", 04543]
+                 }
+              }
+           }
+
+    all_queries = []
+    all_queries.append(query)
+
+    props = {}
+    props["name"]     = "Tom"
+    props["lastname"] = "Lluhs"
+    props["id"]       = 453
+
+    link = {}
+    link["ref"] = 3
+
+    addEntity = {}
+    addEntity["properties"] = props
+    addEntity["class"] = "Person"
+    addEntity["link"] = link
+
+    query = {}
+    query["AddEntity"] = addEntity
+
+    all_queries.append(query)
+
+    props = {}
+    props["name"]     = "Sophia"
+    props["lastname"] = "Ferdinand"
+    props["id"]       = 454
+
+    link = {}
+    link["ref"] = 3
+
+    addEntity = {}
+    addEntity["properties"] = props
+    addEntity["class"] = "Person"
+    addEntity["link"] = link
+
+    query = {}
+    query["AddEntity"] = addEntity
+
+    all_queries.append(query)
+
+    print "Query Sent:"
+    vdms.aux_print_json(all_queries)
+
+    response, res_arr = db.query(all_queries)
+
+The query sent will be:
+
+    Query Sent:
+    [
+        {
+            "FindEntity": {
+                "_ref": 3,
+                "class": "Hike",
+                "constraints": {
+                    "id": [ "==", 04543 ]
+                }
+            }
+        },
+        {
+            "AddEntity": {
+                "link": {
+                    "ref": 3
+                },
+                "properties": {
+                    "lastname": "Tom",
+                    "name": "Lluhs",
+                    "id": 0
+                },
+                "class": "Person"
+            }
+        },
+        {
+            "AddEntity": {
+                "link": {
+                    "ref": 3
+                },
+                "properties": {
+                    "lastname": "Ferdinand",
+                    "name": "Isof",
+                    "id": 2
+                },
+                "class": "Person"
+            }
+        }
+    ]
+
+
+Now let's print the response we get from VDMS
+
+    response = json.loads(response)
+
+    print "VDMS Response:"
+    vdms.aux_print_json(response)
+
+    VDMS Response:
+    [
+        {
+            "FindEntity": {
+                "status": 0,
+                "returned": 1
+            }
+        },
+        {
+            "AddEntity": {
+                "status": 0
+            }
+        },
+        {
+            "AddEntity": {
+                "status": 0
+            }
+        }
+    ]
 
