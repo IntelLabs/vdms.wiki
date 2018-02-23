@@ -7,15 +7,16 @@ We will use the Python Client module to connect to VDMS and send queries.
 
 Let's start by connectin to VDMS.
 
-'''python
+```python
 import vdms
 
 db = vdms.VDMS()
 db.connect("localhost") // Will connecto to localhost on port 55555
-'''
+```
 
 Now, let's add some metadata about the place of the hiking.
 
+```python
     props = {}
     props["place"] = "Mt Rainier"
     props["id"] = 04543
@@ -24,9 +25,11 @@ Now, let's add some metadata about the place of the hiking.
     addEntity = {}
     addEntity["properties"] = props
     addEntity["class"] = "Hike"
+```
 
 Finally, lets create a query and send it to VDMS.
 
+```python
     query = {}
     query["AddEntity"] = addEntity
 
@@ -37,6 +40,7 @@ Finally, lets create a query and send it to VDMS.
     vdms.aux_print_json(all_queries)
 
     response, res_arr = db.query(all_queries)
+```
 
 This will print:
 
@@ -57,11 +61,12 @@ This will print:
 
 Now, lets print the response we get from VDMS
 
-    response = json.loads(response)
+```python
+response = json.loads(response)
 
-    print "VDMS Response:"
-    vdms.aux_print_json(response)
-
+print "VDMS Response:"
+vdms.aux_print_json(response)
+```
 
 This will print:
 
@@ -77,60 +82,62 @@ This will print:
 Alright! This means that the server added that entity successfully. Now lets
 add two people and connect them to this hike.
 
-    # As an example, we build the FindEntity command directly
-    query = {
-              "FindEntity" : {
-                 "class": "Hike",
-                 "_ref": 3,
-                 "constraints": {
-                     "id": ["==", 04543]
-                 }
-              }
-           }
+```python
+# As an example, we build the FindEntity command directly
+query = {
+          "FindEntity" : {
+             "class": "Hike",
+             "_ref": 3,
+             "constraints": {
+                 "id": ["==", 04543]
+             }
+          }
+       }
 
-    all_queries = []
-    all_queries.append(query)
+all_queries = []
+all_queries.append(query)
 
-    props = {}
-    props["name"]     = "Tom"
-    props["lastname"] = "Lluhs"
-    props["id"]       = 453
+props = {}
+props["name"]     = "Tom"
+props["lastname"] = "Lluhs"
+props["id"]       = 453
 
-    link = {}
-    link["ref"] = 3
+link = {}
+link["ref"] = 3
 
-    addEntity = {}
-    addEntity["properties"] = props
-    addEntity["class"] = "Person"
-    addEntity["link"] = link
+addEntity = {}
+addEntity["properties"] = props
+addEntity["class"] = "Person"
+addEntity["link"] = link
 
-    query = {}
-    query["AddEntity"] = addEntity
+query = {}
+query["AddEntity"] = addEntity
 
-    all_queries.append(query)
+all_queries.append(query)
 
-    props = {}
-    props["name"]     = "Sophia"
-    props["lastname"] = "Ferdinand"
-    props["id"]       = 454
+props = {}
+props["name"]     = "Sophia"
+props["lastname"] = "Ferdinand"
+props["id"]       = 454
 
-    link = {}
-    link["ref"] = 3
+link = {}
+link["ref"] = 3
 
-    addEntity = {}
-    addEntity["properties"] = props
-    addEntity["class"] = "Person"
-    addEntity["link"] = link
+addEntity = {}
+addEntity["properties"] = props
+addEntity["class"] = "Person"
+addEntity["link"] = link
 
-    query = {}
-    query["AddEntity"] = addEntity
+query = {}
+query["AddEntity"] = addEntity
 
-    all_queries.append(query)
+all_queries.append(query)
 
-    print "Query Sent:"
-    vdms.aux_print_json(all_queries)
+print "Query Sent:"
+vdms.aux_print_json(all_queries)
 
-    response, res_arr = db.query(all_queries)
+response, res_arr = db.query(all_queries)
+```
 
 The query sent will be:
 
@@ -176,11 +183,12 @@ The query sent will be:
 
 Now let's print the response we get from VDMS
 
-    python
-    response = json.loads(response)
+```python
+response = json.loads(response)
 
-    print "VDMS Response:"
-    vdms.aux_print_json(response)
+print "VDMS Response:"
+vdms.aux_print_json(response)
+```
 
     VDMS Response:
     [
