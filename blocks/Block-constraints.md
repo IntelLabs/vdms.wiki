@@ -11,7 +11,11 @@ Block with search criteria based on constraints defined over certain property ke
         "key2": [ "<=", value2 ],
         "key3": [ "==", value ]
     },
+In case of querying time, a _date keyword should be used to indicate that this is Timevalue as in this example:
+ "constraints":{
+                "starting_time": ["==", {"_date": "2018-02-27T13:45:12-08:00"}]
 
+            } 
 
     // A condition like a < key < b must be spedicied as
     //  "key": [ ">=", a, "<=", b ],
