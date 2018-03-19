@@ -13,21 +13,21 @@ to VDMS, where the entity added has a preset class of RegionofInterest.
 * [optional] link
 
 One of two properties is required for the AddRegion call: either there 
-must be a property "rectangle" (indicating a rectangular region of 
-interest), or a property "polygon" (indicating a list of coordinates 
+must be a property "Rectangle" (indicating a rectangular region of 
+interest), or a property "Polygon" (indicating a list of coordinates 
 that compose a polygonal region of interest). 
 
-The "rectangle" property has the following form:
+The "Rectangle" property has the following form:
 
-    "rectangle": {"x": , "y":, "w":, "h":}
+    "Rectangle": {"x": , "y":, "w":, "h":}
 
 where x and y are the coordinates of the upper left corner of the
 region of interest and w and h are the width and height (respectively) 
 of the region. 
 
-The "polygon" property has the following form: 
+The "Polygon" property has the following form: 
 
-    "polygon": [ "point1": {"x":, "y":}, 
+    "Polygon": [ "point1": {"x":, "y":}, 
                  "point2": {"x":, "y":}, 
                  "point3": {"x":, "y":}, 
                  ... , 
@@ -74,7 +74,8 @@ minimum of three points must be given.
     "AddRegion" : {
         "_ref" : 1235, 
         "properties" : {
-            "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60}
+            "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
+            "name" : "Jane Doe"
         },
         "link" : {              // indicates image contains
             "ref" : 1234,       // the region of interest
