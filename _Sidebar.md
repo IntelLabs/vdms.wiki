@@ -24,7 +24,7 @@ Basic Building Blocks
 Insert
   * [AddEntity](AddEntity)
   * [Connect](Connect)
-  * [AddImage](AddDescriptorSet)
+  * [AddImage](AddImage)
 
 Query
   * [FindEntity](FindEntity)
