@@ -12,7 +12,7 @@ possibility of parsing this to a relational backend, though that is not our
 goal in this project. We now describe the syntax and keywords for all the
 currently supported commands and indicate what is optional. We also give some examples
 and some explanations after each example to help understand and implement
-using our API. These examples try to use some of the schema elements from the
+using our API. These examples try to use some of the [schema](Schema) elements from the
 example application schemas given earlier.
 
 ## Using the API

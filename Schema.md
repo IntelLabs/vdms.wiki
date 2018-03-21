@@ -14,4 +14,4 @@ overhead, and other things like description. An object could have an RFID tag
 associated with it, a type indicating whether it is a ketchup bottle or towel
 and so on.
 
-![](https://wiki.ith.intel.com/download/attachments/838343666/retail_shema%20%282%29.png?version=1&modificationDate=1505430119973&api=v2)
+[[https://github.com/intellabs/vdms/vdms.wiki/blob/master/imges/retail_schema.png|alt=octocat]]
