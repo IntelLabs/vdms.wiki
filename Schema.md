@@ -14,4 +14,7 @@ overhead, and other things like description. An object could have an RFID tag
 associated with it, a type indicating whether it is a ketchup bottle or towel
 and so on.
 
+Here is an example of what a schema would conceptually look like
+in a "Analitics for Retail" use case:
+
 [[images/retail_schema.png]]
