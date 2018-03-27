@@ -6,18 +6,21 @@ to VDMS, where the entity added has a preset class of RegionofInterest.
 
 ### Parameters
 
-* [optional] _ref: for reference.
+* [optional] _ref: for reference
+* [one of]: Rectangle or Polygon  
+
+
 
 ### Blocks
-* properties
+* [optional] properties
 * [optional] link
 
-One of two properties is required for the AddRegion call: either there 
-must be a property "Rectangle" (indicating a rectangular region of 
-interest), or a property "Polygon" (indicating a list of coordinates 
+One of two parameters is required for the AddRegion call: either there 
+must be a parameter "Rectangle" (indicating a rectangular region of 
+interest), or a parameter "Polygon" (indicating a list of coordinates 
 that compose a polygonal region of interest). 
 
-The "Rectangle" property has the following form:
+The "Rectangle" parameter has the following form:
 
     "Rectangle": {"x": , "y":, "w":, "h":}
 
@@ -25,7 +28,7 @@ where x and y are the coordinates of the upper left corner of the
 region of interest and w and h are the width and height (respectively) 
 of the region. 
 
-The "Polygon" property has the following form: 
+The "Polygon" parameter has the following form: 
 
     "Polygon": [ "point1": {"x":, "y":}, 
                  "point2": {"x":, "y":}, 
@@ -42,22 +45,18 @@ minimum of three points must be given.
 
     "AddRegion" : {
         "_ref" : 1234, 
-        "properties" : {
-            "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60}
-        }
+        "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 40}
     }
 
     // Add a polygonal region of interest
 
     "AddRegion" : {
         "_ref" : 1234, 
-        "properties" : {
-            "Polygon" :  [ "point1" : {"x" : 120, "y" :  50}, 
+        "Polygon" :  [ "point1" : {"x" : 120, "y" :  50}, 
                            "point2" : {"x" : 190, "y" :  75}, 
                            "point3" : {"x" : 230, "y" :  80}, 
                            "point4" : {"x" : 170, "y" : 110}, 
                            "point5" : {"x" : 120, "y" :  50}]
-        }
     }
 
     // Add a region of interest and link to an image
@@ -73,8 +72,8 @@ minimum of three points must be given.
 
     "AddRegion" : {
         "_ref" : 1235, 
+        "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
         "properties" : {
-            "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
             "name" : "Jane Doe"
         },
         "link" : {              // indicates image contains
