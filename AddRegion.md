@@ -7,7 +7,7 @@ to VDMS, where the entity added has a preset class of RegionofInterest.
 ### Parameters
 
 * [optional] _ref: for reference
-* [one of]: Rectangle or Polygon  
+* [one of]: rectangle or polygon  
 
 
 
@@ -16,21 +16,21 @@ to VDMS, where the entity added has a preset class of RegionofInterest.
 * [optional] link
 
 One of two parameters is required for the AddRegion call: either there 
-must be a parameter "Rectangle" (indicating a rectangular region of 
-interest), or a parameter "Polygon" (indicating a list of coordinates 
+must be a parameter "rectangle" (indicating a rectangular region of 
+interest), or a parameter "polygon" (indicating a list of coordinates 
 that compose a polygonal region of interest). 
 
-The "Rectangle" parameter has the following form:
+The "rectangle" parameter has the following form:
 
-    "Rectangle": {"x": , "y":, "w":, "h":}
+    "rectangle": {"x": , "y":, "w":, "h":}
 
 where x and y are the coordinates of the upper left corner of the
 region of interest and w and h are the width and height (respectively) 
 of the region. 
 
-The "Polygon" parameter has the following form: 
+The "polygon" parameter has the following form: 
 
-    "Polygon": [ "point1": {"x":, "y":}, 
+    "polygon": [ "point1": {"x":, "y":}, 
                  "point2": {"x":, "y":}, 
                  "point3": {"x":, "y":}, 
                  ... , 
@@ -45,14 +45,14 @@ minimum of three points must be given.
 
     "AddRegion" : {
         "_ref" : 1234, 
-        "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 40}
+        "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 40}
     }
 
     // Add a polygonal region of interest
 
     "AddRegion" : {
         "_ref" : 1234, 
-        "Polygon" :  [ "point1" : {"x" : 120, "y" :  50}, 
+        "polygon" :  [ "point1" : {"x" : 120, "y" :  50}, 
                            "point2" : {"x" : 190, "y" :  75}, 
                            "point3" : {"x" : 230, "y" :  80}, 
                            "point4" : {"x" : 170, "y" : 110}, 
@@ -72,7 +72,7 @@ minimum of three points must be given.
 
     "AddRegion" : {
         "_ref" : 1235, 
-        "Rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
+        "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
         "properties" : {
             "name" : "Jane Doe"
         },
