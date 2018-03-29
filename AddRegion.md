@@ -2,65 +2,50 @@
 
 Regions of interest are a special kind of entity, similar to images. 
 The AddRegion call allows applications to add a region of interest 
-to VDMS, where the entity added has a preset class of RegionofInterest.
+to VDMS, where the entity added has a preset class of RegionofInterest. 
 
 ### Parameters
-
-* [optional] _ref: for reference
-* [one of]: rectangle or polygon  
-
-
+* [optional] [[_ref|Keywords]]: for reference
+* [one of] **rectangle** or **polygon**: indicates the boundaries of the RegionofInterest
+* **image**: reference to an existing image or frame
 
 ### Blocks
-* [optional] properties
-* [optional] link
+* [optional] [[properties|Block-properties]]
+* [optional] [[collections|Block-collections]]
+* [optional] [[link|Block-link]]
 
-One of two parameters is required for the AddRegion call: either there 
-must be a parameter "rectangle" (indicating a rectangular region of 
-interest), or a parameter "polygon" (indicating a list of coordinates 
+A RegionofInterest is not allowed to exist in VDMS without the image or 
+frame of which it is a part. The **image** parameter allows VDMS to 
+create a connection between the image or frame and the RegionofInterest. 
+
+In addition, one of two parameters is required for the AddRegion call: either 
+there must be a parameter **rectangle** (indicating a rectangular region of 
+interest), or a parameter **polygon** (indicating a list of coordinates 
 that compose a polygonal region of interest). 
 
-The "rectangle" parameter has the following form:
+The **rectangle** parameter has the following form:
 
-    "rectangle": {"x": , "y":, "w":, "h":}
+    "rectangle": {"x":, "y":, "w":, "h":}
 
 where x and y are the coordinates of the upper left corner of the
 region of interest and w and h are the width and height (respectively) 
 of the region. 
 
-The "polygon" parameter has the following form: 
+The **polygon** parameter has the following form: 
 
-    "polygon": [ "point1": {"x":, "y":}, 
-                 "point2": {"x":, "y":}, 
-                 "point3": {"x":, "y":}, 
+    "polygon": [ {"x":, "y":}, 
+                 {"x":, "y":}, 
+                 {"x":, "y":}, 
                  ... , 
-                 "pointn": {"x":, "y":} ]
+                 {"x":, "y":} ]
 
 where x and y are coordinates in the image. If polygon is defined, a 
-minimum of three points must be given. 
+minimum of three points must be given. A polygon RegionofInterest will 
+be constructed in the order that the points are given. The last point given will be connected to the first point given.
 
 ### Examples
 
     // Add a rectangular region of interest
-
-    "AddRegion" : {
-        "_ref" : 1234, 
-        "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 40}
-    }
-
-    // Add a polygonal region of interest
-
-    "AddRegion" : {
-        "_ref" : 1234, 
-        "polygon" :  [ "point1" : {"x" : 120, "y" :  50}, 
-                           "point2" : {"x" : 190, "y" :  75}, 
-                           "point3" : {"x" : 230, "y" :  80}, 
-                           "point4" : {"x" : 170, "y" : 110}, 
-                           "point5" : {"x" : 120, "y" :  50}]
-    }
-
-    // Add a region of interest and link to an image
-
     "AddImage" : {
         "_ref" : 1234, 
         "format" : "png",
@@ -69,16 +54,46 @@ minimum of three points must be given.
             "name" : "interesting_stuff"
        }
     }
+    "AddRegion" : {
+        "_ref" : 1, 
+        "image": 1234,
+        "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 40}
+    }
 
+
+    // Add a polygonal region of interest
+    "AddImage" : {
+        "_ref" : 1234, 
+        "format" : "png",
+
+       "properties" : {
+            "name" : "interesting_stuff"
+       }
+    }
+    "AddRegion" : {
+        "_ref" : 2,
+        "image" : 1234, 
+        "polygon" :  [ {"x" : 120, "y" :  50}, 
+                       {"x" : 190, "y" :  75}, 
+                       {"x" : 230, "y" :  80}, 
+                       {"x" : 170, "y" : 110}]
+    }
+
+
+    // Add a region of interest and specify properties
+    "AddImage" : {
+        "_ref" : 1234, 
+        "format" : "png",
+
+       "properties" : {
+            "name" : "interesting_stuff"
+       }
+    }
     "AddRegion" : {
         "_ref" : 1235, 
+        "image" : 1234,
         "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
         "properties" : {
             "name" : "Jane Doe"
-        },
-        "link" : {              // indicates image contains
-            "ref" : 1234,       // the region of interest
-            "class" : "contains",
-            "direction" : "out"
         }
     }
