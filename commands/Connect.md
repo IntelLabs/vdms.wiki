@@ -58,7 +58,7 @@ with searches.
     // Create a connection
 
     "Connect" : {
-        "class" : "BestFriendsForever"
+        "class" : "BestFriendsForever",
         "ref1" : 1,
         "ref2" : 2,
         "properties" : {
