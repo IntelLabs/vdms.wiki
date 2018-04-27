@@ -15,7 +15,7 @@ result set.
 
 ### Parameters
 
-* class: name of entity class.
+* [optional] class: name of entity class.
 * [optional] _ref: local id to be used as reference for a given entity.
 * [optional] unique: [True or False]. Indicates whether a single element is expected to match that condition.
 
