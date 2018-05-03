@@ -123,10 +123,11 @@ The parameters for the various operations supported are:
 #
 #### Example
  **Returned Response**:
-"FindVideo":{
+   "FindVideo":{
 	"status": 0, 
 	"Entities" : [
-    	{ 'n' properties BLOCKS for 'n' matched entities } ]
+    	  { 'n' properties BLOCKS for 'n' matched entities } 
+         ]
        } 
 #
 ####Example
