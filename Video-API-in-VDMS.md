@@ -39,13 +39,13 @@ then such a link is also added to the metadata database.
         “Name” : [ “==” , “ The God Father”] 
        }
       “Operation”:
-       {
-        //here add the list of operations you wish to apply to the videao while adding it 
+                 {
+               //here add the list of operations you wish to apply to the videao while adding it 
+              }
+        }
       }
-   }
-}
 
- +blob // the actual video file as a blob
+    +blob // the actual video file as a blob
 ##
 ### Parameters
 
@@ -161,6 +161,41 @@ The parameters for the various operations supported are:
   {BLOCKS},
 } 
 #
+
+#### Example
+    {    
+     "FindVideo":
+       {
+           
+          "constarints" : 
+           {
+           {"Name" : ["==", "The God Father"},
+           
+           }
+      
+      
+               //here add the list of operations you wish to apply to the videao while adding it 
+              "operations": [
+                  { "type": "interval",
+                   "unit": frames,
+                   "start" : 20,
+                   "end" : 125 
+                  }
+                 {
+                  "type": "resize",
+                 "w": 200, "h": 200,
+                 }
+                 {
+                "type": "threshold",
+                 "value": 155,
+                 }
+               ]
+           }
+    }
+
+    +blob // the actual video file as a blob
+##
+
 #### Example
  **Returned Response**:
    "FindVideo":{
