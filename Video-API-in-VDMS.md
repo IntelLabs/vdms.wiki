@@ -120,12 +120,19 @@ The parameters for the various operations supported are:
 "FindVideo": {
   {BLOCKS},
 } 
- Returned Response:
+#
+#### Example
+ **Returned Response**:
 "FindVideo":{
 	"status": 0, 
 	"Entities" : [
     	{ 'n' properties BLOCKS for 'n' matched entities } ]
-} OR
-"FindVideo":{
+       } 
+#
+####Example
+OR
+    "FindVideo":{
 	"status": -1,
-	"info": <error message> }
+	"info": <error message> 
+}
+#
