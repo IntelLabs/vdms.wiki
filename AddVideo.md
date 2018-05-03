@@ -12,28 +12,6 @@ with that collection. If the information is provided to link this video with som
 previously searched or added entity through a user/application specified id,
 then such a link is also added to the metadata database.
 
-#### Example
-    {    
-     "AddVideo":
-       {
-           format” : store it in this format ( Mp4)
-          "properties" : 
-           {
-           "Name" : "The God Father",
-           "Length" : 120 ,
-            "Format" : “AVI” // read in this format
-           }
-       “constraints: {
-        “Name” : [ “==” , “ The God Father”] 
-       }
-      “Operation”:
-                 {
-               //here add the list of operations you wish to apply to the videao while adding it 
-              }
-        }
-      }
-
-    +blob // the actual video file as a blob
 ##
 ### Parameters
 * [optional] [[_ref|Keywords]]: for reference
@@ -81,11 +59,36 @@ The parameters for the various operations supported are:
         * value: is the value of the threshold above which all pixel values are returned and below which all pixel values are zeroed
 
     * **crop**:
-        * "x", "y": specify the starting position x and y.
+        * "x", "y", "z": specify the starting position x and y, while z is the number of the frames to be incuded in this operation.
         * "w", "h": specify the width and height of the crop.
 
+
     * **resize**:
-        * "w", "h": give the new expected width and height of the image, performs bilinear interpolation entity (entities).
+        * "w", "h": give the new expected width and height of the frames, performs bilinear interpolation entity (entities).
+
+#### Example
+    {    
+     "AddVideo":
+       {
+           format” : store it in this format ( Mp4)
+          "properties" : 
+           {
+           "Name" : "The God Father",
+           "Length" : 120 ,
+            "Format" : “AVI” // read in this format
+           }
+       “constraints: {
+        “Name” : [ “==” , “ The God Father”] 
+       }
+      “Operation”:
+                 {
+               //here add the list of operations you wish to apply to the videao while adding it 
+              }
+        }
+      }
+
+    +blob // the actual video file as a blob
+
 
 #### Example
 
