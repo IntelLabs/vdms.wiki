@@ -48,7 +48,8 @@ quantity)
            }
       
       
-               //here add the list of operations you wish to apply to the video while retrieving it 
+               // Here add the list of operations you wish 
+               // to apply to the video while retrieving it 
               "operations": [
                   { "type": "interval", 
                    "unit": frames,
@@ -66,8 +67,6 @@ quantity)
                ]
            }
     }
-
-    +blob // the actual video file as a blob
 ##
 
 #### Example
