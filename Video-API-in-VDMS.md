@@ -25,25 +25,24 @@ previously searched or added entity through a user/application specified id,
 then such a link is also added to the metadata database.
 
 #### Example
-
-  {    
-  "AddVideo":
-    {
-     format” : store it in this format ( Mp4)
-     "properties" : {
-       "Name" : "The God Father",
-       "Length" : 120 ,
-       "Format" : “AVI” // read in this format
-        }
-  “constraints: {
-  “Name” : [ “==” , “ The God Father”] 
-        
+    {    
+     "AddVideo":
+       {
+           format” : store it in this format ( Mp4)
+          "properties" : 
+           {
+           "Name" : "The God Father",
+           "Length" : 120 ,
+            "Format" : “AVI” // read in this format
+           }
+       “constraints: {
+        “Name” : [ “==” , “ The God Father”] 
+       }
+      “Operation”:
+       {
+        //here add the list of operations you wish to apply to the videao while adding it 
+      }
    }
-“Operation”:
-   {
-    //here add the list of operations you wish to apply to the videao while adding it 
-    }
-  }
 }
 
  +blob // the actual video file as a blob
@@ -59,8 +58,6 @@ then such a link is also added to the metadata database.
 * [optional] properties
 * [optional] constraints
 * [optional] link
-
-### Examples
 
 #### Example
 "AddVideo": {
