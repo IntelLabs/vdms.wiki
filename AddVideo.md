@@ -7,7 +7,7 @@ to associate no properties or no collections with this video, it will make it
 harder to find the video later in such situations. In all scenarios, this call
 will also lead to an addition of an entity with class "Video" into the
 metadata database. If an operation is specified, the operation is performed
-before storing the video. If a collection is defined, it will link the image
+before storing the video. If a collection is defined, it will link the video
 with that collection. If the information is provided to link this video with some
 previously searched or added entity through a user/application specified id,
 then such a link is also added to the metadata database.
@@ -34,8 +34,8 @@ then such a link is also added to the metadata database.
 
 ### operations
 
-VDMS allows for operations to be performed to an Videoat insertion and/or
-query time. The paln is to support operations like: interval, threshold, crop,
+VDMS allows for operations to be performed to an Video at insertion and/or
+query time. The plan is to support operations like: interval, threshold, crop,
 resize. Therefore, those are the operations currently recognized in this
 block. More operations can be added in the future.
 
