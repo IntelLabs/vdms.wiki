@@ -72,9 +72,9 @@ The parameters for the various operations supported are:
 
 * **others (dependent on the type)**:
 * **Interval**:
-      *"unit"   frames, times ( in min, seconds) , or both like 3:12.8 means the 8th frame in the 12th second of the 3rd min
-      * "start ": 3 ,
-      * “ end” : 10
+     *  "unit"   frames, times ( in min, seconds) , or both like 3:12.8 , which means the 8th frame in the 12th second of the 3rd min
+*        "start ": 3 ,
+*        “ end” : 10
         
 
     * **threshold**:
