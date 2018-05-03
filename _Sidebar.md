@@ -25,14 +25,14 @@ Insert
   * [AddEntity](AddEntity)
   * [Connect](Connect)
   * [AddImage](AddImage)
-   * [Addvideo](AddVideo)
+  <!--* [Addvideo](AddVideo)-->
 
 
 
 Query
   * [FindEntity](FindEntity)
   * [FindImage](FindImage)
-  * [FindVideo](FindVideo)
+  <!--* [FindVideo](FindVideo) -->
 
 [Returned Status](Returned-Status)
 
