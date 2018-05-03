@@ -174,9 +174,9 @@ The parameters for the various operations supported are:
            }
       
       
-               //here add the list of operations you wish to apply to the videao while adding it 
+               //here add the list of operations you wish to apply to the videao while retrieving it 
               "operations": [
-                  { "type": "interval",
+                  { "type": "interval", 
                    "unit": frames,
                    "start" : 20,
                    "end" : 125 
@@ -197,18 +197,18 @@ The parameters for the various operations supported are:
 ##
 
 #### Example
- **Returned Response**:
-   "FindVideo":{
-	"status": 0, 
-	"Entities" : [
-    	  { 'n' properties BLOCKS for 'n' matched entities } 
-         ]
-       } 
-#
+     **Returned Response**:
+       "FindVideo":{
+	    "status": 0, 
+	    "Entities" : [
+    	        { 'n' properties BLOCKS for 'n' matched entities } 
+             ]
+           } 
+    ##
 ####Example
 OR
-    "FindVideo":{
-	"status": -1,
-	"info": <error message> 
-}
-#
+         "FindVideo":{
+	  "status": -1,
+	  "info": <error message> 
+        }
+##
