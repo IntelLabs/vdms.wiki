@@ -11,7 +11,7 @@
 
 
 **Inspired by the addImage command, addVideo command will have the same set of blocks, the ONLY difference is set of allowed Operations:**
-### AddImage Command
+### AddVideo Command
 
 This call allows the application to add a video in VDMS. The bare minimum
 requirement for this call is the video blob. While the application can choose
@@ -23,7 +23,29 @@ before storing the video. If a collection is defined, it will link the image
 with that collection. If the information is provided to link this video with some
 previously searched or added entity through a user/application specified id,
 then such a link is also added to the metadata database.
+####Example
+  {    
+  "AddVideo":
+    {
+     format” : store it in this format ( Mp4)
+     "properties" : {
+       "Name" : "The God Father",
+       "Length" : 120 ,
+       "Format" : “AVI” // read in this format
+        }
+  “constraints: {
+  “Name” : [ “==” , “ The God Father”] 
+        
+   }
+“Operation”:
+   {
+    //here add the list of operations you wish to apply to the videao while adding it 
+    }
+ }
+}
 
+ +blob // the actual video file as a blob
+##
 ### Parameters
 
 * [optional] _ref: for reference.
