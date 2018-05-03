@@ -11,19 +11,38 @@
 
 
 **Inspired by the addImage command, addVideo command will have the same set of blocks, the ONLY difference is set of allowed Operations:**
+### AddImage Command
+
+This call allows the application to add a video in VDMS. The bare minimum
+requirement for this call is the video blob. While the application can choose
+to associate no properties or no collections with this video, it will make it
+harder to find the video later in such situations. In all scenarios, this call
+will also lead to an addition of an entity with class "Video" into the
+metadata database. If an operation is specified, the operation is performed
+before storing the video. If a collection is defined, it will link the image
+with that collection. If the information is provided to link this video with some
+previously searched or added entity through a user/application specified id,
+then such a link is also added to the metadata database.
+
+### Parameters
+
+* [optional] _ref: for reference.
+* [optional] format: Specify the format used to store the video. Default is mp4.
+
+### Blocks
+
+* [optional] operations
+* [optional] properties
+* [optional] constraints
+* [optional] link
+
+### Examples
+
 #### Example
 "AddVideo": {
    {BLOCKS},
 }
 ##
-Where Block can be:
-*  Collections
-*   Operations
-*   Properties
-*  results
-*  Link
- constraints for conditional add
-
 
 ### properties
 
