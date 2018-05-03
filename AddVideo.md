@@ -37,8 +37,8 @@ then such a link is also added to the metadata database.
 ##
 ### Parameters
 * [optional] [[_ref|Keywords]]: for reference
-* [one of] **rectangle** or **polygon**: indicates the boundaries of the RegionofInterest
-* **image**: reference to an existing image or frame
+* [one of] **format**: indicates the format that is required to store the video in 
+
 
 ### Blocks
 * [optional] [[properties|Block-properties]]
