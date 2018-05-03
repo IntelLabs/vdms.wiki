@@ -23,7 +23,9 @@ before storing the video. If a collection is defined, it will link the image
 with that collection. If the information is provided to link this video with some
 previously searched or added entity through a user/application specified id,
 then such a link is also added to the metadata database.
-####Example
+
+#### Example
+
   {    
   "AddVideo":
     {
@@ -41,7 +43,7 @@ then such a link is also added to the metadata database.
    {
     //here add the list of operations you wish to apply to the videao while adding it 
     }
- }
+  }
 }
 
  +blob // the actual video file as a blob
