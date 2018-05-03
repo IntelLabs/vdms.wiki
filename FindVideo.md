@@ -5,16 +5,19 @@ Works in a similar manner as FindEntity with the exception of returning video
 blobs and allowing the possibility of applying operations before returning
 those videoblobs.
 
-### Parameters
 
-* [optional] _ref: local id to be used as reference for a given entity.
-* [optional] unique: [True or False]. Indicates whether a single element is expected to match that condition.
+
+### Parameters
+* [optional] [[_ref|Keywords]]: for reference
+* [optional] **format**: indicates the format that is required to store the video in 
+
 
 ### Blocks
-* [optional] results
-* [optional] constraints
-* [optional] link
-* [optional] operations
+* [optional] [[results|Block-results]]
+* [optional] [[operations|Block-operations]]
+* [optional] [[constraints|Block-constraints]]
+* [optional] [[link|Block-link]]
+
 
 If the constraints block is skipped, all entities with the given class are
 returned. If the class is skipped, all entities ever added to the system are
