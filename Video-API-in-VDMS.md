@@ -114,3 +114,18 @@ The parameters for the various operations supported are:
             "value": 155,
         }
     ],
+
+#  
+#### Example
+"FindVideo": {
+  {BLOCKS},
+} 
+ Returned Response:
+"FindVideo":{
+	"status": 0, 
+	"Entities" : [
+    	{ 'n' properties BLOCKS for 'n' matched entities } ]
+} OR
+"FindVideo":{
+	"status": -1,
+	"info": <error message> }
