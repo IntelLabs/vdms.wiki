@@ -8,3 +8,11 @@
 * Read a Video from VDMS
 * FindVideo ( whole video or return part of the video)
 * FindFrame 
+**Inspired by the addImage command, addVideo command will have the same set of blocks, the ONLY difference is set of allowed Operations: 
+**
+##
+"AddVideo": {
+   {BLOCKS},
+}
+##
+
