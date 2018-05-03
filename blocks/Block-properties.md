@@ -7,7 +7,7 @@ specified as a list of key,value pairs. Property keys are
 up to 16 ASCII characters, or if UTF-8, up to 16 bytes. There are no real
 restrictions on how many properties an entity can
 have and whether all entities of a class have a certain property. It can
-evolve as needed. The types for property values could be
+evolve as needed. The types for property values could be        
 integer (up to 64bit), float, string, boolean, blob, and time.
 
 Time and blob are special properties
