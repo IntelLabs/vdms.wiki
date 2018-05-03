@@ -42,6 +42,7 @@ then such a link is also added to the metadata database.
 
 ### Blocks
 * [optional] [[properties|Block-properties]]
+* [optional] [[operations|Block-operations]]
 * [optional] [[collections|Block-collections]]
 * [optional] [[link|Block-link]]
 
