@@ -71,10 +71,10 @@ The parameters for the various operations supported are:
 * **type**: Type of operation [interval, crop, threshold, resize].
 
 * **others (dependent on the type)**:
-* **Interval**:
-     *  "unit"   frames, times ( in min, seconds) , or both like 3:12.8 , which means the 8th frame in the 12th second of the 3rd min
-*        "start ": 3 ,
-*        “ end” : 10
+   * **Interval**:
+       *  "unit"   frames, times ( in min, seconds) , or both like 3:12.8 , which means the 8th frame in the 12th second of the 3rd min
+       *  "start ": 3 ,
+       *  “ end” : 10
         
 
     * **threshold**:
