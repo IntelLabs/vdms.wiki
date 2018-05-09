@@ -201,8 +201,7 @@ vdms.aux_print_json(response)
         [
             {
                 "FindEntity": {
-                    "status": 0,
-                    "returned": 1
+                    "status": 0
                 }
             },
             {
