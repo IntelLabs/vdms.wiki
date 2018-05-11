@@ -2,7 +2,8 @@
 
 Updates existing entity(ies). This command provides ways to find one or more
 existing entities and then lets an application add, change or remove properties.
-The local id allows an application to chain this command with following operations.
+The local id allows an application to chain this command with following operations
+or associate with a previous search
 
 ### Parameters
 
