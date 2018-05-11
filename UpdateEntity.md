@@ -7,7 +7,7 @@ or associate with a previous search
 
 ### Parameters
 
-* class: name of entity class.
+* class: name of entity class or empty string to search across multiple classes.
 * [optional] _ref: for reference.
 
 ### Blocks
@@ -16,6 +16,7 @@ or associate with a previous search
 * [optional] constraints
 
 ** At least one of _ref or class + constraints are required for searching. **
+
 If _ref is provided, it essentially refers to the search results of a previous
 FindEntity or AddEntity. Since the Update call just results in updating the
 property values inline within those entities, we keep the same _ref value. The
