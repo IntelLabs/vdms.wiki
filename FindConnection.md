@@ -14,6 +14,8 @@ result set.
 ### Parameters
 
 * [optional] class: name of edge class.
+* [optional] ref1: Use an _ref value from a previous Entity add/find to limit the starting/source entities for matching edges
+* [optional] ref2: Use an _ref value from a previous Entity add/find to limit the ending/destination entities for matching edges
 * [optional] unique: [True or False]. Indicates whether a single element is
 expected to match that condition.
 
@@ -38,9 +40,32 @@ quantity)
     // To count number of edges of class Conducts
 
     "FindConnection": {
-        "class": "Conducts"
+        "class": "Conducts",
 
         "results": {
             "count" : []
         }
     }
+
+    // To find information about edges from class Visit where its "start" property is on or
+    // after midnight of Aug 7 2017
+
+    "FindEntity": {
+        "_ref" : 1,
+        "class": "Visit",
+        "constraints" : {
+            "start": [ ">=", "Mon Aug 7 00:00:00 PDT 2017" ],
+        }
+    }
+
+    // Now find the connections that originate from the Visit entities above and
+    // have a class #To
+    "FindConnection": {
+        "ref1": 1,
+        "class": "To",
+
+        "results": {
+            "count" : []
+        }
+    }
+    
