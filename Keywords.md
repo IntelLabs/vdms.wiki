@@ -6,7 +6,7 @@ appropriate.
 
 **_ref**: Local id for reference (can be defined in one call and reused in
 following calls like Connect). Valid within a single transaction. This must
-be a number between 0 and 20000.
+be a number in the range [1,10000].
 
 
 **_date**: VDMS can parse certain date formats but the way to specify that in
