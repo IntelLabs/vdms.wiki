@@ -1,12 +1,5 @@
 [Home](home)
 
-## Tutorials
-
-[Simple Example](Simple-Example)
-
-[Images Example](Images-Example)
-
-
 ## API (v1.0.0)
 [Description](API-Description)
 
@@ -27,12 +20,19 @@ Insert
   * [AddImage](AddImage)
 
 
-
 Query
   * [FindEntity](FindEntity)
   * [FindImage](FindImage)
 
 [Returned Status](Returned-Status)
+
+
+## Tutorials
+
+[Simple Example](Simple-Example)
+
+[Images Example](Images-Example)
+
 
 ## Contribute
 
