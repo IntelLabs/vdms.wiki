@@ -1,8 +1,8 @@
 ## AddDescriptorSet Command (Not Supported, WIP)
 
-A DescriptorSet is a group of descriptors with a fized dinemsionality that are
+A DescriptorSet is a group of descriptors with a fixed dimensionality that are
 the result of the same algorithm for feature extraction. For Instance, we can
-create a DescriptorSet and insert multiple descriptors obteined by using
+create a DescriptorSet and insert multiple descriptors obtained by using
 OpenFace (128 dimensions), and then index and perfom matching operations over
 those descriptors.
 
