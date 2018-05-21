@@ -1,4 +1,4 @@
-## AddDescriptorSet Command
+## AddDescriptorSet Command (Not Supported, WIP)
 
 A DescriptorSet is a group of descriptors with a fized dinemsionality that are
 the result of the same algorithm for feature extraction. For Instance, we can
