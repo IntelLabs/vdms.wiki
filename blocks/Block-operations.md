@@ -20,10 +20,10 @@ The parameters for the various operations supported are:
 
     * **crop**:
         * "x", "y": specify the starting position x and y.
-        * "w", "h": specify the width and height of the crop.
+        * "width", "height": specify the width and height of the crop.
 
     * **resize**:
-        * "w", "h": give the new expected width and height of the image, performs bilinear interpolation entity (entities).
+        * "width", "h": give the new expected width and height of the image, performs bilinear interpolation entity (entities).
 
 #### Example
 
@@ -31,7 +31,7 @@ The parameters for the various operations supported are:
     "operations": [
         {
             "type": "resize",
-            "w": 200, "h": 200,
+            "width": 200, "height": 200,
         }
         {
             "type": "threshold",
@@ -45,7 +45,7 @@ The parameters for the various operations supported are:
         {
             "type": "crop",
             "x": 255, "y": 155,
-            "w": 15, "h": 10,
+            "width": 15, "height": 10,
         },
         {
             "type": "threshold",
