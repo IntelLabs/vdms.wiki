@@ -16,8 +16,6 @@ result set.
 * [optional] class: name of edge class.
 * [optional] ref1: Use an _ref value from a previous Entity add/find to limit the starting/source entities for matching edges
 * [optional] ref2: Use an _ref value from a previous Entity add/find to limit the ending/destination entities for matching edges
-* [optional] unique: [True or False]. Indicates whether a single element is
-expected to match that condition.
 
 
 ### Blocks
