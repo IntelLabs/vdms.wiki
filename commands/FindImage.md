@@ -35,7 +35,7 @@ quantity)
         "constraints" : {
             "patient_id": [ "==", "TCGA-02-0070" ]
         },
-        "operation": [
+        "operations": [
             {
                 "type": "threshold",
                 "value": 45
