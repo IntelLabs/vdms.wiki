@@ -14,6 +14,7 @@ result set.
 ### Parameters
 
 * [optional] class: name of edge class.
+* [optional] _ref: Use an _ref to cache edges found with this call
 * [optional] ref1: Use an _ref value from a previous Entity add/find to limit the starting/source entities for matching edges
 * [optional] ref2: Use an _ref value from a previous Entity add/find to limit the ending/destination entities for matching edges
 
