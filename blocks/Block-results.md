@@ -5,8 +5,8 @@ Defines the information expected in the returned JSON response object when query
 #### Parameters
 
 * [optional] **list**: can be used when specifies the properties of the object that need to be returned. The JSON object will list the properties as key-value pairs, respecting the types.
-* [optional] **count**: is provided as "count": [] to indicate an empty value. It returns the total number of objects that matched the search condition.
 
+* [optional] **count**: is provided as "count": "" to indicate an empty value. It returns the total number of objects that matched the search condition.
 
 * [optional] **sum**: can be used to request sum of the values retrieved for the given property key. Only one key is considered. The returned type can be an Integer or Float. This call will return error if the property is not an  integer or float value.
 
@@ -14,7 +14,7 @@ Defines the information expected in the returned JSON response object when query
 
 * [optional] **sort**:: specifies that we should sort the results by the first key provided. Once sorted, all operations on that particular find will happen on the sorted order by the key.
 
-* [optional] **limit**:: specifies the maximum number of elements that will be returned. This is applied to all but the "count" option when specified.
+* [optional] **limit**: specifies the maximum number of elements that will be returned. This is applied to all but the "count" option when specified.
 
 
 While all the keywords listed above are optional, exactly one of 'list',
