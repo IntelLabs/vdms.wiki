@@ -42,7 +42,7 @@ number of results.
 
     // Return only the number of results
     "results": {
-        "count": [],
+        "count": "", // Empty string. Any other string as value will be ignored.
     }
 
 
