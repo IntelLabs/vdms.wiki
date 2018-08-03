@@ -1,22 +1,21 @@
 ## AddDescriptorSet Command (Not Supported, WIP)
 
 A DescriptorSet is a group of descriptors with a fixed dimensionality that are
-the result of the same algorithm for feature extraction. For Instance, we can
+the result of the same algorithm for feature extraction. For instance, we can
 create a DescriptorSet and insert multiple descriptors obtained by using
 OpenFace (128 dimensions), and then index and perfom matching operations over
 those descriptors.
 
-This command always conditionally adds a new DescriptorSet with a given name.
+This command always conditionally adds a new DescriptorSet with a given name, 
+i.e., will only add a new DescriptorSet if and only if that set does not exist.
 
 This command expects the dimensionality to be specified to create the
-apropiate structures on the system and to control later that added descriptors
+apropiate structures on the system and to chech later that added descriptors
 are of the same dimensionality.
 
-A reference can be used to, for example, link the DescriptorSet to a
-collection later.
-
 This command optionally allows the user to specify the metric that will be
-used for indexing and matching operations.
+used for indexing and matching operations, as well as the underlying 
+engine.
 
 Properties can be added to the DescriptorSet , as well as link block can be
 used to specify relationships in a similar way AddImage supports.
