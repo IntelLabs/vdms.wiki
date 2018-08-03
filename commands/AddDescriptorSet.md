@@ -27,6 +27,8 @@ Image, Entity, etc) and other, previosly referenced, object.
 
 * name: name of the set.
 * dimensions: number of dimensions of the feature vector
+* [optional] engine: underlying implementation for storing and computing distances (TileDBSparse by Default)
+** TileDBDense, TileDBSparse, FaissFlat, FaissIVFlat
 * [optional] _ref: for reference.
 * [optional] metric: method used to calculate distances (L2 by default)
 ** "L2" (euclidean distance), "IP" (inner product)
