@@ -7,7 +7,7 @@ or associate with a previous search
 
 ### Parameters
 
-* class: name of connection class or empty string to search across multiple classes.
+* [optional] class: name of connection class or empty string to search across multiple classes.
 * [optional] _ref: for reference.
 * [optional] ref1: reference for source/origin entities for finding this set of
 connections
