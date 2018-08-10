@@ -7,7 +7,7 @@ or associate with a previous search
 
 ### Parameters
 
-* class: name of entity class or empty string to search across multiple classes.
+* [optional] class: name of entity class or empty string to search across multiple classes.
 * [optional] _ref: for reference.
 
 ### Blocks
