@@ -1,4 +1,4 @@
-### Connect Command
+### AddConnection Command
 
 This command helps an application associate two entities
 with specific class on the relationship and properties if needed.
@@ -57,7 +57,7 @@ with searches.
 
     // Create a connection
 
-    "Connect" : {
+    "AddConnection" : {
         "class" : "BestFriendsForever",
         "ref1" : 1,
         "ref2" : 2,
