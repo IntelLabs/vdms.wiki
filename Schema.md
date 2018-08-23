@@ -1,6 +1,7 @@
-The VDMS API provides a way to add entities in a system relevant to an application.
+The VDMS API provides a way to add entities in a system relevant to an application, 
+though it is important to remark that **no schema declaration is needed upfront**. 
 
-
+The schema is application dependent, and can evolve over time. 
 For example, if we are building a visual pipeline for a retail store that will
 analyze customer behavior, one could imagine entities like Customer, Object,
 Department, and Employee. In addition, there could also be more conceptual
