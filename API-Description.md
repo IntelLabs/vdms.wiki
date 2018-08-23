@@ -1,3 +1,5 @@
+**Note:** This API description correspond to the latest version VDMS, in the [develop branch](https://github.com/IntelLabs/vdms/tree/develop).
+
 Once the data usage and data collection/preprocessing requirements of an
 application are understood, it is time to connect the application to a VDMS
 server because VDMS offers the unique capabilities of storing metadata in a
