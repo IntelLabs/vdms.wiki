@@ -6,7 +6,7 @@ that. There can be multiple edges found after applying all the search
 criteria (in that order). If no search conditions are provided, you can read
 all edges in the system. 
 
-**Tip:**: choose the first property constraint carefully in order to restrict
+**Tip:** choose the first property constraint carefully in order to restrict
 the most number of edge returns since that one is potentially applied on an
 existing index. The other constraints are applied sequentially on the returned
 result set.
