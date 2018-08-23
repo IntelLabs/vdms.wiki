@@ -1,6 +1,6 @@
 [Home](home)
 
-## API (v1.0.0)
+## API (v2.0.0)
 [Description](API-Description)
 
 [Schema Definition](Schema)
@@ -19,10 +19,15 @@ Insert
   * [Connect](Connect)
   * [AddImage](AddImage)
 
-
 Query
   * [FindEntity](FindEntity)
   * [FindImage](FindImage)
+  * [FindConnection](FindConnection)
+
+Update
+  * [UpdateEntity](UpdateEntity)
+  * [UpdateConnection](UpdateConnection)
+  * [UpdateImage](UpdateImage)
 
 [Returned Status](Returned-Status)
 
