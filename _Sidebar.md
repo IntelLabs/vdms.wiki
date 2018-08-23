@@ -1,5 +1,13 @@
 [Home](home)
 
+## Getting Started
+
+[Installation](Install)
+
+[Simple Example](Simple-Example)
+
+[Images Example](Images-Example)
+
 ## API (v2.0.0)
 [Description](API-Description)
 
@@ -31,13 +39,6 @@ Update
 
 [Returned Status](Returned-Status)
 
-## Getting Started
-
-[Installation](Install)
-
-[Simple Example](Simple-Example)
-
-[Images Example](Images-Example)
 
 ## Contribute
 
