@@ -21,8 +21,8 @@ Insert
 
 Query
   * [FindEntity](FindEntity)
-  * [FindImage](FindImage)
   * [FindConnection](FindConnection)
+  * [FindImage](FindImage)
 
 Update
   * [UpdateEntity](UpdateEntity)
