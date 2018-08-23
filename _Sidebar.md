@@ -31,13 +31,13 @@ Update
 
 [Returned Status](Returned-Status)
 
+## Getting Started
 
-## Tutorials
+[Installation](Install)
 
 [Simple Example](Simple-Example)
 
 [Images Example](Images-Example)
-
 
 ## Contribute
 
