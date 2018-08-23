@@ -16,7 +16,7 @@ Basic Building Blocks
 
 Insert
   * [AddEntity](AddEntity)
-  * [Connect](Connect)
+  * [AddConnection](AddConnection)
   * [AddImage](AddImage)
 
 Query
