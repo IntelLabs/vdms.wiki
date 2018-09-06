@@ -15,7 +15,7 @@ the regions of interest (either rectangle or polygon dimensions) matching the sp
 * [optional] **descriptor**: reference to a descriptor
 
 ### Blocks
-* [optional] [[properties|Block-properties]]
+* [optional] [[constraints|Block-constraints]]
 * [optional] [[collections|Block-collections]]
 * [optional] [[link|Block-link]]
 * [optional] [[results|Block-results]]
