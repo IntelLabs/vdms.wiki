@@ -9,7 +9,7 @@ to VDMS, where the entity added has a preset class of RegionofInterest.
 ### Parameters
 * [optional] [[_ref|Keywords]]: for reference
 * [one of] **rectangle** or **polygon**: indicates the boundaries of the RegionofInterest
-* **image**: reference to an existing image or frame
+* [one of] **image** or **descriptor**: reference to an existing image/frame or reference to a descriptor
 
 ### Blocks
 * [optional] [[properties|Block-properties]]
