@@ -7,7 +7,7 @@ allows an application to chain this command with following operations.
 
 ### Parameters
 
-* class: name of entity class.
+* class: name of entity class [limited to 16 characters].
 * [optional] _ref: for reference.
 
 ### Blocks
