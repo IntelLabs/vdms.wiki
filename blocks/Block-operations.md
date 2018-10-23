@@ -28,8 +28,8 @@ The parameters for the various operations supported are:
     * **flip**:
         * "code": Follows OpenCV convention: 0 for Vertical flip, >0 for Horizontal flip, <0 for both.
 
-    * **rotation**:
-        * "angle", "resize": Angle rotation, and the "resize" flag to specify whether the image will be resized so that the rotated image fits (resize = true), or if the image will be kept the same size (resize = false).
+    * **rotate**:
+        * "angle", "resize": Rotation angle, and the "resize" flag to specify whether the image will be resized so that the rotated image fits (resize = true), or if the image will be kept the same size (resize = false).
 
 #### Example
 
