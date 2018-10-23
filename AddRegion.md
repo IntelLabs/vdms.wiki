@@ -14,7 +14,6 @@ to VDMS, where the entity added has a preset class of RegionofInterest.
 ### Blocks
 * [optional] [[properties|Block-properties]]
 * [optional] [[collections|Block-collections]]
-* [optional] [[link|Block-link]]
 
 A RegionofInterest is not allowed to exist in VDMS without the image or 
 frame of which it is a part. The **image** parameter allows VDMS to 
