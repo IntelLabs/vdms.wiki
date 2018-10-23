@@ -16,7 +16,6 @@ the regions of interest (either rectangle or polygon dimensions) matching the sp
 ### Blocks
 * [optional] [[constraints|Block-constraints]]
 * [optional] [[collections|Block-collections]]
-* [optional] [[link|Block-link]]
 * [optional] [[results|Block-results]]
 
 If nothing is specified, all regions of interest in VDMS are returned. If **rectangle** or 
