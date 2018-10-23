@@ -11,8 +11,7 @@ the regions of interest (either rectangle or polygon dimensions) matching the sp
 * [optional] [[_ref|Keywords]]: local id to be used as reference for a given entity.
 * [optional] **unique**: indicates whether a single element is expected to match that condition.
 * [optional] [one of] **rectangle** or **polygon**: region(s) should be partially or fully within these dimensions
-* [optional] **image**: reference to an image or a frame
-* [optional] **descriptor**: reference to a descriptor
+* [optional] [one of] **image** or **descriptor**: reference to an image, a frame, or a descriptor
 
 ### Blocks
 * [optional] [[constraints|Block-constraints]]
