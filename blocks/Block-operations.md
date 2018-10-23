@@ -23,7 +23,13 @@ The parameters for the various operations supported are:
         * "width", "height": specify the width and height of the crop.
 
     * **resize**:
-        * "width", "h": give the new expected width and height of the image, performs bilinear interpolation entity (entities).
+        * "width", "height": give the new expected width and height of the image, performs bilinear interpolation entity (entities).
+
+    * **flip**:
+        * "code": Follows OpenCV convention: 0 for Vertical flip, >0 for Horizontal flip, <0 for both.
+
+    * **rotation**:
+        * "angle", "resize": Angle rotation, and the "resize" flag to specify whether the image will be resized so that the rotated image fits (resize = true), or if the image will be kept the same size (resize = false).
 
 #### Example
 
@@ -50,5 +56,18 @@ The parameters for the various operations supported are:
         {
             "type": "threshold",
             "value": 155,
+        }
+    ],
+
+    // Flip and rotate
+    "operations": [
+        {
+            "type": "flip",
+            "code": 1 // Horizontal Flip
+        },
+        {
+            "type": "rotate",
+            "angle": 45,
+            "resize": False
         }
     ],
