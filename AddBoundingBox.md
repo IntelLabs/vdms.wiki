@@ -1,25 +1,24 @@
 **_Work in Progress_**
 
-### Adding Regions of Interest
+### Adding Bounding Boxes
 
-Regions of interest are a special kind of entity, similar to images. 
-The AddRegion call allows applications to add a region of interest 
-to VDMS, where the entity added has a preset class of RegionofInterest. 
+Bounding Boxes are a special kind of entity, similar to images. 
+The AddBoundingBox call allows applications to add a region of interest 
+to VDMS, where the entity added has a preset class of BoundingBox. 
 
 ### Parameters
 * [optional] [[_ref|Keywords]]: for reference
-* [one of] **rectangle** or **polygon**: indicates the boundaries of the RegionofInterest
-* [one of] **image** or **descriptor**: reference to an existing image/frame or reference to a descriptor
+* [optional] **image**: reference to an existing image/frame
+* [one of] **rectangle** or **polygon**: indicates the boundaries of the BoundingBox
 
 ### Blocks
 * [optional] [[properties|Block-properties]]
 * [optional] [[collections|Block-collections]]
 
-A RegionofInterest is not allowed to exist in VDMS without the image or 
-frame of which it is a part. The **image** parameter allows VDMS to 
-create a connection between the image or frame and the RegionofInterest. 
+The **image** parameter allows VDMS to create a connection between the image or frame 
+and the BoundingBox. While it is not required, it is highly recommended.
 
-In addition, one of two parameters is required for the AddRegion call: either 
+In addition, one of two parameters is required for the BoundingBox call: either 
 there must be a parameter **rectangle** (indicating a rectangular region of 
 interest), or a parameter **polygon** (indicating a list of coordinates 
 that compose a polygonal region of interest). 
@@ -41,7 +40,7 @@ The **polygon** parameter has the following form:
                  {"x":, "y":} ]
 
 where x and y are coordinates in the image. If polygon is defined, a 
-minimum of three points must be given. A polygon RegionofInterest will 
+minimum of three points must be given. A polygon BoundingBox will 
 be constructed in the order that the points are given. The last point given will be connected to the first point given.
 
 ### Examples
@@ -55,7 +54,7 @@ be constructed in the order that the points are given. The last point given will
             "name" : "interesting_stuff"
        }
     }
-    "AddRegion" : {
+    "AddBoundingBox" : {
         "_ref" : 1, 
         "image": 1234,
         "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 40}
@@ -71,7 +70,7 @@ be constructed in the order that the points are given. The last point given will
             "name" : "interesting_stuff"
        }
     }
-    "AddRegion" : {
+    "AddBoundingBox" : {
         "_ref" : 2,
         "image" : 1234, 
         "polygon" :  [ {"x" : 120, "y" :  50}, 
@@ -90,7 +89,7 @@ be constructed in the order that the points are given. The last point given will
             "name" : "interesting_stuff"
        }
     }
-    "AddRegion" : {
+    "AddBoundingBox" : {
         "_ref" : 1235, 
         "image" : 1234,
         "rectangle" : {"x": 120, "y": 50, "w": 40, "h": 60},
