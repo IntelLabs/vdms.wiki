@@ -9,9 +9,10 @@ Let's start by connectin to VDMS.
 
 ```python
 import vdms
+import json
 
 db = vdms.VDMS()
-db.connect("localhost") // Will connecto to localhost on port 55555
+db.connect("localhost") # Will connecto to localhost on port 55555
 ```
 
 Now, let's add some metadata about the place of the hiking.
