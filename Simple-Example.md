@@ -51,7 +51,7 @@ This will print:
                     "properties": {
                         "type": "Volcano",
                         "place": "Mt Rainier",
-                        "id": 2403
+                        "id": 4543
                     },
                     "class": "Hike"
                 }
