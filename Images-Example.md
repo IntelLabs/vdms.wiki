@@ -13,7 +13,7 @@ Let's start by connectin to VDMS.
 import vdms
 
 db = vdms.VDMS()
-db.connect("localhost") // Will connecto to localhost on port 55555
+db.connect("localhost") # Will connect to localhost on port 55555
 ```
 
 First, lets read the images from some pre-defined location, and place.
