@@ -31,7 +31,7 @@ with a given name ("find all regions of interest that correspond to Jane").
     "FindImage" : {
         "_ref" : 1,
         "constraints" : {
-            "name" : "interesting_stuff"
+            "name" : [ "==", "interesting_stuff"]
         }
     }
     "FindBoundingBox": {
@@ -46,7 +46,7 @@ with a given name ("find all regions of interest that correspond to Jane").
     "FindBoundingBox": {
         "_ref" : 2,
         "constraints" : {
-            "name" : "Jane Doe"
+            "name" : ["==", "Jane Doe"]
         }
         "results": {
             "blob": true
