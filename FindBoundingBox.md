@@ -3,12 +3,12 @@
 ### Finding Bounding Boxes
 
 FindBoundingBox will not return anything by default. If the bounding box was associated with an image or frame, 
-the **blob** keyword can be set to true in the [[results|Block-results]] block and the pixel data will be returned. Likewise, including the **_coordinates** keyword in the list option of the [[results|Block-results]] parameter will return a list of the coordinates (rectangle or polygon dimensions) matching the specified criteria.  
+the **blob** keyword can be set to true in the [[results|Block-results]] block and the pixel data will be returned. Likewise, including the **_coordinates** keyword in the list option of the [[results|Block-results]] parameter will return a list of the coordinates matching the specified criteria.  
 
 ### Parameters
 * [optional] [[_ref|Keywords]]: local id to be used as reference for a given entity.
 * [optional] **unique**: indicates whether a single element is expected to match that condition.
-* [optional] [one of] **rectangle** or **polygon**: region(s) should be partially or fully within these dimensions
+* [optional] **rectangle**: region(s) to be found should be fully within these dimensions
 * [optional] **image**: reference to an image or a frame
 
 ### Blocks
@@ -16,9 +16,8 @@ the **blob** keyword can be set to true in the [[results|Block-results]] block a
 * [optional] [[collections|Block-collections]]
 * [optional] [[results|Block-results]]
 
-If nothing is specified, all bounding boxes in VDMS are returned. If **rectangle** or 
-**polygon** are specified, the bounding boxes returned must be partially or fully within the dimensions indicated 
-by the rectangle or polygon. If **image** is specified, the bounding boxes must be from that image or 
+If nothing is specified, all bounding boxes in VDMS are returned. If **rectangle** is specified, the bounding boxes returned must be fully within the dimensions indicated 
+by the given rectangle. If **image** is specified, the bounding boxes must be from that image or 
 frame. 
 
 Common usage of this call is to specify an image that contains bounding boxes (as in 
