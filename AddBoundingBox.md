@@ -11,7 +11,7 @@ to VDMS, where the entity added has a preset class of BoundingBox.
 * [optional] **image**: reference to an existing image/frame (from an AddImage or FindImage call earlier in the transaction)
 
 ### Blocks
-* [required] **rectangle**: indicates the boundaries of the BoundingBox
+* [required] [[rectangle|Block-rectangle]]
 * [optional] [[properties|Block-properties]]
 * [optional] [[collections|Block-collections]]
 
