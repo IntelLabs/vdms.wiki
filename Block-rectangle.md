@@ -1,3 +1,5 @@
+**_Work in Progress_**
+
 ### rectangle
 
 This is used to set the coordinates for a bounding box. A rectangle has the following form:
