@@ -31,7 +31,7 @@ how it enables efficient vision analytics.
 
 ## Get Started
 
-To get started, take a look at the [INSTALL.md](https://github.com/IntelLabs/vdms/blob/develop/README.md) file, where
+To get started, take a look at the [INSTALL.md](Install) file, where
 you will find instructions on how to install and run the server.
 
 Also, visit our [wiki](https://github.com/IntelLabs/vdms/wiki)
