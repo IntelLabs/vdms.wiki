@@ -8,8 +8,8 @@ developed in our team called Persistent Memory Graph Database (PMGD) as the
 metadata tier and we are exploring the use of an array data manager, TileDB
 and other formats for images, visual descriptors, and videos as part of our
 Visual Compute Library (VCL). VDMS is run as a server listening for client
-requests and we provide client side bindings to enable communication between 
-(Python, C++) applications and the server. Hence, it also has a Request Server
+requests and we provide client side bindings to enable communication between (
+python, C++) applications and the server. Hence, it also has a Request Server
 component defined to implement the VDMS API, handle concurrent client
 requests, and coordinate the request execution across its metadata and data
 components to return unified responses. This project aims to research the use
@@ -29,5 +29,18 @@ propose a storage architecture designed for efficient visual data access
 that exploits next generation hardware and give preliminary results showing
 how it enables efficient vision analytics.
 
-Here is our [ATC HotStorage '17 Position Paper](https://www.usenix.org/system/files/conference/hotstorage17/hotstorage17-paper-gupta-cledat.pdf).
-Also, take a look at our [presentation](https://www.usenix.org/conference/hotstorage17/program/presentation/gupta-cledat).
+## Get Started
+
+To get started, take a look at the [INSTALL.md](INSTALL.md) file, where
+you will find instructions on how to install and run the server.
+
+Also, visit our [wiki](https://github.com/IntelLabs/vdms/wiki)
+to learn more about the VDMS API, and take a look at some of
+the examples/tutorials.
+
+## Academic Papers
+
+Conference | Links, Cite | Description
+------------ | ------------- | -------------
+Learning Systems @ NIPS 2018 | [Paper](https://export.arxiv.org/abs/1810.11832), [Cite](https://dblp.uni-trier.de/rec/bibtex/journals/corr/abs-1810-11832) | Systems for Machine Learning [Workshop](http://learningsys.org/nips18/cfp.html) @ NIPS
+HotStorage @ ATC 2017 | [Paper](https://www.usenix.org/conference/hotstorage17/program/presentation/gupta-cledat), [Presentation](https://www.usenix.org/conference/hotstorage17/program/presentation/gupta-cledat), [Cite](https://www.usenix.org/biblio/export/bibtex/203374)| Positioning Paper at USENIX ATC 2017 Workshop
