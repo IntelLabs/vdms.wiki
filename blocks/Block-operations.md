@@ -16,7 +16,7 @@ The parameters for the various operations supported are:
 
 * **others (dependent on the type)**:
     * **threshold**:
-        * value: is the value of the threshold above which all pixel values are returned and below which all pixel values are zeroed
+        * "value": is the value of the threshold above which all pixel values are returned and below which all pixel values are zeroed
 
     * **crop**:
         * "x", "y": specify the starting position x and y.
@@ -29,7 +29,8 @@ The parameters for the various operations supported are:
         * "code": Follows OpenCV convention: 0 for Vertical flip, >0 for Horizontal flip, <0 for both.
 
     * **rotate**:
-        * "angle", "resize": Rotation angle, and the "resize" flag to specify whether the image will be resized so that the rotated image fits (resize = true), or if the image will be kept the same size (resize = false).
+        * "angle": Rotation angle. 
+        * "resize": Flag to specify whether the image will be resized so that the rotated image fits (resize = true), or if the image will be kept the same size (resize = false).
 
 #### Example
 
