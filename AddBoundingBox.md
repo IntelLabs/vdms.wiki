@@ -1,5 +1,3 @@
-**_Work in Progress_**
-
 ### Adding Bounding Boxes
 
 Bounding Boxes are a special kind of entity, similar to images. 
