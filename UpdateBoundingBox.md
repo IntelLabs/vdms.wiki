@@ -1,5 +1,3 @@
-**_Work in Progress_**
-
 ### Updating Bounding Boxes
 
 The UpdateBoundingBox call allows applications to update a region of interest that exists in VDMS. 
