@@ -1,5 +1,3 @@
-**_Work in Progress_**
-
 ### Finding Bounding Boxes
 
 FindBoundingBox will not return anything by default. If the bounding box was associated with an image or frame, 
