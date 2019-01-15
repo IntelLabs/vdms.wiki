@@ -4,6 +4,8 @@ VDMS uses a configuration file (written in JSON) that can be specified when star
 
     ./vdms -cfg config-vdms.json
 
+If no configuration file is specified, VDMS will try to open the defaul (config-vdms.json), and will fail to initiate if the file is not found. 
+
 ## Parameters
 
 All the parameters in the configuration file are optional, as VDMS has default values for all of them.
