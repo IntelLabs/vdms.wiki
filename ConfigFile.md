@@ -1,8 +1,7 @@
 ## VDMS Configuration File
 
-VDMS uses a configuration file (written in JSON) that can be specified when starting the server by using the -cfg flag.
+VDMS uses a configuration file (written in JSON) that can be specified when starting the server by using the -cfg flag:
 
-    // Example:
     ./vdms -cfg config-vdms.json
 
 ## Parameters
