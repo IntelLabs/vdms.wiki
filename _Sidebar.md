@@ -13,6 +13,8 @@
 
 [Schema Definition](Schema)
 
+[ConfigFile](ConfigFile)
+
 [Keywords](Keywords)
 
 Basic Building Blocks
