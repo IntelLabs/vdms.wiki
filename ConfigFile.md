@@ -36,3 +36,26 @@ descriptors_path | Path to folder where descriptors will be stored | descriptors
     "more-info": "github.com/IntelLabs/vdms"
 }
 ```
+
+## Default Directories Structure
+
+By default, VDMS will create a directory structure as follows:
+
+```
+db
+├── blobs
+├── descriptors
+├── graph
+│   ├── allocator.jdb
+│   ├── edges.jdb
+│   ├── graph.jdb
+│   ├── indexmanager.jdb
+│   ├── journal.jdb
+│   ├── nodes.jdb
+│   ├── stringtable.jdb
+│   └── transaction.jdb
+└── images
+    ├── jpg
+    ├── png
+    └── tdb
+```
