@@ -18,7 +18,7 @@ db_root_path | Path to the root folder where all filed/objects will be stored | 
 images_path | Path to folder where images (all formats) will be stored | images (db/images)
 blobs_path | Path to folder where blobs will be stored | blobs (db/blobs)
 descriptors_path | Path to folder where descriptors will be stored | descriptors (db/descriptors)
-pmgd_num_allocators | Number of allocators when creating a new PMGD graph | 1
+pmgd_num_allocators | Number of allocators when creating a new PMGD graph (this will only be used when creating a new graph, and ignored if the graph already exist) | 1
 
 
 ## Config File Example
