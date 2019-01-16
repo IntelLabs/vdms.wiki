@@ -41,6 +41,9 @@ Update
 
 [Returned Status](Returned-Status)
 
+## Misc
+
+[Archive a VDMS Database](Archive-a-VDMS-Database)
 
 ## Contribute
 
