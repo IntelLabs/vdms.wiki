@@ -1,4 +1,3 @@
-**Inspired by the addImage command, addVideo command will have the same set of blocks, the ONLY difference is set of allowed Operations:**
 ### AddVideo Command
 
 This call allows the application to add a video in VDMS. The bare minimum
@@ -12,10 +11,9 @@ with that collection. If the information is provided to link this video with som
 previously searched or added entity through a user/application specified id,
 then such a link is also added to the metadata database.
 
-##
 ### Parameters
 * [optional] [[_ref|Keywords]]: for reference
-* [one of] **format**: indicates the format that is required to store the video in 
+* [optional] **codec**: indicates the codec that is required to store the video
 
 
 ### Blocks
@@ -50,9 +48,9 @@ The parameters for the various operations supported are:
 
 * **others (dependent on the type)**:
    * **Interval**:
-       *  "unit"   frames, times ( in min, seconds) , or both like 3:12.8 , which means the 8th frame in the 12th second of the 3rd min
-       *  "start ": 3 ,
-       *  “ end” : 10
+       *  "unit": Frames or seconds (only frames supported for now)
+       *  "start": first frame
+       *  "end" : last frame
         
 
     * **threshold**:
