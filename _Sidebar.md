@@ -28,16 +28,22 @@ Insert
   * [AddEntity](AddEntity)
   * [AddConnection](AddConnection)
   * [AddImage](AddImage)
+  * [AddVideo](AddVideo)
+  * [AddDescriptorSet](AddDescriptorSet)
+  * [AddDescriptor](AddDescriptor)
 
 Query
   * [FindEntity](FindEntity)
   * [FindConnection](FindConnection)
   * [FindImage](FindImage)
+  * [FindVideo](FindVideo)
+  * [FindDescriptor](FindDescriptor)
 
 Update
   * [UpdateEntity](UpdateEntity)
   * [UpdateConnection](UpdateConnection)
   * [UpdateImage](UpdateImage)
+  * [UpdateVideo](UpdateVideo)
 
 [Returned Status](Returned-Status)
 
