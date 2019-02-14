@@ -25,15 +25,28 @@ Image, Entity, etc) and other, previosly referenced, object.
 
 ### Parameters
 
-* [optional] _ref: for reference.
 * name: name of the set.
 * dimensions: number of dimensions of the feature vector
 * [optional] engine: underlying implementation for indexing and computing distances (FaissFlat by Default)
   * TileDBDense, TileDBSparse, FaissFlat, FaissIVFFlat
 * [optional] metric: method used to calculate distances (L2 by default)
   * "L2" (euclidean distance), "IP" (inner product)
-
+* [optional] _ref: for reference.
 
 ### Blocks
 * [optional] properties
 * [optional] link
+
+
+### Examples
+
+    // Insert a DescriptorSet for doing face matching
+
+    {
+        "AddDescriptorSet": {
+            "engine": "FaissFlat",
+            "metric": "L2",
+            "name": "pretty_faces",
+            "dimensions": 128
+        }
+    }
