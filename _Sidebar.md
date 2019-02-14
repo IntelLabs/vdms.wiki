@@ -38,6 +38,7 @@ Query
   * [FindImage](FindImage)
   * [FindVideo](FindVideo)
   * [FindDescriptor](FindDescriptor)
+  * [ClassifyDescriptor](ClassifyDescriptor)
 
 Update
   * [UpdateEntity](UpdateEntity)
