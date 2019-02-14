@@ -5,10 +5,8 @@ the result of the same algorithm for feature extraction. For instance, we can
 create a DescriptorSet and insert multiple descriptors obtained by using
 OpenFace (128 dimensions), and then index and perform matching operations over
 those descriptors.
-
 This command always conditionally adds a new DescriptorSet with a given name, 
 i.e., will only add a new DescriptorSet if and only if that set does not exist.
-
 This command expects the dimensionality to be specified to create the
 appropriate structures on the system and to check later that added descriptors
 are of the same dimensionality.
@@ -19,9 +17,8 @@ engine.
 
 Properties can be added to the DescriptorSet, as well as link block can be
 used to specify relationships in a similar way AddImage supports.
-
-Link block can be used for creating connections between the inserted object (
-Image, Entity, etc) and other, previosly referenced, object.
+Link block can be used for creating connections between the inserted object 
+(Image, Entity, etc) and other, previously referenced, object.
 
 ### Parameters
 
