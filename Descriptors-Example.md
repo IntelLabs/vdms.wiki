@@ -4,23 +4,25 @@ We will start by storing the photos taken during the party. If a picture has a f
 
 We will follow the use-case of face recognition as our example application, following Figure 1:
 
+[[images/descriptors-example.png]]
+
 Here we details what happens on each step on Figure 1.
 
-1: The application runs a descriptor extractor for faces over a photo with people, obtaining one descriptor for each person.
+1. The application runs a descriptor extractor for faces over a photo with people, obtaining one descriptor for each person.
 
-2: The descriptors are sent to VDMS, along with the original photo, in a single transaction.
+2. The descriptors are sent to VDMS, along with the original photo, in a single transaction.
 
-3: VDMS stores the descriptors within a transaction placing them in the appropriate index, following statistical properties of the set of descriptors.
+3. VDMS stores the descriptors within a transaction placing them in the appropriate index, following statistical properties of the set of descriptors.
 
-4: VDMS acknowledges the transaction to the user application.
+4. VDMS acknowledges the transaction to the user application.
 
-5: Another user application want to query who is the person on a new photo. For that, the application use the same extractor to obtain a descriptor of the face.
+5. Another user application want to query who is the person on a new photo. For that, the application use the same extractor to obtain a descriptor of the face.
 
-6: The query is sent to the data management system as a new transaction.
+6. The query is sent to the data management system as a new transaction.
 
-7: VDMS preforms a neighbor search using the persistent index.
+7. VDMS preforms a neighbor search using the persistent index.
 
-8: VDMS returns the label corresponding to that descriptor as part of the transaction. 
+8. VDMS returns the label corresponding to that descriptor as part of the transaction. 
 
 Note: 
 In our example, Steps 1 through 4 will happen every time we want to insert a new image to VDMS, Steps 5 through 8 will happen every time we want to classify a new face.
