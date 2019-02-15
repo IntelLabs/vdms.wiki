@@ -4,6 +4,8 @@
 
 [Installation](Install)
 
+[Docker](Docker)
+
 [Simple Example](Simple-Example)
 
 [Images Example](Images-Example)
