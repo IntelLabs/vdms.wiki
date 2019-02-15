@@ -8,6 +8,8 @@
 
 [Images Example](Images-Example)
 
+[Descriptors Example](Descriptors-Example)
+
 ## API (v2.0.0)
 [Description](API-Description)
 
