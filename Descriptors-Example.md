@@ -28,7 +28,7 @@ In our example, Steps 1 through 4 will happen every time we want to insert a new
 We will also cover other forms of searching over the descriptors, not shown in this Figure.
 
 
-### DescriptorSet Creation
+## DescriptorSet Creation
 
 Before inserting any descriptor to VDMS, we will create the DescriptorSet. When creating a DescriptorSet, we specify the name that will be assigned to that set, the metric that will be used for searching, and the dimensions of the descriptors that will be inserted in the set:
 
@@ -38,7 +38,7 @@ Before inserting any descriptor to VDMS, we will create the DescriptorSet. When 
        "dim": 128               // Specify dimensionality (128 float)
     }
 
-### Insert a new photo with associated metadata and descriptors
+## Insert a new photo with associated metadata and descriptors
 
 The user will run its favorite face detector over the photo and extract the location of the photos where there are faces. The user will then use its favorite descriptor extractor (details about the magic behing recognition and extraction here). This is Step 1 in Figure 1. 
 
@@ -105,7 +105,7 @@ Note: Single vs Multiple Transactions
 
 In this example, we insert all the information of a photo (the faces on that photos, the descriptors of those faces, and other metada) within a single transaction. We could also insert the photo in a separate transaction, and still be able to link the descriptors with the photos. Check the full API to understand that case better.
 
-### Classify a New Face
+## Classify a New Face
 
 Suppose we have a photo of a person that was on the party, but we don't know who that person is (photo on the bottom of Figure 1).
 
@@ -131,7 +131,7 @@ Naturally, the closest neighbor will be the descriptor corresponding to "Ricky F
         "label": "Ricky Fort"
     }  
 
-### Query Using User-defined Properties
+## Query Using User-defined Properties
 
 We can also perform queries to find descriptors that have some specific properties. 
 
@@ -169,7 +169,7 @@ In this case, VDMS will return:
                                     // [2.12, 3.4, 56.3, ...](Ricky) and
                                     // [16.5, 4.7, 28.1, ...](Regina)
 
-### Query Using a Descriptor
+## Query Using a Descriptor
 
 We can also perform queries to find descriptors that are similar to some "query" descriptor.
 
@@ -220,7 +220,7 @@ In this case, VDMS will return:
         ]
     }  
 
-### Complex query using connections
+## Complex query using connections
 
 Assume we want all the photos that where taken in 2015 and that had a face with the following descriptor on it:
 
