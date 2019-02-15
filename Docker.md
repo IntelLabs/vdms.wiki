@@ -2,15 +2,15 @@ We have created two docker images for VDMS:
 
 VDMS Server:
 
-    hub.docker.com/intellabs/2.0.0
+    docker pull intellabs/2.0.0
 
 VDMS Server with The Cancer Image Archive pre-loaded:
 
-    hub.docker.com/intellabs/vdms:tcia
+   docker pull intellabs/vdms:tcia
 
 VDMS Server with Descriptors Example (used at the HICSS19 tutorial):
 
-    hub.docker.com/intellabs/vdms:hicss
+    docker pull intellabs/vdms:hicss
 
 To download the image and run the Server, do:
 
