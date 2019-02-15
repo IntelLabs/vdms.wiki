@@ -1,4 +1,4 @@
-## Main Docker Image
+## VDMS Main Docker Image
 
 To download the image and run the Server, do:
 
