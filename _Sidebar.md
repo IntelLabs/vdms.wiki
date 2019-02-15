@@ -8,7 +8,7 @@
 
 [Images Example](Images-Example)
 
-[Descriptors Example](Descriptors-Example)
+[Descriptors Tutorial](Descriptors-Example)
 
 ## API (v2.0.0)
 [Description](API-Description)
