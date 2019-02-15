@@ -5,6 +5,8 @@ We will start by storing the photos taken during the party. If a picture has a f
 We will follow the use-case of face recognition as our example application, following Figure 1:
 
 [[images/descriptors-example.png]]
+**Figure 1: Face Detection and recognition example.**
+
 
 Here we details what happens on each step on Figure 1.
 
