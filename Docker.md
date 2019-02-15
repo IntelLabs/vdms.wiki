@@ -2,7 +2,7 @@ We have created two docker images for VDMS:
 
 VDMS Server:
 
-    docker run --net=host -d intellabs/2.0.0
+    docker run --net=host -d intellabs/vdms:2.0.0
 
 VDMS Server with The Cancer Image Archive pre-loaded:
 
