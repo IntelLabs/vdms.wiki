@@ -1,4 +1,4 @@
-## VDMS Main Docker Image
+## VDMS Server Docker Image
 
 To download the docker image and run the VDMS Server:
 
@@ -9,13 +9,14 @@ To download the docker image and run the VDMS Server:
     docker run -p 55555:55555 -d intellabs/vdms:latest
 
 The VDMS server will be listening to connection 
-on its default TCP port (55555)
+on its default TCP port (55555).
 
-## VDMS + Jupyter Notebook Image
+## VDMS Server + Jupyter Notebook Image
 
 This image contains an instance of VDMS server running, 
 together with the Python client module and a Jupyter Notebook
 ready to use. 
+
 Once the docker instance is running, you can go to 
 your browser and go to localhost:8888 to connect 
 to the notebook. Password: vdmstest
@@ -29,6 +30,8 @@ to the notebook. Password: vdmstest
     # Now you can go to your browser and 
     # connect to localhost:8888
     # Password: vdmstest
+
+## Other Images
 
 VDMS Server with Descriptors Example (used at the HICSS19 tutorial):
 
