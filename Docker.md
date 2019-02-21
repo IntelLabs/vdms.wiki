@@ -1,16 +1,35 @@
 ## VDMS Main Docker Image
 
-To download the image and run the Server, do:
+To download the docker image and run the VDMS Server:
 
-    docker run --net=host -d intellabs/vdms:2.0.0
+    # On Linux
+    docker run --net=host -d intellabs/vdms:latest
+    
+    # On Mac
+    docker run -p 55555:55555 -d intellabs/vdms:latest
 
-## Other Images
+The VDMS server will be listening to connection 
+on its default TCP port (55555)
 
-VDMS Server with The Cancer Image Archive pre-loaded:
+## VDMS + Jupyter Notebook Image
 
-    docker run --net=host -d intellabs/vdms:tcia
+This image contains an instance of VDMS server running, 
+together with the Python client module and a Jupyter Notebook
+ready to use. 
+Once the docker instance is running, you can go to 
+your browser and go to localhost:8888 to connect 
+to the notebook. Password: vdmstest
+
+    # On Linux
+    docker run --net=host -d intellabs/vdms:notebook
+    
+    # On Mac
+    docker run -p 8888:8888 -d intellabs/vdms:notebook
+
+    # Now you can go to your browser and 
+    # connect to localhost:8888
+    # Password: vdmstest
 
 VDMS Server with Descriptors Example (used at the HICSS19 tutorial):
 
     docker run --net=host -d intellabs/vdms:hicss
-
