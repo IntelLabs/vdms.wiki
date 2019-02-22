@@ -34,7 +34,7 @@ to the notebook. Password: vdmstest
 ## VDMS Demo
 
 This image contains an instance of the VDMS Server, a Jupyter Notebook,
-and sample populated database, and some sample queries to run,  
+and sample populated database, and some sample queries to run,
 together with the Python client module and a Jupyter Notebook
 ready to use. 
 
