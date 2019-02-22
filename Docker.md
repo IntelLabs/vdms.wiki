@@ -31,6 +31,27 @@ to the notebook. Password: vdmstest
     # connect to localhost:8888
     # Password: vdmstest
 
+## VDMS Demo
+
+This image contains an instance of the VDMS Server, a Jupyter Notebook,
+and sample populated database, and some sample queries to run,  
+together with the Python client module and a Jupyter Notebook
+ready to use. 
+
+Once the docker instance is running, you can go to 
+your browser and go to localhost:8888 to connect 
+to the notebook. Password: vdmstest
+
+    # On Linux
+    docker run --net=host -d intellabs/vdms:demo
+    
+    # On Mac
+    docker run -p 8888:8888 -d intellabs/vdms:demo
+
+    # Now you can go to your browser and 
+    # connect to localhost:8888
+    # Password: vdmstest
+
 ## Other Images
 
 VDMS Server Version 2.0.0:
