@@ -58,6 +58,3 @@ VDMS Server Version 2.0.0:
 
     docker run --net=host -d intellabs/vdms:2.0.0
 
-VDMS Server with Descriptors Example (used at the HICSS19 tutorial):
-
-    docker run --net=host -d intellabs/vdms:hicss
