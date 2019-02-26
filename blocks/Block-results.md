@@ -1,6 +1,6 @@
 ### results
 
-Defines the information expected in the returned JSON response object when querying for something using FindImage/FindEntity calls.
+Defines the information expected in the returned JSON response object when querying for something using Find* calls.
 
 #### Parameters
 
@@ -15,6 +15,8 @@ Defines the information expected in the returned JSON response object when query
 * [optional] **sort**: specifies that we should sort the results by the first key provided. Once sorted, all operations on that particular find will happen on the sorted order by the key.
 
 * [optional] **limit**: specifies the maximum number of elements that will be returned. This is applied to all but the "count" option when specified.
+
+* [optional] **return_blob**: specifies whether you want a blob as a result of this call or not. Typically applies to images, videos, descriptors but can also be used for entities that were stored with a blob. Default is false for entities and true for others e.g. a blob will be returned unless this is set to false when asking for results in FindImage, FindVideo, FindDescriptors but not with FindEntity where the default is false. 
 
 
 While all the keywords listed above are optional, exactly one of 'list',
