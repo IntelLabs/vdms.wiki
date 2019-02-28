@@ -117,7 +117,7 @@ We can run the face detection over the photo, and run the descriptor extractor o
 
 Now that we have the descriptor for that person, we can ran a classification query to see if we have a close match based on the descriptor.
 
-    "ClassifyDescriptors": {
+    "ClassifyDescriptor": {
        "set": "party_faces",
        "k_closest": 1,          // We specify that we want a classification
                                 // based on the nearest neighbor
@@ -130,7 +130,7 @@ VDMS will perfom the similarity search, and classify the input descriptor based 
 
 Naturally, the closest neighbor will be the descriptor corresponding to "Ricky Fort", and the response will look like this:
 
-    "ClassifyDescriptors": {
+    "ClassifyDescriptor": {
         "status": "success",
         "label": "Ricky Fort"
     }  
@@ -139,11 +139,11 @@ Naturally, the closest neighbor will be the descriptor corresponding to "Ricky F
 
 We can also perform queries to find descriptors that have some specific properties. 
 
-For instance, suppose that we want to get all the descriptors from people that have certain age, as we are interested in studying some particular characteristis of those descriptors.
+For instance, suppose that we want to get all the descriptors from people that have certain age, as we are interested in studying some particular characteristics of those descriptors.
 
 We can run that query by doing:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "set": "party_faces",           // Specify the descriptor set
         "constraints": {
             "age": [">=", "30"]          // We want only those which correspond to people
@@ -155,7 +155,7 @@ We can run that query by doing:
 
 In this case, VDMS will return:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "status": "success",
         "entities": [
             {                       // Ricky Fort
@@ -184,7 +184,7 @@ For instance, suppose that we want to get all the descriptor that is the most si
 We can run that query by doing:
 
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "set": "party_faces",       // Specify the descriptor set
         "k_closest": 2,             // We specify that we want only the two nearest neighbor
         "radius": 243.434,          // We specify max distance we want this
@@ -208,7 +208,7 @@ Assume that the descriptor for Karen Smith also falls within that radius range.
 
 In this case, VDMS will return:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "status": "success",
         "entities": [
             {
@@ -232,7 +232,7 @@ Assume we want all the photos that where taken in 2015 and that had a face with 
 
 We can run that query by doing:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "set": "party_faces",       // Specify the descriptor set
         "radius": 243.434,          // We specify max distance we want this
                                     // descriptor to be from the query
@@ -266,7 +266,7 @@ Assume that the descriptor for Karen Smith also falls within that radius range, 
 
 In this case, VDMS will return:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "status": "success",
         "entities": [
             {
