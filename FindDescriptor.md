@@ -1,4 +1,4 @@
-## FindDescriptors Command 
+## FindDescriptor Command 
 
 We can perform queries to find descriptors that have some specific properties. We can also perform queries to find descriptors that are similar to some "query" descriptor. Descriptor blob(s) are returned unless "return_blob" is explicitly set to false in the "results" block (please see "results" block).
 
@@ -20,7 +20,7 @@ For instance, suppose that we want to get all the descriptors from people that h
 
 We can run that query by doing:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "set": "party_faces",           // Specify the descriptor set
         "constraints": {
             "age": [">=", "30"]          // We want only those which correspond to people
@@ -32,7 +32,7 @@ We can run that query by doing:
 
 In this case, VDMS will return:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "status": "success",
         "entities": [
             {                       // Let's say this represents Ricky Fort
@@ -57,7 +57,7 @@ Suppose that we want to get all the descriptors that are most similar to:
 
 We can run the following query:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "set": "party_faces",       // Specify the descriptor set
         "k_closest": 2,             // We specify that we want only the two nearest neighbor
         "radius": 243.434,          // We specify max distance we want this
@@ -81,7 +81,7 @@ Assume that the descriptor for Karen Smith also falls within that radius range.
 
 In this case, VDMS will return:
 
-    "FindDescriptors": {
+    "FindDescriptor": {
         "status": "success",
         "entities": [
             {
