@@ -16,10 +16,11 @@ The bare minimum requirement for this call is the descriptor set we should look 
             "k_closest": 1              // Classify using one nearest neighbor
         }
     }
+    
     + blob
 
-   // This returns the result as follows:
-   "ClassifyDescriptors": {
-       "status": "success",
-       "label": "Ricky Fort"
-   }  
+    // This returns the result as follows:
+    "ClassifyDescriptors": {
+        "status": "success",
+        "label": "Ricky Fort"
+    }  
