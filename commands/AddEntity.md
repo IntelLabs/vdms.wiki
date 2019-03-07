@@ -39,10 +39,9 @@ was provided, this will cause an exception.
 
     "AddEntity" : {
         "class" : "Person",
-        "_ref": 1234
+        "_ref": 1234,
         "properties" : {
             "Name" : "Jane Doe",
-            "Ethnicity" : "Asian",
             "Gender": "F",
             "Email": "jane.doe@xyz.com"
         }
@@ -54,7 +53,7 @@ was provided, this will cause an exception.
 
     "AddEntity" : {
         "class" : "Person",
-        "_ref": 1234
+        "_ref": 1234,
         "constraints" : {
             "Email": [ "==", "jane.doe@xyz.com" ],
         }
@@ -71,7 +70,7 @@ was provided, this will cause an exception.
 
     "AddEntity" : {
         "class" : "Visit",
-        "_ref": 4567
+        "_ref": 4567,
         "properties" : {
              "start": {"_date", "Mon Aug 7 10:59:24 PDT 2017"}
              "end": {"_date", "Mon Aug 7 12:59:24 PDT 2017"}
