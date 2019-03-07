@@ -21,8 +21,8 @@ One Example of a query using this keyword:
         "class" : "Visit",
         "_ref": 4567
         "properties" : {
-             "start": {"_date", "Mon Aug 7 10:59:24 PDT 2017"}
-             "end": {"_date", "Mon Aug 7 12:59:24 PDT 2017"}
+             "start": {"_date": "Mon Aug 7 10:59:24 PDT 2017"}
+             "end":   {"_date": "Mon Aug 7 12:59:24 PDT 2017"}
              }
     }
 
