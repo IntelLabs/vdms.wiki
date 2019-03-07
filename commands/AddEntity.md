@@ -1,7 +1,7 @@
 ### AddEntity Command
 
 Adds a new entity. This method can check if the
-entity already exists contraints block is provided. But this command
+entity already exists constraints block is provided. But this command
 is not for updating an existing node (we will add that later). The local id
 allows an application to chain this command with following operations.
 
@@ -72,8 +72,8 @@ was provided, this will cause an exception.
         "class" : "Visit",
         "_ref": 4567,
         "properties" : {
-             "start": {"_date", "Mon Aug 7 10:59:24 PDT 2017"}
-             "end": {"_date", "Mon Aug 7 12:59:24 PDT 2017"}
+             "start": {"_date": "Mon Aug 7 10:59:24 PDT 2017"}
+             "end": {"_date": "Mon Aug 7 12:59:24 PDT 2017"}
              }
     }
 
@@ -82,8 +82,8 @@ was provided, this will cause an exception.
     "AddEntity" : {
         "class" : "Visit",
         "properties" : {
-             "start": {"_date", "Mon Aug 7 10:59:24 PDT 2017"}
-             "end": {"_date", "Mon Aug 7 12:59:24 PDT 2017"}
+             "start": {"_date": "Mon Aug 7 10:59:24 PDT 2017"}
+             "end": {"_date": "Mon Aug 7 12:59:24 PDT 2017"}
              }
 
     }
