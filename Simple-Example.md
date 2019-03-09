@@ -11,7 +11,7 @@ Let's start by connectin to VDMS.
 import vdms
 import json
 
-db = vdms.VDMS()
+db = vdms.vdms()
 db.connect("localhost") # Will connecto to localhost on port 55555
 ```
 
