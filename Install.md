@@ -20,7 +20,7 @@
   * ./configure
   * make && make check
   * sudo make install
-  * sudo ldconfg
+  * sudo ldconfig
 
 * valijson
   * git clone https://github.com/tristanpenman/valijson.git
@@ -29,7 +29,7 @@
   * This is a headers-only library, no compilation/installation necessary
 
 * Persistent Memory Graph Database (PMGD)
-  * Download version 1.0.0 from: https://github.com/IntelLabs/pmgd/releases
+  * Download version 2.0.0 from: https://github.com/IntelLabs/pmgd/releases
   * Follow installation instructions
 
 * Visual Compute Library
