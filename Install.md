@@ -33,7 +33,7 @@
   * Follow installation instructions
 
 * Visual Compute Library
-  * Download version 0.1.0 from: https://github.com/IntelLabs/vcl/releases
+  * Download version 1.0.0 from: https://github.com/IntelLabs/vcl/releases
   * Follow installation instructions
 
 ### Python Client Module
