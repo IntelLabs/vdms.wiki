@@ -1,4 +1,6 @@
 ## Installation
+The most up to date instructions can always be found in the install.md file in the main
+source folder.
 
 ### Dependencies
 
