@@ -38,7 +38,7 @@ number of results.
     // Get "name" and "format" properties for the first 150 results
     "results": {
         "list": ["name", "format"],
-     "limit": 150,
+        "limit": 150,
     }
 
 
@@ -50,14 +50,14 @@ number of results.
 
     // Return only the first 2 instances, and average the value of those 2.
     "results": {
-        "average": ["age"],
+        "average": "age",
         "limit" : 2 // only average first 2
     }
 
 
-    // Resturn the sum of the "number_of_cars" properties for all entities
+    // Returns the sum of the "number_of_cars" properties for all entities
     "results": {
-        "sum": ["number_of_cars"],
+        "sum": "number_of_cars",
     }
 
 
