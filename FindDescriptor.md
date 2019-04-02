@@ -1,6 +1,6 @@
 ## FindDescriptor Command
 
-We can perform queries to find descriptors that have some specific properties. We can also perform queries to find descriptors that are similar to some "query" descriptor. Descriptor blob(s) are returned unless "return_blob" is explicitly set to false in the "results" block (please see "results" block).
+We can perform queries to find descriptors that have some specific properties. We can also perform queries to find descriptors that are similar to some "query" descriptor. Descriptor blob(s) are returned unless "blob" is explicitly set to false in the "results" block (please see "results" block).
 
 ### Parameters
 
