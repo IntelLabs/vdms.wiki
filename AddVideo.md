@@ -68,22 +68,20 @@ The parameters for the various operations supported are:
     {    
      "AddVideo":
        {
-           format” : store it in this format ( Mp4)
-          "properties" : 
-           {
-           "Name" : "The God Father",
-           "Length" : 120 ,
-            "Format" : “AVI” // read in this format
-           }
-       “constraints: {
-        “Name” : [ “==” , “ The God Father”] 
-       }
-      “Operation”:
-                 {
-               //here add the list of operations you wish to apply to the videao while adding it 
-              }
+          "container” : "mp4",
+          "properties" : {
+              "name" : "The God Father",
+              lLength" : 120
+          }
+          "constraints": {
+              "Name" : [ “==” , “ The God Father”] 
+          }
+          "operations”: {
+                  // here add the list of operations you wish to apply 
+                  // to the video while adding it (see examples below) 
+          }
         }
-      }
+     }
 
     +blob // the actual video file as a blob
 
