@@ -54,7 +54,7 @@ quantity)
     * we can first use the FindEntity call described above to get a reference
     * and then use that as a starting point for expanding on to the entities we
     * want to get to: e.g in the two calls here, we first find the Visit entity
-    * and then look for areas in that visit (connected to the Visit entity by the 
+    * and then look for areas in that visit (connected to the Visit entity by the
     * connection VisitedDuring). No constraints are placed on the
     * areas returned. The results block indicates that we want to see the
     * names of those areas.
