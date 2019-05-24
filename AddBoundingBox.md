@@ -6,7 +6,7 @@ to VDMS, where the entity added has a preset class of BoundingBox.
 
 ### Parameters
 * [optional] [[_ref|Keywords]]: for reference
-* [optional] **image**: reference to an existing image/frame (from an AddImage or FindImage call earlier in the transaction)
+* [optional] image: reference to an existing image/frame (from an AddImage or FindImage call earlier in the transaction)
 
 ### Blocks
 * [required] [[rectangle|Block-rectangle]]
