@@ -27,6 +27,7 @@ Basic Building Blocks
   * [constraints](Block-constraints)
   * [results](Block-results)
   * [link](Block-link)
+  * [rectangle](Block-rectangle)
 
 Insert
   * [AddEntity](AddEntity)
