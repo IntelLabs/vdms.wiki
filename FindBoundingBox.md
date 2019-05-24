@@ -5,8 +5,8 @@ the **blob** keyword can be set to true in the [[results|Block-results]] block a
 
 ### Parameters
 * [optional] [[_ref|Keywords]]: local id to be used as reference for a given entity.
-* [optional] **unique**: indicates whether a single element is expected to match that condition.
-* [optional] **image**: reference to an image or a frame
+* [optional] unique: indicates whether a single element is expected to match that condition.
+* [optional] image: reference to an image or a frame
 
 ### Blocks
 * [optional] [[rectangle|Block-rectangle]]
