@@ -35,6 +35,7 @@ Insert
   * [AddVideo](AddVideo)
   * [AddDescriptorSet](AddDescriptorSet)
   * [AddDescriptor](AddDescriptor)
+  * [AddBoundingBox](AddBoundingBox)
 
 Query
   * [FindEntity](FindEntity)
@@ -43,12 +44,14 @@ Query
   * [FindVideo](FindVideo)
   * [FindDescriptor](FindDescriptor)
   * [ClassifyDescriptor](ClassifyDescriptor)
+  * [FindBoundingBox](FindBoundingBox)
 
 Update
   * [UpdateEntity](UpdateEntity)
   * [UpdateConnection](UpdateConnection)
   * [UpdateImage](UpdateImage)
   * [UpdateVideo](UpdateVideo)
+  * [UpdateBoundingBox](UpdateBoundingBox)
 
 [Returned Status](Returned-Status)
 
