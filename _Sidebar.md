@@ -43,6 +43,7 @@ Query
   * [FindConnection](FindConnection)
   * [FindImage](FindImage)
   * [FindVideo](FindVideo)
+  * [FindFrames](FindFrames)
   * [FindDescriptor](FindDescriptor)
   * [ClassifyDescriptor](ClassifyDescriptor)
   * [FindBoundingBox](FindBoundingBox)
