@@ -11,6 +11,7 @@ Note that the interval parameter is not supported by commands that operate on im
 * frames: list of frame indexes 
 * [optional] _ref: for reference
 * [optional] format: Specify the format used for returned images [jpg, png]. Default is png.
+* [optional] unique: [True or False]. Indicates whether a single element is expected to match that condition.
 
 ## Blocks
 
