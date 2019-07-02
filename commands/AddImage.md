@@ -14,7 +14,7 @@ then such a link is also added in the metadata database.
 ### Parameters
 
 * [optional] _ref: for reference.
-* [optional] format: Specify the format used to store the image [jpg, png, tdb]. Default is tdb.
+* [optional] format: Specify the format used to store the image [jpg, png, tdb]. By default, the image will be kept in its original format.
 
 ### Blocks
 
