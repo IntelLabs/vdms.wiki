@@ -24,7 +24,7 @@ Note that the interval parameter is not supported by commands that operate on im
     // Find the video and returns 1st, 10th, and 100th frames of it
     {
       "FindFrames": {
-          "frames" : [1, 10, 100],
+          "frames" : [0, 9, 99],
           "constraints" : {
               "name" : ["==", "Spongebob Squarepants"},
           }
@@ -40,8 +40,8 @@ Note that the interval parameter is not supported by commands that operate on im
           "operations": [
           {
               "type": "interval",
-              "start": 1,
-              "stop" : 100,
+              "start": 0,
+              "stop" : 99,
               "step" : 5
           },
           {
