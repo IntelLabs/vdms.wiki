@@ -12,7 +12,7 @@
 
 [Descriptors Tutorial](Descriptors-Tutorial)
 
-## API (v2.0.0)
+## API (v2.0.0++)
 [Description](API-Description)
 
 [Schema Definition](Schema)
