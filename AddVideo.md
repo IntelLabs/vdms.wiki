@@ -33,15 +33,15 @@ as passed in the video blob, the "coder" and "container" parameters must be skip
 
 VDMS supports the following codecs:
 
-* xvid ("codec": "xvid")
-* h264 ("codec": "x264" or "codec": "avc1")
-* h263 ("codec": "u263")
+* xvid
+* h264
+* h263
 
 VDMS supports the following video containers:
 
-* mp4 ("containter": "mp4")
-* avi ("containter": "avi")
-* mov ("containter": "mov")
+* mp4
+* avi
+* mov
 
 
 VDMS uses OpenCV/ffmpeg to operate on videos, so any codec/container available
