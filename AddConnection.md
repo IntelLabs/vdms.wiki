@@ -15,7 +15,7 @@ typical example would be the timestamp of when a relationship was established.
 
 * ref1: name of entity class.
 * ref2: name of entity class.
-* [optional] class: name of entity class.
+* class: name of entity class.
 
 ### Blocks
 * [optional] properties
