@@ -16,6 +16,7 @@ then such a link is also added to the metadata database.
 * [optional] [[_ref|Keywords]]: for reference
 * [optional] codec: indicates the codec to be transcoded.
 * [optional] container: indicates the container used for the video file
+* [optional] index_frames: triggers key-frame index extraction on the video. This information will be used by [[FindFrames|FindFrames]] command to perform partial decoding rather than full decoding, which results in reduced memory consumption and faster command execution. More details will be available under [[FindFrames|FindFrames]] once the feature is complete.
 
 ### Blocks
 * [optional] [[properties|Block-properties]]
