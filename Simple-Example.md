@@ -38,7 +38,7 @@ all_queries = []
 all_queries.append(query)
 
 print "Query Sent: "
-vdms.aux_print_json(all_queries)
+print(all_queries)
 
 response, res_arr = db.query(all_queries)
 ```
@@ -138,7 +138,7 @@ query["AddEntity"] = addEntity
 all_queries.append(query)
 
 print "Query Sent:"
-vdms.aux_print_json(all_queries)
+print(all_queries)
 
 response, res_arr = db.query(all_queries)
 ```
