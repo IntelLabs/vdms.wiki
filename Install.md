@@ -185,8 +185,8 @@ You may need to change proxy setting for Maven if you are behind a proxy like th
   * This is a headers-only library, no compilation/installation necessary
 
 ### Install VDMS
-    git clone https://github.com/omp87/vdms.git &&\
-    cd vdms && git checkout distributed_vdms &&\
+    git clone https://github.com/IntelLabs/vdms.git &&\
+    cd vdms && git checkout develop &&\
     git submodule update --init --recursive && \
     cd vdms && mkdir build && cd build && cmake .. && make -j16 && \
     cp ../config-vdms.json . 
@@ -194,7 +194,7 @@ You may need to change proxy setting for Maven if you are behind a proxy like th
 
 
 ## Compilation
-This version of VDMS treats PMGD as a submodule so both libraries are compiled at one time. After entering the vdms directory, the command "git sumodule update --init --recursive" will pull pmgd into the appropriate directory. Futhermore, Cmake is used to compile all directories. When compiling on a target with Optane persistent memory, use the command set
+This version of VDMS treats PMGD as a submodule so both libraries are compiled at one time. After entering the vdms directory, the command "git submodule update --init --recursive" will pull pmgd into the appropriate directory. Furthermore, Cmake is used to compile all directories. When compiling on a target with Optane persistent memory, use the command set
 
 mkdir build && cd build && cmake -DCMAKE_CXX_FLAGS='-DPM' .. && make -j<<number of threads to use for compiling>>
 
