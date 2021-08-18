@@ -21,6 +21,8 @@
 
 [Keywords](Keywords)
 
+[Deletion Capabilities](Deletion-Capabilities)
+
 Basic Building Blocks
   * [properties](Block-properties)
   * [operations](Block-operations)
