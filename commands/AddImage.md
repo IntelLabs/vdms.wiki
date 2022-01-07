@@ -23,6 +23,9 @@ then such a link is also added in the metadata database.
 * [optional] constraints
 * [optional] link
 
+### Inference Image Format
+When ingesting an image, VDMS uses OpenCV calls to read the image and extract metadata (imread). This image is then saved (imwrite). This can result  in a change in image quality more for lossy image formats (jpg). The resulting loss has been shown to impact the accuracy of inference algorithms. If VDMS is being integrated into an inference workflow, it is recommended to use 'png', a lossless format.
+
 ### Examples
 
     // Insert an image, save it as png, and apply a threshold operation
