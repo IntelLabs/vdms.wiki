@@ -54,7 +54,7 @@ A new feature  enabled by VDMS allows for all ingested data to have a set expira
     "db_root_path": "db",\
     "more-info": "github.com/IntelLabs/vdms"\
     "autodelete_interval_s" : 20\
-}\
+}
 
 ### Auto Auto-Deletion config-vdms.json
 {\
