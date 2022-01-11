@@ -3,8 +3,8 @@ Starting with version 2.2, VDMS supports custom image manipulation functions whe
 
 The three components of VCL custom function are the VCL function within the VDMS server process, the local process that performs custom image manipulation, and the client code. A user invokes the AddImage command using the ”custom” operation and the “custom_operation_type” keys along with the required operands needed by this function. When the function enqueue_operations from within the ImageCommand class iterates through the operands and detects the user requests to perform a custom function, VCL performs a transaction with a local handler process that manipulates the passed image. This includes 1) performing a check to ensure the custom process is running, 2) placing the image and operands into shared memory 3) awaiting a response from local process. The client code ultimately invokes the custom function similarly to the preciously supported operands. The implementation follows the same flow as the original enque_operations function which allows users to chain together multiple image manipulation steps.
 
-## VDMS Process  hook (src/vcl/CustomVCL.cc)
-The function custom_vcl_function is responsible for passing the image and operands to another local process and awaiting the response. First, a shared memory and shared messages are initialized to facilitate the inter-process communication. The application file “vdms” is used by both the vdms process and the handler process to generate tokens used for shared memory and shared messages. 
+## VDMS Process 
+The function custom_vcl_function is responsible for passing the image and operands to another local process and awaiting the response. First, a shared memory and shared messages are initialized to facilitate the inter-process communication. The application file “vdms” is used by both the vdms process and the handler process to generate tokens used for shared memory and shared messages. This code can be found in src/vcl/CustomVCL.cc.
 
 
     key_t key_ctl_host_remote;
