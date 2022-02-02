@@ -12,6 +12,12 @@
 
 [Descriptors Tutorial](Descriptors-Tutorial)
 
+[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
+
+[Deletion Capabilities](Deletion-Capabilities)
+
+[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
+
 ## API (v2.0.0++)
 [Description](API-Description)
 
@@ -20,8 +26,6 @@
 [ConfigFile](ConfigFile)
 
 [Keywords](Keywords)
-
-[Deletion Capabilities](Deletion-Capabilities)
 
 Basic Building Blocks
   * [properties](Block-properties)
