@@ -61,12 +61,12 @@ Here is the detailed process of installation of VDMS dependencies.
      && cd ../../zlib/ && \
     mkdir build && cd build && cmake -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE .. && make -j8 && 
     make install && \
-    cd /grpc/cmake && mkdir build && cd build && cmake -DgRPC_INSTALL=ON                     
+    cd grpc/cmake && mkdir build && cd build && cmake -DgRPC_INSTALL=ON                     
      -DRPC_BUILD_TESTS=OFF -DgRPC_ABSL_PROVIDER=package \
     -DgRPC_CARES_PROVIDER=package -DgRPC_PROTOBUF_PROVIDER=package DgRPC_RE2_PROVIDER=package 
     -DgRPC_SSL_PROVIDER=package \
     -DgRPC_ZLIB_PROVIDER=package -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE ../.. && make -j8 && 
-     make install
+     sudo make install
 
 ### Install gtest
 
