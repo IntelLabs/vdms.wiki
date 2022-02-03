@@ -99,7 +99,7 @@ you need to do the following steps to get it to work correctly:
     ./configure
     make && make check
     sudo make install
-    sudo ldconfg
+    sudo ldconfig
 
 **Note**: protobuf v3.9+ is required
 (previous versions cause problems in some systems)
