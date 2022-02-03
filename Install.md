@@ -186,8 +186,8 @@ You may need to change proxy setting for Maven if you are behind a proxy like th
 
 ### Install VDMS
     git clone https://github.com/IntelLabs/vdms.git &&\
-    cd vdms && git checkout develop &&\
-    git submodule update --init --recursive && \
+    cd vdms &&  git checkout develop && git submodule update --init --recursive && \
+     cd src/pmgd && git checkout develop  && \
     cd vdms && mkdir build && cd build && cmake .. && make -j16 && \
     cp ../config-vdms.json . 
 
