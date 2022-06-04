@@ -18,6 +18,8 @@
 
 [Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
 
+[Backup and Restoring Options](https://github.com/IntelLabs/vdms/wiki/VDMS-Backup-and-Restoring-Options)
+
 ## API (v2.0.0++)
 [Description](API-Description)
 
