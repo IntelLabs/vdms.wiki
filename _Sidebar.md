@@ -20,9 +20,9 @@
 
 [Backup and Restoring Options](https://github.com/IntelLabs/vdms/wiki/VDMS-Backup-and-Restoring-Options)
 
-[Run-Kafka-VDMS-Example] (https://github.com/IntelLabs/vdms/wiki/Run-Kafka-VDMS-Example)
+[Kafka-VDMS](https://github.com/IntelLabs/vdms/wiki/Run-Kafka-VDMS-Example)
 
-[FLINNG Details] (https://github.com/IntelLabs/vdms/wiki/FLINNG-Library-and-Performance-Details)
+[FLINNG Details](https://github.com/IntelLabs/vdms/wiki/FLINNG-Library-and-Performance-Details)
 
 
 ## API (v2.0.0++)
