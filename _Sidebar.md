@@ -19,6 +19,7 @@
 [Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
 
 [Backup and Restoring Options](https://github.com/IntelLabs/vdms/wiki/VDMS-Backup-and-Restoring-Options)
+[VDMS KAFKA ] (https://github.com/IntelLabs/vdms/wiki/Run-Kafka-VDMS-Example)
 
 ## API (v2.0.0++)
 [Description](API-Description)
