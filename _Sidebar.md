@@ -10,7 +10,9 @@
 
 [Images Example](Images-Example)
 
-[Descriptors Tutorial](Descriptors-Tutorial)
+[Descriptors: Tutorial](Descriptors-Tutorial)
+
+[Descriptors: FLINNG Library](FLINNG-Library-and-Performance)
 
 [Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
 
@@ -18,11 +20,9 @@
 
 [Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
 
-[Backup and Restoring Options](https://github.com/IntelLabs/vdms/wiki/VDMS-Backup-and-Restoring-Options)
+[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
 
-[Kafka-VDMS](https://github.com/IntelLabs/vdms/wiki/Run-Kafka-VDMS-Example)
-
-[FLINNG Details](https://github.com/IntelLabs/vdms/wiki/FLINNG-Library-and-Performance-Details)
+[Kafka-VDMS](Run-Kafka-VDMS-Example)
 
 
 ## API (v2.0.0++)
