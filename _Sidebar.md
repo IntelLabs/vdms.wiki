@@ -6,24 +6,6 @@
 
 [Docker](Docker)
 
-[Simple Example](Simple-Example)
-
-[Images Example](Images-Example)
-
-[Descriptors: Tutorial](Descriptors-Tutorial)
-
-[Descriptors: FLINNG Library](FLINNG-Library-and-Performance)
-
-[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
-
-[Deletion Capabilities](Deletion-Capabilities)
-
-[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
-
-[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
-
-[Kafka-VDMS](Run-Kafka-VDMS-Example)
-
 
 ## API (v2.0.0++)
 [Description](API-Description)
@@ -35,44 +17,61 @@
 [Keywords](Keywords)
 
 Basic Building Blocks
-  * [properties](Block-properties)
-  * [operations](Block-operations)
+  * [collections](Block-collections)
   * [constraints](Block-constraints)
-  * [results](Block-results)
   * [link](Block-link)
+  * [operations](Block-operations)
+  * [properties](Block-properties)
   * [rectangle](Block-rectangle)
+  * [results](Block-results)
 
 Insert
-  * [AddEntity](AddEntity)
+  * [AddBoundingBox](AddBoundingBox)
   * [AddConnection](AddConnection)
+  * [AddDescriptor](AddDescriptor)
+  * [AddDescriptorSet](AddDescriptorSet)
+  * [AddEntity](AddEntity)
   * [AddImage](AddImage)
   * [AddVideo](AddVideo)
-  * [AddDescriptorSet](AddDescriptorSet)
-  * [AddDescriptor](AddDescriptor)
-  * [AddBoundingBox](AddBoundingBox)
 
 Query
-  * [FindEntity](FindEntity)
-  * [FindConnection](FindConnection)
-  * [FindImage](FindImage)
-  * [FindVideo](FindVideo)
-  * [FindFrames](FindFrames)
-  * [FindDescriptor](FindDescriptor)
   * [ClassifyDescriptor](ClassifyDescriptor)
   * [FindBoundingBox](FindBoundingBox)
+  * [FindConnection](FindConnection)
+  * [FindDescriptor](FindDescriptor)
+  * [FindEntity](FindEntity)
+  * [FindFrames](FindFrames)
+  * [FindImage](FindImage)
+  * [FindVideo](FindVideo)
 
 Update
-  * [UpdateEntity](UpdateEntity)
+  * [UpdateBoundingBox](UpdateBoundingBox)
   * [UpdateConnection](UpdateConnection)
+  * [UpdateEntity](UpdateEntity)
   * [UpdateImage](UpdateImage)
   * [UpdateVideo](UpdateVideo)
-  * [UpdateBoundingBox](UpdateBoundingBox)
 
 [Returned Status](Returned-Status)
 
-## Misc
+## Guides
 
-[Archive a VDMS Database](Archive-a-VDMS-Database)
+[Simple Example](Simple-Example)
+
+[Images Example](Images-Example)
+
+[Descriptors Tutorial](Descriptors-Tutorial)
+
+[FLINNG Library and Performance](FLINNG-Library-and-Performance)
+
+[Deletion Capabilities](Deletion-Capabilities)
+
+[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
+
+[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
+
+[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
+
+[Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
 ## Contribute
 

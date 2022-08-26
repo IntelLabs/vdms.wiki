@@ -28,6 +28,10 @@ Currently, the code produces the following output:
 2. `<filename>.json` file that saves the configuration of the DB at the moment of backing it up. The `<filename>` is the same as the compressed backup file.
 
 
+### Manual Archiving
+To manually copy/archive a VDMS database ***only***, please see [Archive a VDMS Database](Archive-a-VDMS-Database).
+
+
 ## Restoring the backup DB
 In order to restore a version named `WedMay1816:37:122022.tar.gz`, for example, apply the following steps:
 1. Locate the backup file of interest, i.e. `<backup_path>/WedMay1816:37:122022.tar.gz`.
