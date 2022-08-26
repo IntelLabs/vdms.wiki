@@ -7,6 +7,27 @@
 [Docker](Docker)
 
 
+## Guides
+
+[Simple Example](Simple-Example)
+
+[Images Example](Images-Example)
+
+[Descriptors Tutorial](Descriptors-Tutorial)
+
+[FLINNG Library and Performance](FLINNG-Library-and-Performance)
+
+[Deletion Capabilities](Deletion-Capabilities)
+
+[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
+
+[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
+
+[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
+
+[Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
+
+
 ## API (v2.0.0++)
 [Description](API-Description)
 
@@ -53,25 +74,6 @@ Update
 
 [Returned Status](Returned-Status)
 
-## Guides
-
-[Simple Example](Simple-Example)
-
-[Images Example](Images-Example)
-
-[Descriptors Tutorial](Descriptors-Tutorial)
-
-[FLINNG Library and Performance](FLINNG-Library-and-Performance)
-
-[Deletion Capabilities](Deletion-Capabilities)
-
-[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
-
-[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
-
-[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
-
-[Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
 ## Contribute
 
