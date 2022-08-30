@@ -61,7 +61,7 @@ The `cells_per_row`, `num_hash_tables` and `hashes_per_table` will all affect th
 We are also working on a standalone VDMS autotune tool (will be released in the future) that can help guide users on how to set the parameters of the different libraries supported by VDMS (FAISS, FLINNG, etc.) given a dataset of certain dimensions and probability distribution. <br><br>
   
 # Sample of Performance
-[[images/FLINNG/performance.png|FLINNG Sample Performance]]
+[[/images/FLINNG/performance.png|FLINNG Sample Performance]]
 <!-- <figure><img src="images/FLINNG/performance.png"><figcaption>FLINNG Sample Performance</figcaption></figure> -->
 
 Testing on YFCC100M dataset with 4K dimension each, the figure shows a typical query time for R1@1 accuracy for FLINNG compared to other algorithms. FLINNG was 3.4 times faster than FAISS (IVF Flat Index) at the 0.99 recall level on YFCC100M with an order of magnitude faster indexing time for the dataset.<br><br>
