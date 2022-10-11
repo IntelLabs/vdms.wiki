@@ -11,7 +11,7 @@ To download the docker image and run the VDMS Server:
 The VDMS server will be listening to connection 
 on its default TCP port (55555).
 
-## VDMS Server + Jupyter Notebook Image
+<!-- ## VDMS Server + Jupyter Notebook Image
 
 This image contains an instance of VDMS server running, 
 together with the Python client module and a Jupyter Notebook
@@ -56,5 +56,5 @@ to the notebook. Password: vdmstest
 
 VDMS Server Version 2.0.0:
 
-    docker run --net=host -d intellabs/vdms:2.0.0
+    docker run --net=host -d intellabs/vdms:2.0.0 -->
 
