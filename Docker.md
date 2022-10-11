@@ -1,4 +1,5 @@
 ## VDMS Server Docker Image
+Our VDMS Docker Image is publicly available on [DockerHub](https://hub.docker.com/repository/docker/intellabs/vdms).
 
 To download the docker image and run the VDMS Server:
 
