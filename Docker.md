@@ -51,10 +51,10 @@ to the notebook. Password: vdmstest
     # Now you can go to your browser and
     # connect to localhost:8888
     # Password: vdmstest -->
-<!--
+
 ## Other Images
 
 VDMS Server Version 2.3.0:
 
     docker run --net=host -d intellabs/vdms:v2.3.0
- -->
+
