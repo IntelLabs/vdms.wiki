@@ -9,33 +9,38 @@
 
 ## Guides
 
-[Simple Example](Simple-Example)
+[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
 
-[Images Example](Images-Example)
+[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
+
+[CSV Plugin for C++ Client](CSV-Plugin-for-C%2B%2B-Client)
+
+[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
+
+[Deletion Capabilities](Deletion-Capabilities)
 
 [Descriptors Tutorial](Descriptors-Tutorial)
 
 [FLINNG Library and Performance](FLINNG-Library-and-Performance)
 
-[Deletion Capabilities](Deletion-Capabilities)
-
-[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
-
-[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
-
-[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
+[Images Example](Images-Example)
 
 [Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
+[Simple Example](Simple-Example)
+
 
 ## API (v2.0.0++)
-[Description](API-Description)
 
-[Schema Definition](Schema)
+[Description](API-Description)
 
 [ConfigFile](ConfigFile)
 
 [Keywords](Keywords)
+
+[Returned Status](Returned-Status)
+
+[Schema Definition](Schema)
 
 Basic Building Blocks
   * [collections](Block-collections)
@@ -47,6 +52,7 @@ Basic Building Blocks
   * [results](Block-results)
 
 Insert
+  * [AddBlob](AddBlob)
   * [AddBoundingBox](AddBoundingBox)
   * [AddConnection](AddConnection)
   * [AddDescriptor](AddDescriptor)
@@ -57,6 +63,7 @@ Insert
 
 Query
   * [ClassifyDescriptor](ClassifyDescriptor)
+  * [FindBlob](FindBlob)
   * [FindBoundingBox](FindBoundingBox)
   * [FindConnection](FindConnection)
   * [FindDescriptor](FindDescriptor)
@@ -66,13 +73,12 @@ Query
   * [FindVideo](FindVideo)
 
 Update
+  * [UpdateBlob](UpdateBlob)
   * [UpdateBoundingBox](UpdateBoundingBox)
   * [UpdateConnection](UpdateConnection)
   * [UpdateEntity](UpdateEntity)
   * [UpdateImage](UpdateImage)
   * [UpdateVideo](UpdateVideo)
-
-[Returned Status](Returned-Status)
 
 
 ## Contribute
