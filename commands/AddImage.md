@@ -1,7 +1,9 @@
 ### AddImage Command
 
 This call allows the application to add an image in VDMS. The bare minimum
-requirement for this call is the image blob. While the application can choose
+requirement for this call is the image blob.
+The binary image blob should follow the json string.
+While the application can choose
 to associate no properties or no collections with this image, it will make it
 harder to find the image later in such situations. In all scenarios, this call
 will also lead to an addition of an entity with class "Image" into the
@@ -27,46 +29,60 @@ then such a link is also added in the metadata database.
 When ingesting an image, VDMS uses OpenCV calls to read the image and extract metadata (imread). This image is then saved (imwrite). This can result  in a change in image quality more for lossy image formats (jpg). The resulting loss has been shown to impact the accuracy of inference algorithms. If VDMS is being integrated into an inference workflow, it is recommended to use 'png', a lossless format.
 
 ### Examples
+```bash
+// Insert an image, save it as png, and apply a threshold operation
+// before storing.
+[
+    {
+        "AddImage":
+        {
+            "format": "png",
+            "operations": [
+                {
+                    "type": "threshold",
+                    "value": 155
+                }
+            ],
 
-    // Insert an image, save it as png, and apply a threshold operation
-    // before storing.
-
-    "AddImage": {
-
-        "format": "png",
-        "operations": [
+            "properties":
             {
-               "type": "threshold",
-               "value": 155
+                "type": "scan",
+                "part": "brain"
             }
-        ],
-
-       "properties": {
-           "type": "scan",
-           "part": "brain"
-       }
-    }
-
-    // Insert an image linked to a patient found using FindEntity
-
-    "FindEntity": {
-        "_ref": 34,
-        "class": "patient",
-        "constraints" : {
-            "bcr_patient_barc": [ "==", "TCGA-02-0070" ]
         }
     }
-    "AddImage": {
-        "format": "jpg",
-        "operations": [
-          {
-           "type": "threshold",
-           "value": 155
-          }
-        ],
-       "link": {
-           "class": "scan_for",
-           "ref": 34,
-           "direction": "in"
-       }
+]
++blob // the actual image as a blob
+
+
+// Insert an image linked to a patient found using FindEntity
+[
+    {
+        "FindEntity":
+        {
+            "_ref": 34,
+            "class": "patient",
+            "constraints" : {
+                "bcr_patient_barc": [ "==", "TCGA-02-0070" ]
+            }
+        },
+        "AddImage":
+        {
+            "format": "jpg",
+            "operations": [
+                {
+                "type": "threshold",
+                "value": 155
+                }
+            ],
+            "link": {
+                "class": "scan_for",
+                "ref": 34,
+                "direction": "in"
+            }
+        }
     }
+]
++ blob
+```
+***Note:*** For full example, please see [Wiki: Images Example](https://github.com/IntelLabs/vdms/wiki/Images-Example), [C++ Test: add_image](https://github.com/IntelLabs/vdms/blob/master/tests/unit_tests/client_image.cc#L5), or [Python Test: insertImage](https://github.com/IntelLabs/vdms/blob/master/tests/python/TestImages.py#L32).

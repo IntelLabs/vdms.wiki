@@ -46,6 +46,20 @@ that are common for both Images and Videos.
     * "angle": Rotation angle.
     * "resize": Flag to specify whether the image will be resized so that the rotated image fits (resize = true), or if the image will be kept the same size (resize = false).
 
+* **User Defined Operations**: *(See [User Defined Operations](User-Defined-Operations) for more details)*
+    * "type": "userOp"
+    * "options":
+        * "id": Mandatory parameter which specifies the operation to be executed and should be a key in the functions parameter of the settings.json file.
+        * "format": (Optional) Specifies the format in which the image is required. Default is `jpg`.
+        * "port": Port on which the message queue will be listening and writing.
+
+* **Remote Operations**: *(See [Remote Operations](Remote-Operations) for more details)*
+    * "type": "remoteOp"
+    * "url": URL for the API endpoint
+    * "options":
+        * "id": Mandatory parameter which specifies the operation to be executed and should be same as the file name used by the python script on the remote server.
+        * "format": (Optional) Specifies the format in which the image is required. Default is `jpg`.
+
 #### Extra Operations for Videos
 
 * **interval**:
