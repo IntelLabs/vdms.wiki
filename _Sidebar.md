@@ -1,10 +1,11 @@
-[Home](home)
+[Home](Home)
 
 ## Getting Started
 
+[Docker](Docker)
+
 [Installation](Install)
 
-[Docker](Docker)
 
 
 ## Guides
@@ -28,6 +29,10 @@
 [Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
 [Simple Example](Simple-Example)
+
+[User Defined Operations](User-Defined-Operations)
+
+[Remote Operations](Remote-Operations)
 
 
 ## API (v2.0.0++)
