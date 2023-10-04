@@ -20,6 +20,8 @@
 
 [Deletion Capabilities](Deletion-Capabilities)
 
+[Descriptors Memory Usage](Descriptor-Memory-Usage)
+
 [Descriptors Tutorial](Descriptors-Tutorial)
 
 [FLINNG Library and Performance](FLINNG-Library-and-Performance)
@@ -28,11 +30,15 @@
 
 [Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
+[Query Handler Development](Query-Handler-Development)
+
+[Remote Operations](Remote-Operations)
+
+[Remote Storage in VDMS](Remote-Storage-in-VDMS)
+
 [Simple Example](Simple-Example)
 
 [User Defined Operations](User-Defined-Operations)
-
-[Remote Operations](Remote-Operations)
 
 
 ## API (v2.0.0++)

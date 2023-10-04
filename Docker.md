@@ -54,7 +54,7 @@ to the notebook. Password: vdmstest
 
 ## Other Images
 
-VDMS Server Version 2.4.0:
+VDMS Server Version 2.5.0:
 
-    docker run --net=host -d intellabs/vdms:v2.4.0
+    docker run --net=host -d intellabs/vdms:v2.5.0
 
