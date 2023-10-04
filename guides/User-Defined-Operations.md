@@ -1,5 +1,5 @@
 # User Defined Operations in VDMS
-This submodule is required to execute user defined operations (UDF) in VDMS (Support only available for images). Although shipped with VDMS, this submodule can be run independently and interacts with VDMS using message queues.
+This submodule is required to execute user defined operations (UDF) in VDMS. Although shipped with VDMS, this submodule can be run independently and interacts with VDMS using message queues.
 
 ## Requirements
 - Python 3 or higher
