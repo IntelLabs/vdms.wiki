@@ -20,21 +20,33 @@ We can perform queries to find descriptorsset to explicitly perform a store inde
 
 
 This is a sample query to find a descriptor set and list the metric, dimension, and engine of the set
-`{
-
-    "FindDescriptorSet": {
-        "set": "pretty_faces",
-        "storeIndex": true,
-        "constraints": {
-          "name": ["==", "pretty_faces"]
-        }
-        "results":{
-          "list": ["name","metric", "dimension", "engine"]
-        }
-    }
+```json
+{
+  "FindDescriptorSet": {
+    "set": "testFind",
+    "storeIndex": true
+  }
 }
-`
+  
 
-In this case, VDMS will return:
+#In this case, VDMS will return:
+
+[
+  {
+    "FindDescriptorSet": {
+      "entities": [
+        {
+          "VD:descSetPath": "db/descriptors/testFind",
+          "VD:dimensions": 128,
+          "VD:engine": "FaissFlat"
+        }
+      ],
+      "returned": 1,
+      "status": 0
+    }
+  }
+]
+
+
 
   
