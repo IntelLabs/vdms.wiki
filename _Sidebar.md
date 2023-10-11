@@ -78,7 +78,7 @@ Query
   * [FindBoundingBox](FindBoundingBox)
   * [FindConnection](FindConnection)
   * [FindDescriptor](FindDescriptor)
-  * [FindDescriptorSet_new](FindDescriptorSet) 
+  * [FindDescriptorSet](FindDescriptorSet_new) 
   * [FindEntity](FindEntity)
   * [FindFrames](FindFrames)
   * [FindImage](FindImage)
