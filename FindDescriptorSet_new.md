@@ -1,4 +1,4 @@
-## FindDescriptor Command
+## FindDescriptorSet Command
 
 We can perform queries to find descriptorsset to explicitly perform a store index operation for a specifc index.                          t
 
