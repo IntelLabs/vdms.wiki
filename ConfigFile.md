@@ -25,7 +25,13 @@ All the parameters in the configuration file are optional, as VDMS has default v
 | pmgd_num_allocators | Number of allocators when creating a new PMGD graph (this will only be used when creating a new graph, and ignored if the graph already exist) | 1 |
 | storage_type | Database storage type. Accepted values: `local` (local storage), or `aws` (AWS S3) | local |
 | bucket_name | Bucket name for AWS storage | vdms_bucket |
-
+| use_endpoint | Boolean whether to use an AWS storage mocking server (MinIO). This parameter is valid when the "storage_type" parameter is set to "aws" value | false |
+| endpoint_override | Server address (including scheme and port number) to override the S3 storage address server. This parameter is valid when the "storage_type" parameter is set to "aws" value and "use_endpoint" parameter is set to true. | `http://127.0.0.1:9000` when "use_endpoint" parameter is set to true and the "storage_type" parameter is set to "aws" |
+| proxy_host | Address of the proxy (optional). Example: "a.proxy.from.intel.com" | |
+| proxy_port | Port number of the proxy. This parameter is needed when "proxy_host" parameter is set | |
+| proxy_scheme | Scheme used by the proxy, accepted values are "http" and "https". This parameter is needed when "proxy_host" and "proxy_port" parameters are set | |
+| aws_log_level | This parameter is optional and it is used when "storage_type" parameter is set to "aws" value, it is used to control the level of verbosity of AWS logging system. The acccepted values are "off", "fatal", "error", "warn", "info", "debug", "trace" | off |
+| tmp_path| Path to the temporary directory (optional) | `/tmp/tmp` |
 
 ## Config File Example
 
@@ -43,7 +49,14 @@ All the parameters in the configuration file are optional, as VDMS has default v
     "backup_flag" : "false",
     "storage_type": "local", //local, aws, etc
     "bucket_name": "vdms_bucket",
-    "more-info": "github.com/IntelLabs/vdms"
+    "more-info": "github.com/IntelLabs/vdms",
+    "use_endpoint": false, // storage_type is set to local
+    "endpoint_override": "http://127.0.0.1:9000",// Format "scheme://ip:port"
+    "proxy_host": "a.proxy.from.intel.com",
+    "proxy_port": 912,
+    "proxy_scheme": "http", // [http|https] valid values,
+    "aws_log_level": "debug", // [off|fatal|error|warn|info|debug|trace]
+    "tmp_path": "/tmp/tmp"
 }
 ```
 
