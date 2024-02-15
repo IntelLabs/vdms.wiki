@@ -24,9 +24,9 @@ Here we details what happens on each step on Figure 1.
 
 7. VDMS preforms a neighbor search using the persistent index.
 
-8. VDMS returns the label corresponding to that descriptor as part of the transaction. 
+8. VDMS returns the label corresponding to that descriptor as part of the transaction.
 
-Note: 
+Note:
 In our example, Steps 1 through 4 will happen every time we want to insert a new image to VDMS, Steps 5 through 8 will happen every time we want to classify a new face.
 
 We will also cover other forms of searching over the descriptors, not shown in this Figure.
@@ -44,9 +44,9 @@ Before inserting any descriptor to VDMS, we will create the DescriptorSet. When 
 
 ## Insert a new photo with associated metadata and descriptors
 
-The user will run its favorite face detector over the photo and extract the location of the photos where there are faces. The user will then use its favorite descriptor extractor (details about the magic behing recognition and extraction here). This is Step 1 in Figure 1. 
+The user will run its favorite face detector over the photo and extract the location of the photos where there are faces. The user will then use its favorite descriptor extractor (details about the magic behing recognition and extraction here). This is Step 1 in Figure 1.
 
-Once each of the faces has its corresponding descriptor, we will assume that the user will label each of them and assign the name of the person for that face, along with some other metadata (like gender or age). 
+Once each of the faces has its corresponding descriptor, we will assume that the user will label each of them and assign the name of the person for that face, along with some other metadata (like gender or age).
 
 With all that metadata in place, we will proceed to store the information (image, labels, metadata) into VDMS in a single transaction (Step 2 through 4 in Figure 1):
 
@@ -59,8 +59,8 @@ With all that metadata in place, we will proceed to store the information (image
         "_ref": 1,                  // Assign a reference number for later use
         "format": "jpg"             // Speficity a format to use (default is our TDB format)
     }
-     
-     
+
+
     "AddDescriptor": {
         "set": "party_faces",       // Specify the name of the Set
         "label": "Ricky Fort"       // Assign a label to the descriptor
@@ -94,7 +94,7 @@ With all that metadata in place, we will proceed to store the information (image
             "ref": 1
         }
     }
-     
+
     +
     Blob                            // a blob with the image and descriptors
                                     // will be passed to our client library.
@@ -113,31 +113,31 @@ In this example, we insert all the information of a photo (the faces on that pho
 
 Suppose we have a photo of a person that was on the party, but we don't know who that person is (photo on the bottom of Figure 1).
 
-We can run the face detection over the photo, and run the descriptor extractor over the region of the photo that contains the face (Step 5 on Figure 1). 
+We can run the face detection over the photo, and run the descriptor extractor over the region of the photo that contains the face (Step 5 on Figure 1).
 
 Now that we have the descriptor for that person, we can ran a classification query to see if we have a close match based on the descriptor.
 
     "ClassifyDescriptor": {
        "set": "party_faces",
-       "k_closest": 1,          // We specify that we want a classification
+       "k_neighbors": 1,          // We specify that we want a classification
                                 // based on the nearest neighbor
     }
     + blob                      // The blob is passed using the client library.
                                 // In this case, it will be an array with the values :
                                 // [2.13, 3.3, 55.3, ...]
 
-VDMS will perfom the similarity search, and classify the input descriptor based on the closest neighbor. 
+VDMS will perfom the similarity search, and classify the input descriptor based on the closest neighbor.
 
 Naturally, the closest neighbor will be the descriptor corresponding to "Ricky Fort", and the response will look like this:
 
     "ClassifyDescriptor": {
         "status": "success",
         "label": "Ricky Fort"
-    }  
+    }
 
 ## Query Using User-defined Properties
 
-We can also perform queries to find descriptors that have some specific properties. 
+We can also perform queries to find descriptors that have some specific properties.
 
 For instance, suppose that we want to get all the descriptors from people that have certain age, as we are interested in studying some particular characteristics of those descriptors.
 
@@ -167,7 +167,7 @@ In this case, VDMS will return:
                 "gender": "F"
             }
         ]
-    }          
+    }
     + blob                          // The blob is returned using the client library.
                                     // In this case, it will be an array with the values :
                                     // [2.12, 3.4, 56.3, ...](Ricky) and
@@ -186,18 +186,18 @@ We can run that query by doing:
 
     "FindDescriptor": {
         "set": "party_faces",       // Specify the descriptor set
-        "k_closest": 2,             // We specify that we want only the two nearest neighbor
+        "k_neighbors": 2,             // We specify that we want only the two nearest neighbor
         "radius": 243.434,          // We specify max distance we want this
                                     // descriptor to be from the query
         "results": {
             "list": ["_label",      // We want the label assigned to that descriptor
                      "gender",      // its gender
                      "_distance"],  // and its distance to the query descriptor
-            "return_blob": False    // We specify that in this case,
+            "blob": False    // We specify that in this case,
                                     // we don't want the actual descriptor to be returned.
         }
     }
-     
+
     + blob                          // The blob is passed using the client library.
                                     // In this case, it will be an array with the values :
                                     // [16.6, 4.9, 27.8, ...] (the query descriptor)
@@ -222,7 +222,7 @@ In this case, VDMS will return:
                 "_distance": 287.345
             }
         ]
-    }  
+    }
 
 ## Complex query using connections
 
@@ -241,17 +241,17 @@ We can run that query by doing:
         "results": {
             "list": ["_label",      // We want the label assigned to that descriptor
                      "gender"],     // and the gender property
-            "return_blob": False    // We specify that in this case,
+            "blob": False    // We specify that in this case,
                                     // we don't want the actual descriptor to be returned.
         }
     }
-      
+
     "FindImage": {
         "constraints": {
             "year": ["==", 2015]
         }
         "format": "jpg",
-        "link": {          
+        "link": {
             "ref": 1,               // We reference to the result of
                                     // the FindDescriptors call above
         }
@@ -262,7 +262,7 @@ We can run that query by doing:
 
 Naturally, the closest neighbor to that query descriptor will be the one that corresponds to Regina George's face.
 
-Assume that the descriptor for Karen Smith also falls within that radius range, but not the one associated with Ricky Fort. 
+Assume that the descriptor for Karen Smith also falls within that radius range, but not the one associated with Ricky Fort.
 
 In this case, VDMS will return:
 
@@ -285,4 +285,4 @@ In this case, VDMS will return:
     + blob                      // The blob is returned using the client library
                                 // In this case, the image named "photo_party_01"
                                 // will be returned as an encoded jpg.
-                        
+

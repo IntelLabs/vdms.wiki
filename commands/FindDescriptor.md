@@ -74,7 +74,7 @@ We can run the following query:
 
             // We specify that in this case,
             // we don't want the actual descriptor to be returned.
-            "return_blob": False
+            "blob": False
 
         }
     }
