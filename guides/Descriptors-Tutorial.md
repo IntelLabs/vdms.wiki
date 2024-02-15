@@ -39,7 +39,7 @@ Before inserting any descriptor to VDMS, we will create the DescriptorSet. When 
     "AddDescriptorSet": {
        "name": "party_faces",   // User-defined name of the Set
        "metric": "L2",          // Specify the metric (Euclidean distance)
-       "dim": 128               // Specify dimensionality (128 float)
+       "dimensions": 128        // Specify dimensionality (128 float)
     }
 
 ## Insert a new photo with associated metadata and descriptors
