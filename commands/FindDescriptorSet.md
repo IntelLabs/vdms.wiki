@@ -1,6 +1,6 @@
 ## FindDescriptorSet Command
 
-We can perform queries to obtain information regarding a descriptor set and to explicitly perform a store index operation for a specifc index.                          t
+We can perform queries to obtain information regarding a descriptor set and to explicitly perform a store index operation for a specific index.                          
 
 ### Parameters
 
