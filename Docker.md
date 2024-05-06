@@ -11,6 +11,14 @@ To download the latest docker image and run the VDMS Server:
 The VDMS server will be listening to connection
 on its default TCP port (55555).
 
+## Environment Variable in Docker Containers
+As of v2.8.0, users now have the ability to override the default parameters in config-vdms.json.
+Users can specify the newer parameters as an environment variable into the docker container using the prefix `OVERRIDE_`.
+For example, to override the `autodelete_interval_s` parameter, you can use the following:
+```bash
+docker run -d --net=host -e OVERRIDE_autodelete_interval_s=60 intellabs/vdms:v2.8.0
+```
+
 <!-- ## VDMS Server + Jupyter Notebook Image
 
 This image contains an instance of VDMS server running,
@@ -54,7 +62,7 @@ to the notebook. Password: vdmstest
 
 ## Other Images
 
-VDMS Server Version 2.5.0:
+VDMS Server Version 2.7.0:
 
-    docker run --net=host -d intellabs/vdms:v2.5.0
+    docker run --net=host -d intellabs/vdms:v2.7.0
 

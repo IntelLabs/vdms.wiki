@@ -12,26 +12,31 @@ All the parameters in the configuration file are optional, as VDMS has default v
 
 | Param | Explanation | Default |
 | ----- | ----------- | ------- |
-| port | TCP port for incoming connections| 55555 |
+| autodelete_interval_s | Time interval (in seconds) to delete specifc entries (Should be greater than 0) | -1 |
 | autoreplicate_interval | Time interval to backup the DB folder (Should be greater than 0) | -1 |
-| unit | Unit of the `autoreplicate_interval` variable. Accepted values: `h` (hour), `m` (minute), or `s` (seconds) | s |
-| max_simultaneous_clients | Number of max simultaneous connections open| 500 |
-| db_root_path | Path to the root folder where all filed/objects will be stored | db |
+| aws_log_level | This parameter is optional and it is used when "storage_type" parameter is set to "aws" value, it is used to control the level of verbosity of AWS logging system. The acccepted values are "off", "fatal", "error", "warn", "info", "debug", "trace" | off |
 | backup_flag | Boolean whether to use the auto-replication thread | false |
 | backup_path | Path to store the backup DB | `db_root_path` |
-| images_path | Path to folder where images (all formats) will be stored | images (db/images) |
 | blobs_path | Path to folder where blobs will be stored | blobs (db/blobs) |
-| descriptors_path | Path to folder where descriptors will be stored | descriptors (db/descriptors) |
-| pmgd_num_allocators | Number of allocators when creating a new PMGD graph (this will only be used when creating a new graph, and ignored if the graph already exist) | 1 |
-| storage_type | Database storage type. Accepted values: `local` (local storage), or `aws` (AWS S3) | local |
 | bucket_name | Bucket name for AWS storage | vdms_bucket |
-| use_endpoint | Boolean whether to use an AWS storage mocking server (MinIO). This parameter is valid when the "storage_type" parameter is set to "aws" value | false |
+| db_root_path | Path to the root folder where all filed/objects will be stored | db |
+| descriptors_path | Path to folder where descriptors will be stored | descriptors (db/descriptors) |
 | endpoint_override | Server address (including scheme and port number) to override the S3 storage address server. This parameter is valid when the "storage_type" parameter is set to "aws" value and "use_endpoint" parameter is set to true. | `http://127.0.0.1:9000` when "use_endpoint" parameter is set to true and the "storage_type" parameter is set to "aws" |
+| expiration_time | Time interval (in seconds) to automatically delete entries | |
+| images_path | Path to folder where images (all formats) will be stored | images (db/images) |
+| max_simultaneous_clients | Number of max simultaneous connections open| 500 |
+| pmgd_path | Path to folder where PMGD graph will be stored | db |
+| pmgd_num_allocators | Number of allocators when creating a new PMGD graph (this will only be used when creating a new graph, and ignored if the graph already exist) | 1 |
+| port | TCP port for incoming connections| 55555 |
 | proxy_host | Address of the proxy (optional). Example: "a.proxy.from.intel.com" | |
 | proxy_port | Port number of the proxy. This parameter is needed when "proxy_host" parameter is set | |
 | proxy_scheme | Scheme used by the proxy, accepted values are "http" and "https". This parameter is needed when "proxy_host" and "proxy_port" parameters are set | |
-| aws_log_level | This parameter is optional and it is used when "storage_type" parameter is set to "aws" value, it is used to control the level of verbosity of AWS logging system. The acccepted values are "off", "fatal", "error", "warn", "info", "debug", "trace" | off |
+| query_handler | Specifies the query handler to use. Accepted values: `pmgd` (PMGD), or `neo4j` (Neo4j) | pmgd |
+| replication_time |  | -1 |
+| storage_type | Database storage type. Accepted values: `local` (local storage), or `aws` (AWS S3) | local |
 | tmp_path| Path to the temporary directory (optional) | `/tmp/tmp` |
+| unit | Unit of the `autoreplicate_interval` variable. Accepted values: `h` (hour), `m` (minute), or `s` (seconds) | s |
+| use_endpoint | Boolean whether to use an AWS storage mocking server (MinIO). This parameter is valid when the "storage_type" parameter is set to "aws" value | false |
 
 ## Config File Example
 

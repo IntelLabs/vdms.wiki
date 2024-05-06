@@ -1,7 +1,7 @@
 ### AddVideo Command
 
 This call allows an application to add (and preprocess) a video in VDMS.
-**The minimum requirement for this call is the video blob**.
+**The minimum requirement for this call is the video blob or a path to a video file on disk or a mounted device**.
 The video blob is an encoded binary array using any of the supported containers
 or encodings.
 While the application can choose
@@ -16,6 +16,8 @@ then such a link is also added to the metadata database.
 * [optional] [[_ref|Keywords]]: for reference
 * [optional] codec: indicates the codec to be transcoded.
 * [optional] container: indicates the container used for the video file
+* [optional] from_file_path: add video using a file path on a local or mounted device.
+* [optional] is_local_file: set this as true if a local copy of the file is required to be stored in VDMS data store.
 * [optional] index_frames: triggers key-frame index extraction on the video. This information will be used by [[FindFrames|FindFrames]] command to perform partial decoding rather than full decoding, which results in reduced memory consumption and faster command execution. More details will be available under [[FindFrames|FindFrames]] once the feature is complete.
 
 ### Blocks
@@ -48,7 +50,7 @@ VDMS supports the following video containers:
 VDMS uses OpenCV/ffmpeg to operate on videos, so any codec/container available
 in those libraries can be easily included.
 
-### operations
+### Operations
 
 VDMS allows for operations to be performed to a Video at insertion and/or
 query time. The supported operations are detailed in the
@@ -65,49 +67,93 @@ The parameters for the various operations supported are:
 
 Insert a video, use mp4 as container for storage, and apply
 a resize and threshold operation:
-
-    {
-      "AddVideo": {
-          "container” : "mp4",  // will convert the video to mp4
-          "properties" : {
-              "name" : "The God Father",
-              "length" : 120
-          },
-          "operations": [
-              {
-                  "type": "resize",
-                  "w": 200,
-                  "h": 200,
-              },
-              {
-                  "type": "threshold",
-                  "value": 155,
-              }
-          ]
-      }
+```json
+{
+    "AddVideo": {
+        "container” : "mp4",  // will convert the video to mp4
+        "properties" : {
+            "name" : "The God Father",
+            "length" : 120
+        },
+        "operations": [
+            {
+                "type": "resize",
+                "w": 200,
+                "h": 200,
+            },
+            {
+                "type": "threshold",
+                "value": 155,
+            }
+        ]
     }
-    +blob // the actual encoded video file as a blob
+}
++blob // the actual encoded video file as a blob
+```
 
 Insert a video after applying an "interval" operation.
 The interval operation can be used to store only a part of the video (using
 the start and end parameters), and/or to reduced change the number of frames per second (using the step parameters).
-
-    {
-      "AddVideo": {
-          "properties" : {
-              "name" : "Mean Girls",
-              "length" : 134,
-              "rating": "top"
-          },
-          "operations": [
-              {
-                  "type": "interval", // Interval Operation
-                  "start": 20,        // Start from the 20th frame
-                  "stop": 200,        // Stop at the 200th frame
-                  "step": 5           // Pick 1 every 5 frames.
-              }
-          ]
-      }
+```json
+{
+    "AddVideo": {
+        "properties" : {
+            "name" : "Mean Girls",
+            "length" : 134,
+            "rating": "top"
+        },
+        "operations": [
+            {
+                "type": "interval", // Interval Operation
+                "start": 20,        // Start from the 20th frame
+                "stop": 200,        // Stop at the 200th frame
+                "step": 5           // Pick 1 every 5 frames.
+            }
+        ]
     }
-    +blob // the actual encoded video file as a blob
+}
++blob // the actual encoded video file as a blob
+```
 
+Insert a video using a file path. Video object points to the file location and uses the file for all operations. When using an operation, the file at the given location will be modified.
+Note that no blob should be sent with this query option.
+```json
+{
+    "AddVideo": {
+        "from_file_path": "/path/to/kinetics_test.mp4",
+        "properties" : {
+            "name" : "activity_test",
+            "category" : "video_path_rop"
+        },
+        "operations" : [
+            {
+                "type": "resize",
+                "width": 300,
+                "height": 200
+            },
+        ]
+    }
+}
+```
+
+Insert a video using a file path. A duplicate copy is created and stored in the VDMS data store. The file at the given location is not modified or used subsequently.
+Note that no blob should be sent with this query option.
+```json
+{
+    "AddVideo": {
+        "from_file_path": "path/to/kinetics_test.mp4",
+        "is_local_file": True,
+        "properties" : {
+            "name" : "activity_test",
+            "category" : "video_path_rop"
+        },
+        "operations" : [
+            {
+                "type": "resize",
+                "width": 300,
+                "height": 200
+            },
+        ]
+    }
+}
+```

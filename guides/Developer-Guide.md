@@ -44,9 +44,21 @@ Make sure all the tests passes, if not, please fix the code, or the failing test
 Make sure that when running the tests, nothing else is printed on the screen other than test information.
 
 ### Local Storage Tests
-There are scripts to run the C++ and Python tests for local storage.
+There are scripts to run the C++, Neo4j, and Python tests for local storage.
+
+#### C++ Tests
+
 Run `sh run_tests.sh` from the `tests` directory for the C++ tests.
-You should see on screen is something like:
+There are two special flags that you may use when calling `sh run_tests.sh`:
+
+| Flag | Description |
+| ---- | ----------- |
+| -n   | This flag let you specify a pattern of the test names to be tested. <br> For example:<br><ul><li>`sh run_tests.sh -n "BLOB.find_Blob"`  The script runs the test called "BLOB.find_Blob" only</li><li>`sh run_tests.sh -n "ImageTest.*"`   The script runs all the tests which Test suite is called "ImageTest"</li><li>`sh run_tests.sh -n "*"`  The script runs everything, due to the single match-everything * value.</li><li>`sh run_tests.sh -n "*Null*:*Constructor*"`  The script runs any test whose full name contains either "Null" or "Constructor" .</li><li>`sh run_tests.sh -n "-*DeathTest.*"`  The script runs all non-death tests.</li><li>`sh run_tests.sh -n "FooTest.*-FooTest.Bar"`  The script runs everything in test suite FooTest except FooTest.Bar.</li><li>`sh run_tests.sh -n "FooTest.*:BarTest.*-FooTest.Bar:BarTest.Foo"`  The script runs everything in test suite FooTest except FooTest.Bar and everything in test suite BarTest except BarTest.Foo.</li></ul> |
+| -s   | This flag let the script stop and skip the execution of the remaining tests in case any of the tests fails.<br>For example:<br><ul><li>`sh run_tests.sh -s`</li><ul> |
+
+<br>
+
+You should see on screen something like:
 ```
 Running C++ tests...
 [==========] Running 214 tests from 18 test suites.
@@ -118,9 +130,88 @@ Failed to open file: ../tests/test_videos/Megamind_invalid.avi
 [==========] 214 tests from 18 test suites ran. (896859 ms total)
 [  PASSED  ] 214 tests.
 ```
+
 <br>
 
+#### C++ Neo4j Tests
+Run `sh run_neo4j_tests.sh` from the `tests` directory for the C++ Neo4j tests.
+There are a few flags available to run `sh run_neo4j_tests.sh`:
+| Flag                       | Description |
+| -------------------------- | ----------- |
+| -h or --help               | Print this help message |
+| -a or --minio_api_port     | API Port for S3/Minio server. Default is 9000 |
+| -c or --minio_console_port | Console Port for S3/Minio server. Default is 9001 |
+| -p or --minio_pswd         | Password for S3/Minio server |
+| -u or --minio_user         | Username for S3/Minio server |
+| -e or --neo4j_endpoint     | Neo4j endpoint |
+| -v or --neo4j_port         | Port for Neo4j container. Default is 7687 |
+| -w or --neo4j_pswd         | Password for Neo4j container |
+| -n or --neo4j_user         | Username for Neo4j container |
+| -t or --test_name          | Name of test to run [OpsIOCoordinatorTest, or Neo4JE2ETest] |
+
+<br>
+
+You should see results similar to:
+```
+Starting OpsIOCoordinatorTest...
+Note: Google Test filter = OpsIOCoordinatorTest.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from OpsIOCoordinatorTest
+[ RUN      ] OpsIOCoordinatorTest.PutObjTest
+Warning: Using default endpoint_override
+Instantiating global S3 Connection...
+Global S3 Connection Started!
+Added object 'test_obj' to bucket: minio-bucket
+[       OK ] OpsIOCoordinatorTest.PutObjTest (6352 ms)
+[ RUN      ] OpsIOCoordinatorTest.GetObjTest
+Instantiating global S3 Connection...
+Global S3 Connection Started!
+Successfully retrieved 'test_obj' from 'minio-bucket'.
+[       OK ] OpsIOCoordinatorTest.GetObjTest (6138 ms)
+[ RUN      ] OpsIOCoordinatorTest.GetConnTest
+Instantiating global S3 Connection...
+Global S3 Connection Started!
+[       OK ] OpsIOCoordinatorTest.GetConnTest (6040 ms)
+[ RUN      ] OpsIOCoordinatorTest.DoOpsTest
+Instantiating global S3 Connection...
+Global S3 Connection Started!
+14617
+[       OK ] OpsIOCoordinatorTest.DoOpsTest (6103 ms)
+[----------] 4 tests from OpsIOCoordinatorTest (24636 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (24636 ms total)
+[  PASSED  ] 4 tests.
+
+Starting Neo4JE2ETest...
+Note: Google Test filter = Neo4JE2ETest.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Neo4JE2ETest
+[ RUN      ] Neo4JE2ETest.E2E_Neo4j_Add_Find_Img
+Warning: Using default endpoint_override
+[       OK ] Neo4JE2ETest.E2E_Neo4j_Add_Find_Img (1677 ms)
+[ RUN      ] Neo4JE2ETest.E2E_Neo4j_Add_Find_Metadata
+Warning: Using default endpoint_override
+[       OK ] Neo4JE2ETest.E2E_Neo4j_Add_Find_Metadata (210 ms)
+[----------] 2 tests from Neo4JE2ETest (1887 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (1888 ms total)
+[  PASSED  ] 2 tests.
+```
+
+<br>
+
+#### Python Tests
 Run `sh run_python_tests.sh` from the `tests/python` directory for the Python tests.
+There is one special flag that you may use when calling `sh run_python_tests.sh`:
+| Flag | Description |
+| ---- | ----------- |
+| -n   | This flag let you specify a pattern of the test names to be tested. It can be modules, classes or even individual test methods.<br>For example:<br><ul><li>`sh run_python_tests.sh -n "TestVideos.TestVideos.test_updateVideo"`  The script runs the test called "TestVideos.TestVideos.test_updateVideo" only.</li><li>`sh run_python_tests.sh -n "test_module1 test_module2"`  The script runs all the tests which belong to "test_module1" and "test_module2" modules.</li><li>`sh run_python_tests.sh -n "test_module.TestClass"`  The script runs all the tests which belong to "test_module.TestClass" class.</li><li>`sh run_python_tests.sh -n "test_module.TestClass.test_method"`  The script runs the test called "test_module.TestClass.test_method" only.</li><li>`sh run_python_tests.sh -n "TestBoundingBox.py"`  The script runs all the tests found in the file called "TestBoundingBox.py".</li></ul> |
+
+<br>
 
 You should see on screen is something like:
 ```
@@ -205,6 +296,8 @@ test_updateVideo (TestVideos.TestVideos) ... ok
 Ran 75 tests in 58.802s
 ```
 
+<br>
+
 
 ### S3 Storage Tests
 There are also scripts to run the C++ and Python tests for S3 storage.
@@ -225,7 +318,19 @@ chmod +x /usr/local/bin/mc
 
 To properly run the testing scripts, we require the username for your S3/MinIO storage.
 It is okay to use the default username (`AWS_ACCESS_KEY_ID`) and password (`AWS_SECRET_ACCESS_KEY`) for MinIO but we need these values for the test.
+
+#### C++ Tests
 Run `sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY}` from the `tests` directory for the C++ tests.
+There are a few special flags that you may use when calling `sh run_aws_tests.sh`:
+| Flag | Description |
+| ---- | ----------- |
+| -a   | This flag specifies the api port for your S3/MinIO storage. The default is 9000 |
+| -n   | This flag let you specify a pattern of the test names to be tested.<br>For example:<br><ul><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "RemoteConnectionTest.RemoteDisconnectedReadVideoFilename"`  The script runs the test called "RemoteConnectionTest.RemoteDisconnectedReadVideoFilename" only</li><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "RemoteConnectionTest.*"`   The script runs all the tests which Test suite is called "RemoteConnectionTest"</li><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "*"`  The script runs everything, due to the single match-everything * value.</li><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "*Null*:*Constructor*"`  The script runs any test whose full name contains either "Null" or "Constructor" .</li><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "-*DeathTest.*"`  The script runs all non-death tests.</li><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "FooTest.*-FooTest.Bar"`  The script runs everything in test suite FooTest except FooTest.Bar.</li><li>`sh run_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "FooTest.*:BarTest.*-FooTest.Bar:BarTest.Foo"`  The script runs everything in test suite FooTest except FooTest.Bar and everything in test suite BarTest except BarTest.Foo.</li></ul> |
+| -p   | This flag specifies the password for your S3/MinIO storage |
+| -s   | This flag let the script stop and skip the execution of the remaining tests in case any of the tests fails.<br>For example:<br><ul><li>`sh run_aws_tests.sh -s`</li></ul> |
+| -u   | This flag specifies the username for your S3/MinIO storage |
+
+<br>
 
 You should see on screen is something like:
 ```
@@ -297,10 +402,20 @@ READ_Video: The RemoteConnection has not been started
 [==========] 19 tests from 1 test suite ran. (116192 ms total)
 [  PASSED  ] 19 tests.
 ```
+
 <br>
 
-
+#### Python Tests
 Run `sh run_python_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY}` from the `tests/python` directory for the Python tests.
+There is a few special flag that you may use when calling `sh run_python_aws_tests.sh`:
+| Flag | Description |
+| ---- | ----------- |
+| -a   | This flag specifies the api port for your S3/MinIO storage. The default is 9000 |
+| -n   | This flag let you specify a pattern of the test names to be tested. It can be modules, classes or even individual test methods.<br>For example:<br><ul><li>`sh run_python_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "TestVideos.TestVideos.test_updateVideo"`  The script runs the test called "TestVideos.TestVideos.test_updateVideo" only.</li><li>`sh run_python_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "test_module1 test_module2"`  The script runs all the tests which belong to "test_module1" and "test_module2" modules.</li><li>`sh run_python_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "test_module.TestClass"`  The script runs all the tests which belong to "test_module.TestClass" class.</li><li>`sh run_python_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "test_module.TestClass.test_method"`  The script runs the test called "test_module.TestClass.test_method" only.</li><li>`sh run_python_aws_tests.sh -u ${AWS_ACCESS_KEY_ID} -p ${AWS_SECRET_ACCESS_KEY} -n "TestBoundingBox.py"`  The script runs all the tests found in the file called "TestBoundingBox.py".</li> |
+| -p   | This flag specifies the password for your S3/MinIO storage |
+| -u   | This flag specifies the username for your S3/MinIO storage |
+
+<br>
 
 You should see on screen is something like:
 ```
@@ -385,75 +500,3 @@ test_updateVideo (TestVideos.TestVideos) ... ok
 Ran 75 tests in 320.375s
 ```
 
-<!-- After you are ready for commit, run the tests.
-Tests are run from the tests folder, we use gtest.
-Make sure all the tests passes, if not, please fix the code, or the failing tests, or contact the person who wrote the test for help.
-Make sure that when running the tests, nothing else is printed on the screen other than gtest information.
-After running, all you should see on screen is something like:
-
-    user@machine:~/vdms/tests$ sh run_tests.sh
-    scons: Reading SConscript files ...
-    scons: done reading SConscript files.
-    scons: Building targets ...
-    scons: `.' is up to date.
-    scons: done building targets.
-    [==========] Running 16 tests from 3 test cases.
-    [----------] Global test environment set-up.
-    [----------] 13 tests from PMGDQueryHandler
-    [ RUN      ] PMGDQueryHandler.addTest
-    [       OK ] PMGDQueryHandler.addTest (2 ms)
-    [ RUN      ] PMGDQueryHandler.queryTestList
-    [       OK ] PMGDQueryHandler.queryTestList (1 ms)
-    [ RUN      ] PMGDQueryHandler.queryTestAverage
-    [       OK ] PMGDQueryHandler.queryTestAverage (0 ms)
-    [ RUN      ] PMGDQueryHandler.queryTestUnique
-    [       OK ] PMGDQueryHandler.queryTestUnique (1 ms)
-    [ RUN      ] PMGDQueryHandler.queryNeighborTestList
-    [       OK ] PMGDQueryHandler.queryNeighborTestList (1 ms)
-    [ RUN      ] PMGDQueryHandler.queryConditionalNeighborTestList
-    [       OK ] PMGDQueryHandler.queryConditionalNeighborTestList (0 ms)
-    [ RUN      ] PMGDQueryHandler.queryNeighborTestSum
-    [       OK ] PMGDQueryHandler.queryNeighborTestSum (1 ms)
-    [ RUN      ] PMGDQueryHandler.addConstrainedTest
-    [       OK ] PMGDQueryHandler.addConstrainedTest (38 ms)
-    [ RUN      ] PMGDQueryHandler.queryNeighborLinksTestList
-    [       OK ] PMGDQueryHandler.queryNeighborLinksTestList (1 ms)
-    [ RUN      ] PMGDQueryHandler.queryNeighborLinksReuseTestList
-    [       OK ] PMGDQueryHandler.queryNeighborLinksReuseTestList (0 ms)
-    [ RUN      ] PMGDQueryHandler.querySortedNeighborLinksReuseTestList
-    [       OK ] PMGDQueryHandler.querySortedNeighborLinksReuseTestList (1 ms)
-    [ RUN      ] PMGDQueryHandler.queryTestListLimit
-    [       OK ] PMGDQueryHandler.queryTestListLimit (0 ms)
-    [ RUN      ] PMGDQueryHandler.queryTestSortedLimitedAverage
-    [       OK ] PMGDQueryHandler.queryTestSortedLimitedAverage (1 ms)
-    [----------] 13 tests from PMGDQueryHandler (47 ms total)
-
-    [----------] 2 tests from AddImage
-    [ RUN      ] AddImage.simpleAdd
-    [       OK ] AddImage.simpleAdd (17 ms)
-    [ RUN      ] AddImage.simpleAddx10
-    [       OK ] AddImage.simpleAddx10 (23 ms)
-    [----------] 2 tests from AddImage (40 ms total)
-
-    [----------] 1 test from QueryHandler
-    [ RUN      ] QueryHandler.AddAndFind
-    [       OK ] QueryHandler.AddAndFind (52 ms)
-    [----------] 1 test from QueryHandler (52 ms total)
-
-    [----------] Global test environment tear-down
-    [==========] 16 tests from 3 test cases ran. (139 ms total)
-    [  PASSED  ] 16 tests.
-    Running python tests...
-    test_addImage (__main__.TestAddImage) ... ok
-    test_addImageWithLink (__main__.TestAddImage) ... ok
-    test_findEntityImage (__main__.TestAddImage) ... ok
-    test_findImage (__main__.TestAddImage) ... ok
-    test_findImage_multiple_res (__main__.TestAddImage) ... ok
-    test_addEntityWithLink (__main__.TestMultiClient) ... ok
-    test_addFindEntity (__main__.TestMultiClient) ... ok
-    test_runMultipleAdds (__main__.TestMultiClient) ... ok
-
-    ----------------------------------------------------------------------
-    Ran 8 tests in 1.751s
-
-    OK -->

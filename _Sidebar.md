@@ -6,6 +6,7 @@
 
 [Installation](Install)
 
+[VDMS Mutual TLS Support](VDMS-mTLS-Support)
 
 
 ## Guides
@@ -29,6 +30,8 @@
 [Images Example](Images-Example)
 
 [Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
+
+[Neo4j based Scale Out](Neo4J‐Based‐Scale‐Out‐VDMS)
 
 [Query Handler Development](Query-Handler-Development)
 
@@ -71,6 +74,7 @@ Insert
   * [AddEntity](AddEntity)
   * [AddImage](AddImage)
   * [AddVideo](AddVideo)
+  * [NeoAdd](NeoAdd)
 
 Query
   * [ClassifyDescriptor](ClassifyDescriptor)
@@ -83,6 +87,7 @@ Query
   * [FindFrames](FindFrames)
   * [FindImage](FindImage)
   * [FindVideo](FindVideo)
+  * [NeoFind](NeoFind)
 
 Update
   * [UpdateBlob](UpdateBlob)
