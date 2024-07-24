@@ -1,4 +1,4 @@
-# VDMS: Your Favourite Visual Data Management System
+# VDMS: Your Favorite Visual Data Management System
 
 VDMS is a storage solution for efficient access of big-”visual”-data that aims
 to achieve cloud scale by searching for relevant visual data via visual
