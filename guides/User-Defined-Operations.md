@@ -4,8 +4,8 @@ This submodule is required to execute user defined operations (UDF) in VDMS. Alt
 ## Requirements
 - Python 3 or higher
 - Following python libraries
-    - opencv-python
-    - zmq
+    - opencv-python-headless
+    - pyzmq
 
 ## UDF Definition
 Any operation can be added to the module by creating a python file and adding it to the `functions` folder. All related files for the UDF should be stored in the folder `functions/files`. The operation file should follow the following setup to define a `run` function that the interface file for VDMS will use;

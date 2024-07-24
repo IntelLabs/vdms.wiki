@@ -5,10 +5,10 @@ This submodule is required to execute a VDMS operation on a remote server using 
 - Python 3 or higher
 - Following python libraries
     - flask
-    - cv2
-    - numpy
-    - skvideo.io
     - imutils
+    - numpy
+    - opencv-python-headless
+    - sk-video
 
 ## Operation Definition
 Any operation can be added to the module by creating a Python file of the same **_name_** and adding it to the `functions` folder. The input will be an image along with operation parameters and the output will be an OpenCV matrix. Any operation file should follow the following setup to define a `run` function that the API endpoint will use;
