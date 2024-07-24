@@ -25,6 +25,8 @@
 
 [Descriptors Tutorial](Descriptors-Tutorial)
 
+[Dynamically Add Metadata](Dynamic-Metadata)
+
 [FLINNG Library and Performance](FLINNG-Library-and-Performance)
 
 [Images Example](Images-Example)
@@ -40,6 +42,8 @@
 [Remote Storage in VDMS](Remote-Storage-in-VDMS)
 
 [Simple Example](Simple-Example)
+
+[Timing Capability](Timing-Capability)
 
 [User Defined Operations](User-Defined-Operations)
 
