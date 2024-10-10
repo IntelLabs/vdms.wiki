@@ -8,6 +8,8 @@ We can perform queries to find descriptors that have some specific properties. W
 * [optional] _ref: for reference.
 * [optional] k_neighbors: number of neighbors to be returned.
 
+**Note**: `_ref` cannot be used in combination with `k_neighbors`.
+
 ### Blocks
 
 * [optional] properties

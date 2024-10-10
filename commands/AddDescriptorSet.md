@@ -25,7 +25,7 @@ Link block can be used for creating connections between the inserted object
 * name: name of the set.
 * dimensions: number of dimensions of the feature vector
 * [optional] engine: underlying implementation for indexing and computing distances (FaissFlat by Default)
-  * TileDBDense, TileDBSparse, FaissFlat, FaissIVFFlat
+  * TileDBDense, TileDBSparse, FaissFlat, FaissIVFFlat, FaissHNSWFlat, Flinng
 * [optional] metric: method used to calculate distances (L2 by default)
   * "L2" (euclidean distance), "IP" (inner product)
 * [optional] _ref: for reference.
@@ -37,13 +37,14 @@ Link block can be used for creating connections between the inserted object
 
 ### Examples
 
-    // Insert a DescriptorSet for doing face matching
-
-    {
-        "AddDescriptorSet": {
-            "engine": "FaissFlat",
-            "metric": "L2",
-            "name": "pretty_faces",
-            "dimensions": 128
-        }
+Insert a DescriptorSet for doing face matching
+```json
+{
+    "AddDescriptorSet": {
+        "engine": "FaissFlat",
+        "metric": "L2",
+        "name": "pretty_faces",
+        "dimensions": 128
     }
+}
+```
