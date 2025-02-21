@@ -105,3 +105,4 @@ Update
 ## Contribute
 
 [Developer Guide](Developer-Guide)
+[VDMS Test Suite](VDMS-Test-Suite)
