@@ -47,7 +47,7 @@ Industrial and Applications @ VLDB 2021 | [Paper](http://vldb.org/pvldb/vol14/p3
 Learning Systems @ NIPS 2018 | [Paper](https://export.arxiv.org/abs/1810.11832), [Cite](https://dblp.uni-trier.de/rec/bibtex/journals/corr/abs-1810-11832) | Systems for Machine Learning [Workshop](http://learningsys.org/nips18/cfp.html) @ NIPS
 HotStorage @ ATC 2017 | [Paper](https://www.usenix.org/conference/hotstorage17/program/presentation/gupta-cledat), [Presentation](https://www.usenix.org/conference/hotstorage17/program/presentation/gupta-cledat), [Cite](https://www.usenix.org/biblio/export/bibtex/203374)| Positioning Paper at USENIX ATC 2017 Workshop
 
-## External integrations
+## External Integrations
 - **Generative AI Component of Open Platform for Enterprise AI (OPEA):** VDMS is a component (retriever, dataprep, vectorstore) of OPEA and leveraged in the [VideoQnA Application](https://github.com/opea-project/GenAIExamples/tree/main/VideoQnA).
 
 - **Langchain:** VDMS is available as a [vector store](https://python.langchain.com/docs/integrations/vectorstores/vdms/). We also provide a few helpful guides:
