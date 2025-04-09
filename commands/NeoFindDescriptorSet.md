@@ -3,13 +3,47 @@
 ***WIP: Updating for v2.11.0***
 NeoFindDescriptorSet ...
 
+We can perform queries to obtain information regarding a descriptor set and to explicitly perform a store index operation for a specific index.                          
 
-Parameters:
-* target_data_type: currently this supports images ("img") and metadata ("md_only"). If an image is specified, an associated blob must be uploaded with it.
-* [optional]target_format: specifies the targeted file format for uploaded images, e.g. jpg
-* cypher: this is where specially formatted cypher is used to specify the metadata to be either uploaded or retrieved. See below for more details.
+### Parameters
 
-Blocks:
-* [optional] operations
+* set: name of the set.
+* [optional] storeIndex: Store current indices (call index_>store()).
 
 
+### Blocks
+
+* [optional] constraints
+* [optional] results
+
+
+
+### Examples
+This is a sample query to find a descriptor set and list the metric, dimension, and engine of the set
+```json
+{
+  "NeoFindDescriptorSet": {
+    "set": "testFind",
+    "storeIndex": true
+  }
+}
+```
+
+In this case, VDMS will return:
+```json
+[
+  {
+    "NeoFindDescriptorSet": {
+      "entities": [
+        {
+          "VD:descSetPath": "db/descriptors/testFind",
+          "VD:dimensions": 128,
+          "VD:engine": "FaissFlat"
+        }
+      ],
+      "returned": 1,
+      "status": 0
+    }
+  }
+]
+```
