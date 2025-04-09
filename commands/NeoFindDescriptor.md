@@ -39,7 +39,7 @@ We can run that query by doing:
 
 In this case, VDMS will return:
 
-    "FindDescriptor": {
+    "NeoFindDescriptor ": {
         "status": "success",
         "entities": [
             {                       // Let's say this represents Ricky Fort
