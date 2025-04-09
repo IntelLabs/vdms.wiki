@@ -21,10 +21,7 @@ This command optionally allows the user to specify the metric that will be
 used for indexing and matching operations, as well as the underlying 
 engine.
 
-Properties can be added to the DescriptorSet, as well as link block can be
-used to specify relationships in a similar way AddImage supports.
-Link block can be used for creating connections between the inserted object 
-(Image, Entity, etc) and other, previously referenced, object.
+Properties can be added to the DescriptorSet.
 
 ### Parameters
 
