@@ -33,6 +33,8 @@
 
 [Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
+[Kubernetes Orchestration in VDMS](Kubernetes-Orchestration)
+
 [Neo4j based Scale Out](Neo4J‐Based‐Scale‐Out‐VDMS)
 
 [Query Handler Development](Query-Handler-Development)
@@ -79,6 +81,8 @@ Insert
   * [AddImage](AddImage)
   * [AddVideo](AddVideo)
   * [NeoAdd](NeoAdd)
+  * [NeoAddDescriptor](NeoAddDescriptor)
+  * [NeoAddDescriptorSet](NeoAddDescriptorSet)
 
 Query
   * [ClassifyDescriptor](ClassifyDescriptor)
@@ -91,7 +95,10 @@ Query
   * [FindFrames](FindFrames)
   * [FindImage](FindImage)
   * [FindVideo](FindVideo)
+  * [NeoClassifyDescriptor](NeoClassifyDescriptor)
   * [NeoFind](NeoFind)
+  * [NeoFindDescriptor](NeoFindDescriptor)
+  * [NeoFindDescriptorSet](NeoFindDescriptorSet)
 
 Update
   * [UpdateBlob](UpdateBlob)
