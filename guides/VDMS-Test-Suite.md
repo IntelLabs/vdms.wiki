@@ -8,13 +8,12 @@ Make sure that when running the tests, nothing else is printed on the screen oth
 # Running the VDMS tests
  
 There are two ways for running the current tests found in the tests directory of the VDMS repo:
-1. Running the Python script called "tests/run_all_tests.py". This script file can run the 5 types of tests:
+1. Running the Python script called "tests/run_all_tests.py". This script file can run the 4 of the 5 types of existing tests:
 
    1. Remote C++ tests
    2. Local C++ tests
    3. Remote Python tests
    4. Local Python tests
-   5. Neo4j tests.
 
 2. The second way is running the specific Shell script file for each type of tests:   
    1. Remote C++ tests, by running the script file located at tests/run_aws_tests.sh
@@ -41,6 +40,49 @@ python run_all_tests.py [options]
 **-j, --json (type: str): Path to the JSON config file where all the argument values can be found.**
 
 Example: _`python3 run_all_tests.py -j config.json`_
+**Note:** If you choose to use the config.json instead of adding the arguments directly to the command line, please take into account that you don't need to specify to the command line those arguments already found in the JSON config file. In case that by mistake you add an argument to the command line and it is already included in the JSON config file, the duplicated argument found in the command line will have a higher precedence.
+You can find a template of the JSON config file in the tests/default-config-testing.json file. The valid values are the following:
+
+ 
+    // Any relative path must be used by considering the root of the repo as starting point
+
+    "test_name": "TestSuite.*",
+
+    "type_of_test": "ut",//["ut", "pt", "rp", "ru", "neo"]
+
+    "keep_tmp_tests_dir": false,//[false, true]
+
+    "tmp_tests_dir": "/tmp/tests_output_dir",
+
+    "neo4j_port": 7687,
+
+    "neo4j_username": "",
+
+    "neo4j_password": "",
+
+    "vdms_app_path": "build/vdms",
+
+    "config_files_for_vdms": ["tests/unit_tests/VDMS1_CONFIG_FILE.json", "tests/unit_tests/VDMS2_CONFIG_FILE.json"],
+
+    "googletest_path": "build/tests/unit_tests",
+
+    "stop_tests_on_failure": false,//[false, true]
+
+    "minio_username": "",
+
+    "minio_password": "",
+
+    "minio_app_path": "minio",
+
+    "minio_port": 9000,
+
+    "minio_console_port": 9001,
+
+    "stderr_filename": "stderr_log.log",// by default, the location is in "/tmp/tests_output_dir" dir
+
+    "stdout_filename": "stdout_log.log",// by default, the location is in "/tmp/tests_output_dir" dir
+
+    "run": true//[false, true]
 
 
 **-a, --minio_port (type: int): The port number to connect to the MinIO server.**
@@ -251,15 +293,15 @@ There are a few flags available to run `sh run_neo4j_tests.sh`:
 | Flag                       | Description |
 | -------------------------- | ----------- |
 | -h or --help               | Print this help message |
-| -a or --minio_api_port     | API Port for S3/Minio server. Default is 9000 |
+| -a or --minio_port         | API Port for S3/Minio server. Default is 9000 |
 | -c or --minio_console_port | Console Port for S3/Minio server. Default is 9001 |
-| -p or --minio_pswd         | Password for S3/Minio server |
-| -u or --minio_user         | Username for S3/Minio server |
+| -p or --minio_password     | Password for S3/Minio server |
+| -u or --minio_username     | Username for S3/Minio server |
 | -e or --neo4j_endpoint     | Neo4j endpoint |
 | -v or --neo4j_port         | Port for Neo4j container. Default is 7687 |
-| -w or --neo4j_pswd         | Password for Neo4j container |
-| -n or --neo4j_user         | Username for Neo4j container |
-| -t or --test_name          | Name of test to run [OpsIOCoordinatorTest, or Neo4JE2ETest] |
+| -w or --neo4j_password     | Password for Neo4j container |
+| -n or --neo4j_username     | Username for Neo4j container |
+| -t or --test_name          | Name of test to run [OpsIOCoordinatorTest, Neo4JE2ETest, Neo4jBackendTest, NeoHandlerTest] |
 
 <br>
 
