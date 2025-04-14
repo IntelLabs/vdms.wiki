@@ -4,8 +4,11 @@ This submodule is required to execute user defined operations (UDF) in VDMS. Alt
 ## Requirements
 - Python 3 or higher
 - Following python libraries
+    - imutils
     - opencv-python-headless
     - pyzmq
+    - sk-video
+    - zmq
 
 ## UDF Definition
 Any operation can be added to the module by creating a python file and adding it to the `functions` folder. All related files for the UDF should be stored in the folder `resources`. The operation file should follow the following setup to define a `run` function that the interface file for VDMS will use;
@@ -40,7 +43,7 @@ Update the `settings.json` file with the following parameters;
 ```
 
 ## Setup
-1. Either run from the location where you have the VDMS repo or just copy the `user_defined_operations` directory to wherever you want to run the UDFs, but ensure that it is on the same system as VDMS. 
+1. Either run from the location where you have the VDMS repo or just copy the `user_defined_operations` directory to wherever you want to run the UDFs, but ensure that it is on the same system as VDMS.
 2. Create your UDFs as python scripts and place them in the `user_defined_operations/functions` directory.
 3. Update the `settings.json` file to include your UDF file and other necessary information.
 4. Follow the steps listed below to run the `user_defined_operations` submodule on port <port_number>.
@@ -58,7 +61,7 @@ python3 udf_local.py
 
 The client query should contain the following two parameters:
 
-- `type`: Should always be `userOp` for user defined operation 
+- `type`: Should always be `userOp` for user defined operation
 - `options`: Any parameter that is required by the operation. The following three parameters are important:
     - `id`: A mandatory parameter. It specifies the operation to be executed and should be a key in the `functions` parameter of the `settings.json` file. For instance, if the key is `facedetect`, then the `id` should be `facedetect`.
     - `format`: Optional, but specifies the format in which the image is required. Default is `jpg`.
@@ -123,7 +126,7 @@ def run(settings, message, input_params):
     opfilename = settings["opfile"] + str(t1) + '.' + format
 
     img = cv2.imread(ipfilename)
-    
+
     # These lines
     # represent the
     # code logic

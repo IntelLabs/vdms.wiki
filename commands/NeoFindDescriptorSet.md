@@ -1,9 +1,8 @@
 # NeoFindDescriptorSet Command
 
 ***WIP: Updating for v2.11.0***
-NeoFindDescriptorSet ...
 
-We can perform queries to obtain information regarding a descriptor set and to explicitly perform a store index operation for a specific index.                          
+We can perform queries to obtain information regarding a descriptor set and to explicitly perform a store index operation for a specific index.
 
 ### Parameters
 

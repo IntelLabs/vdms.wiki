@@ -1,7 +1,6 @@
 # NeoFindDescriptor Command
 
 ***WIP: Updating for v2.11.0***
-NeoFindDescriptor ...
 
 Note this is largely the same as the legacy FindDescriptor call however does not currently support links through the _ref block.
 
@@ -11,8 +10,6 @@ We can perform queries to find descriptors that have some specific properties. W
 
 * set: name of the set.
 * [optional] k_neighbors: number of neighbors to be returned.
-
-**Note**: `_ref` cannot be used in combination with `k_neighbors`.
 
 ### Blocks
 * [optional] constraints

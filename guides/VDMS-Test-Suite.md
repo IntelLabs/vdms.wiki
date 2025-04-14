@@ -1,4 +1,4 @@
-WIP: Updating for v2.11.0 
+***WIP: Updating for v2.11.0 ***
 
 # VDMS Test Suite
 After you are ready for commit, run the tests from the tests folder.
@@ -6,16 +6,16 @@ Make sure all the tests passes, if not, please fix the code, or the failing test
 Make sure that when running the tests, nothing else is printed on the screen other than test information.
 
 # Running the VDMS tests
- 
+
 There are two ways for running the current tests found in the tests directory of the VDMS repo:
-1. Running the Python script called "tests/run_all_tests.py". This script file can run the 4 of the 5 types of existing tests:
+1. Running the Python script called "tests/run_all_tests.py". This script file can run 4 of the 5 types of existing tests:
 
    1. Remote C++ tests
    2. Local C++ tests
    3. Remote Python tests
    4. Local Python tests
 
-2. The second way is running the specific Shell script file for each type of tests:   
+2. The second way is running the specific Shell script file for each type of tests:
    1. Remote C++ tests, by running the script file located at tests/run_aws_tests.sh
    2. Local C++ tests, by running the script file located at tests/run_tests.sh
    3. Remote Python tests, by running the script file located at tests/python/run_python_aws_tests.sh
@@ -25,7 +25,7 @@ There are two ways for running the current tests found in the tests directory of
 # Running the tests by using the run_all_tests.py
 
 ## Description
-This script provides the commands for running and managing various types of tests, including the local C++ unit tests, remote C++ unit tests, local Python tests, remote Python tests, and Neo4j tests. 
+This script provides the commands for running and managing various types of tests, including the local C++ unit tests, remote C++ unit tests, local Python tests, remote Python tests, and Neo4j tests.
 The script file uses the argparse library to handle command-line arguments and supports configuration through JSON files.
 
 ### Requirements
@@ -34,164 +34,35 @@ The script file uses the argparse library to handle command-line arguments and s
 
 ### Command line
 To run the tests, use the following command-line arguments:
+```bash
 python run_all_tests.py [options]
+```
 
 ### Options
-**-j, --json (type: str): Path to the JSON config file where all the argument values can be found.**
-
-Example: _`python3 run_all_tests.py -j config.json`_
-**Note:** If you choose to use the config.json instead of adding the arguments directly to the command line, please take into account that you don't need to specify to the command line those arguments already found in the JSON config file. In case that by mistake you add an argument to the command line and it is already included in the JSON config file, the duplicated argument found in the command line will have a higher precedence.
-You can find a template of the JSON config file in the tests/default-config-testing.json file. The valid values are the following:
-
- 
-    // Any relative path must be used by considering the root of the repo as starting point
-
-    "test_name": "TestSuite.*",
-
-    "type_of_test": "ut",//["ut", "pt", "rp", "ru", "neo"]
-
-    "keep_tmp_tests_dir": false,//[false, true]
-
-    "tmp_tests_dir": "/tmp/tests_output_dir",
-
-    "neo4j_port": 7687,
-
-    "neo4j_username": "",
-
-    "neo4j_password": "",
-
-    "vdms_app_path": "build/vdms",
-
-    "config_files_for_vdms": ["tests/unit_tests/VDMS1_CONFIG_FILE.json", "tests/unit_tests/VDMS2_CONFIG_FILE.json"],
-
-    "googletest_path": "build/tests/unit_tests",
-
-    "stop_tests_on_failure": false,//[false, true]
-
-    "minio_username": "",
-
-    "minio_password": "",
-
-    "minio_app_path": "minio",
-
-    "minio_port": 9000,
-
-    "minio_console_port": 9001,
-
-    "stderr_filename": "stderr_log.log",// by default, the location is in "/tmp/tests_output_dir" dir
-
-    "stdout_filename": "stdout_log.log",// by default, the location is in "/tmp/tests_output_dir" dir
-
-    "run": true//[false, true]
-
-
-**-a, --minio_port (type: int): The port number to connect to the MinIO server.**
-
-Example: _`python3 run_all_tests.py -a 9000`_
-
-
-**-c, --config_files_for_vdms (type: str, action: append): Create a list of config files to be used by VDMS instances.**
-Note: If you need to run several instances of VDMS servers, then please add the corresponding config file per each instance.
-
-Example: _`python3 run_all_tests.py -c config1.json -c config2.json`_
-
-
-**-d, --tmp_tests_dir (type: str): Temporary dir for the files/dirs created by the tests.**
-Note: By default, the dir path will be "/tmp/tests_output_dir"
-
-Example: _`python3 run_all_tests.py -d /tmp/tests`_
-
-
-**-e, --stderr_filename (type: str): Name of the file where the stderr messages are going to be written to.**
-Note: This file will be created inside of the "tmp_tests_dir" directory.
-
-Example: _`python3 run_all_tests.py -e error.log`_
-
-
-**-g, --googletest_path (type: str): Path to the compiled binary of the tests used by googletest.**
-
-Example: _`python run_all_tests.py -g /path/to/unittest`_
-
-
-**-k, --keep_tmp_tests_dir (action: store_true, default: False): If True then it does not delete the temporary directory created for the tests.**
-
-Example: _`python run_all_tests.py -k`_
-
-
-**-m, --minio_app_path (type: str): Path to the MinIO server app.**
-
-Example: _`python run_all_tests.py -m /path/to/minio`_
-
-
-**-n, --test_name (type: str): The name of the test or the pattern of the test names.**
-
-Note: This argument accepts the patterns used by Googletest (for C++ tests) and unittest (for Python tests)
-
-Example for Python tests: _`python run_all_tests.py -n TestBoundingBox.TestBoundingBox.test_addBoundingBox`_
-
-Example for C++ tests: _`python run_all_tests.py -n ImageTest.DefaultConstructor`_
-
-
-**-o, --stdout_filename (type: str): Name of the file where the stdout messages are going to be written to.**
-
-Note: This file will be created inside of the "tmp_tests_dir" directory.
-
-Example: _`python run_all_tests.py -o output.log`_
-
-
-**-p, --minio_password (type: str): The password used to connect to the MinIO server.**
-
-Example: _`python run_all_tests.py -p password`_
-
-
-**-s, --stop_tests_on_failure (action: store_true, default: False): If True then, the execution of the rest of the tests will be skipped when one test fails (available only for googletest).**
-
-Example: _`python run_all_tests.py -s`_
-
-
-**-t, --type_of_test (type: str, choices: ['ut', 'ru', 'pt', 'rp', 'neo']): The type of the test: 'ut' for local unit tests, 'ru' for remote unit tests, 'pt' for local Python tests, 'rp' for remote Python tests, and 'neo' for Neo4j tests.**
-
-Example: _`python run_all_tests.py -t ut`_
-
-
-**-u, --minio_username (type: str): The username used to connect to the MinIO server.**
-
-Example: _`python run_all_tests.py -u username`_
-
-
-**-v, --vdms_app_path (type: str): The path to the VDMS app.**
-
-Example: _`python run_all_tests.py -v /path/to/vdms`_
-
-
-**-y, --minio_console_port (type: int): Console Port for Minio server.**
-
-Example: _`python run_all_tests.py -y 9001`_
-
-
-**-r, --neo4j_port (type: int): Port for Neo4j container.**
-
-Example: _`python run_all_tests.py -r 7687`_
-
-
-**-w, --neo4j_password (type: str): This argument specifies the password required to connect to the Neo4j container**
-
-Example: _`python run_all_tests.py -w mypassword`_
-
-
-**-x, --neo4j_username (type: str): This argument specifies the username required to connect to the Neo4j container.**
-
-Example: _`python run_all_tests.py -x myusername`_
-
-
-**-z, --neo4j_endpoint (type: str): This argument specifies the endpoint URL for the Neo4j container.**
-
-Example: _`python run_all_tests.py -z http://localhost:7474`_
-
-
-**-b, --run (action: store_false, default: True): If False then it validates the arguments, run the UDF scripts (if needed) but it doesn't run the tests.**
-
-Example: _`python run_all_tests.py -b`_
+| Flag                                                                | Description                                                                                          |
+| ------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| -a, --minio_port<br>(type: int)                                     | The port number to connect to the MinIO server.<br><br>*Example:* `python3 run_all_tests.py -a 9000` |
+| -b, --run<br>(action: store_false, default: True)                   | If False then it validates the arguments, run the UDF scripts (if needed) but it doesn't run the tests.<br><br>*Example:* `python run_all_tests.py -b` |
+| -c, --config_files_for_vdms<br>(type: str, action: append)          | Create a list of config files to be used by VDMS instances. <br><br>*Example:* `python3 run_all_tests.py -c config1.json -c config2.json` <br><br>**Note:** If you need to run several instances of VDMS servers, then please add the corresponding config file per each instance. |
+| -d, --tmp_tests_dir<br>(type: str)                                  | Temporary dir for the files/dirs created by the tests.<br><br>*Example:* `python3 run_all_tests.py -d /tmp/tests`<br><br>**Note:** By default, the dir path will be `/tmp/tests_output_dir` |
+| -e, --stderr_filename<br>(type: str)                                | Name of the file where the stderr messages are going to be written to.<br><br>*Example:* `python3 run_all_tests.py -e error.log`<br><br>**Note:** This file will be created inside of the `tmp_tests_dir` directory. |
+| -g, --googletest_path<br>(type: str)                                | Path to the compiled binary of the tests used by googletest.<br><br>*Example:* `python run_all_tests.py -g /path/to/unittest`|
+| -j, --json<br>(type: str)                                           | Path to the JSON config file where all the argument values can be found.<br><br>*Example:* `python3 run_all_tests.py -j config.json`<br><br>**Note:** If you choose to use the config.json instead of adding the arguments directly to the command line, please take into account that you don't need to specify to the command line those arguments already found in the JSON config file. In case that by mistake you add an argument to the command line and it is already included in the JSON config file, the duplicated argument found in the command line will have a higher precedence. You can find a template of the JSON config file in the `tests/default-config-testing.json` file. The valid values are the following:<br><pre><code>{<br>    // Any relative path must be used by considering the root of the repo as starting point<br>    "test_name": "TestSuite.*",<br>    "type_of_test": "ut",  //["ut", "pt", "rp", "ru", "neo"]<br>    "keep_tmp_tests_dir": false,  //[false, true]<br>    "tmp_tests_dir": "/tmp/tests_output_dir",<br>    "neo4j_port": 7687,<br>    "neo4j_username": "",<br>    "neo4j_password": "",<br>    "vdms_app_path": "build/vdms",<br>    "config_files_for_vdms": ["tests/unit_tests/VDMS1_CONFIG_FILE.json", "tests/unit_tests/VDMS2_CONFIG_FILE.json"],<br>    "googletest_path": "build/tests/unit_tests",<br>    "stop_tests_on_fai<br>    "minio_app_path": "minio",<br>    "minio_port": 9000,<br>    "minio_console_port": 9001,<br>    "stderr_filename": "stderr_log.log",  // by default, the location is in "/tmp/tests_output_dir" dir<br>    "stdout_filename": "stdout_log.log",  // by default, the location is in "/tmp/tests_output_dir" dir<br>    "run": true//[false, true]<br>} </code></pre>|
+| -k, --keep_tmp_tests_dir<br>(action: store_true, default: False)    | If True then it does not delete the temporary directory created for the tests.<br><br>*Example:* `python run_all_tests.py -k` |
+| -m, --minio_app_path<br>(type: str)                                 | Path to the MinIO server app.<br><br>*Example:* `python run_all_tests.py -m /path/to/minio`          |
+| -n, --test_name<br>(type: str)                                      | The name of the test or the pattern of the test names.<br><br>*Example for Python tests:* `python run_all_tests.py -n TestBoundingBox.TestBoundingBox.test_addBoundingBox`<br>*Example for C++ tests:* `python run_all_tests.py -n ImageTest.DefaultConstructor`<br><br>**Note:** This argument accepts the patterns used by Googletest (for C++ tests) and unittest (for Python tests) |
+| -o, --stdout_filename<br>(type: str)                                | Name of the file where the stdout messages are going to be written to.<br><br>*Example:* `python run_all_tests.py -o output.log`<br><br>**Note:** This file will be created inside of the `tmp_tests_dir` directory. |
+| -p, --minio_password<br>(type: str)                                 | The password used to connect to the MinIO server.<br><br>*Example:* `python run_all_tests.py -p password` |
+| -r, --neo4j_port<br>(type: int)                                     | Port for Neo4j container.<br><br>*Example:* `python run_all_tests.py -r 7687`                        |
+| -s, --stop_tests_on_failure<br>(action: store_true, default: False) | If True then, the execution of the rest of the tests will be skipped when one test fails (available only for googletest).<br><br>*Example:* `python run_all_tests.py -s` |
+| -t, --type_of_test<br>(type: str)                                   | The type of the test: `ut` for local unit tests, `ru` for remote unit tests, `pt` for local Python tests, `rp` for remote Python tests, and `neo` for Neo4j tests.<br><br>*Example:* `python run_all_tests.py -t ut` |
+| -u, --minio_username<br>(type: str)                                 | The username used to connect to the MinIO server.<br><br>*Example:* `python run_all_tests.py -u username` |
+| -v, --vdms_app_path<br>(type: str)                                  | The path to the VDMS app.<br><br>*Example:* `python run_all_tests.py -v /path/to/vdms`               |
+| -w, --neo4j_password<br>(type: str)                                 | This argument specifies the password required to connect to the Neo4j container<br><br>*Example:* `python run_all_tests.py -w mypassword` |
+| -x, --neo4j_username<br>(type: str)                                 | This argument specifies the username required to connect to the Neo4j container.<br><br>*Example:* `python run_all_tests.py -x myusername` |
+| -y, --minio_console_port<br>(type: int)                             | Console Port for Minio server.<br><br>*Example:* `python run_all_tests.py -y 9001`                   |
+| -z, --neo4j_endpoint<br>(type: str)                                 | This argument specifies the endpoint URL for the Neo4j container.<br><br>*Example:* `python run_all_tests.py -z http://localhost:7474` |
+<br>
 
 
 # Running the tests by using the Shell script files
@@ -290,18 +161,18 @@ Failed to open file: ../tests/test_videos/Megamind_invalid.avi
 ### C++ Neo4j Tests
 Run `sh run_neo4j_tests.sh` from the `tests` directory for the C++ Neo4j tests.
 There are a few flags available to run `sh run_neo4j_tests.sh`:
-| Flag                       | Description |
-| -------------------------- | ----------- |
-| -h or --help               | Print this help message |
-| -a or --minio_port         | API Port for S3/Minio server. Default is 9000 |
-| -c or --minio_console_port | Console Port for S3/Minio server. Default is 9001 |
-| -p or --minio_password     | Password for S3/Minio server |
-| -u or --minio_username     | Username for S3/Minio server |
-| -e or --neo4j_endpoint     | Neo4j endpoint |
-| -v or --neo4j_port         | Port for Neo4j container. Default is 7687 |
-| -w or --neo4j_password     | Password for Neo4j container |
-| -n or --neo4j_username     | Username for Neo4j container |
-| -t or --test_name          | Name of test to run [OpsIOCoordinatorTest, Neo4JE2ETest, Neo4jBackendTest, NeoHandlerTest] |
+| Flag                     | Description |
+| ------------------------ | ----------- |
+| -h, --help               | Print this help message |
+| -a, --minio_port         | API Port for S3/Minio server. Default is 9000 |
+| -c, --minio_console_port | Console Port for S3/Minio server. Default is 9001 |
+| -p, --minio_password     | Password for S3/Minio server |
+| -u, --minio_username     | Username for S3/Minio server |
+| -e, --neo4j_endpoint     | Neo4j endpoint |
+| -v, --neo4j_port         | Port for Neo4j container. Default is 7687 |
+| -w, --neo4j_password     | Password for Neo4j container |
+| -n, --neo4j_username     | Username for Neo4j container |
+| -t, --test_name          | Name of test to run [OpsIOCoordinatorTest, Neo4JE2ETest, Neo4jBackendTest, NeoHandlerTest] |
 
 <br>
 

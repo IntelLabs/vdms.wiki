@@ -23,6 +23,7 @@ All the parameters in the configuration file are optional, as VDMS has default v
 | descriptors_path | Path to folder where descriptors will be stored | descriptors (db/descriptors) |
 | endpoint_override | Server address (including scheme and port number) to override the S3 storage address server. This parameter is valid when the "storage_type" parameter is set to "aws" value and "use_endpoint" parameter is set to true. | `http://127.0.0.1:9000` when "use_endpoint" parameter is set to true and the "storage_type" parameter is set to "aws" |
 | expiration_time | Time interval (in seconds) to automatically delete entries | |
+| k8s_container | Boolean whether to use Kubernetes orchestration | false |
 | images_path | Path to folder where images (all formats) will be stored | images (db/images) |
 | max_simultaneous_clients | Number of max simultaneous connections open| 500 |
 | pmgd_path | Path to folder where PMGD graph will be stored | db |
@@ -46,6 +47,9 @@ All the parameters in the configuration file are optional, as VDMS has default v
 // Sets database paths and other parameters
 {
     "port": 55555,
+   "cert_file": "cert.pem",
+   "key_file": "key.pem",
+   "ca_file": "ca.pem",
     "autoreplicate_interval":-1, // it should be > 0
     "unit":"s",
     "max_simultaneous_clients": 100,
@@ -57,6 +61,7 @@ All the parameters in the configuration file are optional, as VDMS has default v
     "more-info": "github.com/IntelLabs/vdms",
     "use_endpoint": false, // storage_type is set to local
     "endpoint_override": "http://127.0.0.1:9000",// Format "scheme://ip:port"
+    "k8s_container": false,
     "proxy_host": "a.proxy.from.intel.com",
     "proxy_port": 912,
     "proxy_scheme": "http", // [http|https] valid values,

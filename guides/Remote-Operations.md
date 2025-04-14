@@ -8,13 +8,14 @@ This submodule is required to execute a VDMS operation on a remote server using 
     - imutils
     - numpy
     - opencv-python-headless
+    - pillow
     - sk-video
 
 ## Operation Definition
 Any operation can be added to the module by creating a Python file of the same **_name_** and adding it to the `functions` folder. The input will be an image along with operation parameters and the output will be an OpenCV matrix. Any operation file should follow the following setup to define a `run` function that the API endpoint will use;
 ```
 def run(ipfilename, format, options, tmp_dir_path=""):
-    
+
     # ipfilename: Name of the input file to be read from
     # format: Format of the input file
     # options Any inputs that the UDF will require from the client
@@ -105,7 +106,7 @@ def run(ipfilename, format, options, tmp_dir_path=""):
     global car_cascade_src
 
     img = cv2.imread(ipfilename)
-    
+
     # These lines
     # represent the
     # code logic

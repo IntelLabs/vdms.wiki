@@ -1,7 +1,6 @@
 # NeoAddDescriptorSet Command
 
 ***WIP: Updating for v2.11.0***
-NeoAddDescriptorSet ...
 
 Note this is largely the same as the legacy DescriptorSet, however we do not support metadata links for Neo4J as of yet.
 
@@ -11,14 +10,14 @@ create a DescriptorSet and insert multiple descriptors obtained by using
 OpenFace (128 dimensions), and then index and perform matching operations over
 those descriptors.
 
-This command always conditionally adds a new DescriptorSet with a given name, 
+This command always conditionally adds a new DescriptorSet with a given name,
 i.e., will only add a new DescriptorSet if and only if that set does not exist.
 This command expects the dimensionality to be specified to create the
 appropriate structures on the system and to check later that added descriptors
 are of the same dimensionality.
 
 This command optionally allows the user to specify the metric that will be
-used for indexing and matching operations, as well as the underlying 
+used for indexing and matching operations, as well as the underlying
 engine.
 
 Properties can be added to the DescriptorSet.

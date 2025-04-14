@@ -12,7 +12,6 @@ We can perform queries to find descriptors that have some specific properties. W
 
 ### Blocks
 
-* [optional] properties
 * [optional] constraints
 * [optional] results
 
