@@ -95,7 +95,6 @@ Query
   * [FindFrames](FindFrames)
   * [FindImage](FindImage)
   * [FindVideo](FindVideo)
-  * [NeoClassifyDescriptor](NeoClassifyDescriptor)
   * [NeoFind](NeoFind)
   * [NeoFindDescriptor](NeoFindDescriptor)
   * [NeoFindDescriptorSet](NeoFindDescriptorSet)
