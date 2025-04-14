@@ -1,53 +1,53 @@
-[Home](/Home.md)
+[Home](Home)
 
 ## Getting Started
 
-[Docker](/Docker.md)
+[Docker](Docker)
 
-[Installation](/Install.md)
+[Installation](Install)
 
-[VDMS Mutual TLS Support](/guides/VDMS-mTLS-Support.md)
+[VDMS Mutual TLS Support](VDMS-mTLS-Support)
 
 
 ## Guides
 
-[Auto-Deletion of Expired Data](/guides/Auto-Deletion-of-Expired-Data.md)
+[Auto-Deletion of Expired Data](Auto-Deletion-of-Expired-Data)
 
-[Backup and Restoring Options](/guides/VDMS-Backup-and-Restoring-Options.md)
+[Backup and Restoring Options](VDMS-Backup-and-Restoring-Options)
 
-[CSV Plugin for C++ Client](/guides/CSV-Plugin-for-C++-Client.md)
+[CSV Plugin for C++ Client](CSV-Plugin-for-C%2B%2B-Client)
 
-[Custom VCL Image Operations](/guides/Custom-VCL-Image-Manipulation-Functions.md)
+[Custom VCL Image Operations](Custom-VCL-Image-Manipulation-Functions)
 
-[Deletion Capabilities](/guides/Deletion-Capabilities.md)
+[Deletion Capabilities](Deletion-Capabilities)
 
-[Descriptors Memory Usage](/guides/Descriptor-Memory-Usage.md)
+[Descriptors Memory Usage](Descriptor-Memory-Usage)
 
-[Descriptors Tutorial](/guides/Descriptors-Tutorial.md)
+[Descriptors Tutorial](Descriptors-Tutorial)
 
-[Dynamically Add Metadata](/guides/Dynamic-Metadata.md)
+[Dynamically Add Metadata](Dynamic-Metadata)
 
-[FLINNG Library and Performance](/guides/FLINNG-Library-and-Performance.md)
+[FLINNG Library and Performance](FLINNG-Library-and-Performance)
 
-[Images Example](/guides/Images-Example.md)
+[Images Example](Images-Example)
 
-[Kafka Connectors for VDMS](/guides/Run-Kafka-VDMS-Example.md)
+[Kafka Connectors for VDMS](Run-Kafka-VDMS-Example)
 
-[Kubernetes Orchestration in VDMS](/guides/Kubernetes-Orchestration.md)
+[Kubernetes Orchestration in VDMS](Kubernetes-Orchestration)
 
-[Neo4j based Scale Out](/guides/Neo4J-Based-Scale-Out-VDMS.md)
+[Neo4j based Scale Out](Neo4J‐Based‐Scale‐Out‐VDMS)
 
-[Query Handler Development](/guides/Query-Handler-Development.md)
+[Query Handler Development](Query-Handler-Development)
 
-[Remote Operations](/guides/Remote-Operations.md)
+[Remote Operations](Remote-Operations)
 
-[Remote Storage in VDMS](/guides/Remote-Storage-in-VDMS.md)
+[Remote Storage in VDMS](Remote-Storage-in-VDMS)
 
-[Simple Example](/guides/Simple-Example.md)
+[Simple Example](Simple-Example)
 
-[Timing Capability](/guides/Timing-Capability.md)
+[Timing Capability](Timing-Capability)
 
-[User Defined Operations](/guides/User-Defined-Operations.md)
+[User Defined Operations](User-Defined-Operations)
 
 
 ## API (v2.0.0++)
