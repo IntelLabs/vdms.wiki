@@ -23,11 +23,19 @@ All the parameters in the configuration file are optional, as VDMS has default v
 | descriptors_path | Path to folder where descriptors will be stored | descriptors (db/descriptors) |
 | endpoint_override | Server address (including scheme and port number) to override the S3 storage address server. This parameter is valid when the "storage_type" parameter is set to "aws" value and "use_endpoint" parameter is set to true. | `http://127.0.0.1:9000` when "use_endpoint" parameter is set to true and the "storage_type" parameter is set to "aws" |
 | expiration_time | Time interval (in seconds) to automatically delete entries | |
-| k8s_container | Boolean whether to use Kubernetes orchestration | false |
+| flinng_cells_per_row | For the FLINNG indexing for descriptors, controls the number of bits in the distance sensitive LSH vector for each row| 1000 |
+| flinng_hashes_per_table | For the FLINNG indexing for descriptors, controls the number of hash functions to be used per table for group testing| 12 |
+| flinng_num_hash_tables | For the FLINNG indexing for descriptors, controls the number of hash tables (permutations) to be used for the dataset for group testing| 10 |
+| flinng_num_rows | For the FLINNG indexing for descriptors, controls the number of distance sensitive LSH vectors | 3 |
+| hnsw_efConstruction | For the HNSW indexing for descriptors, controls the breadth of the search during the index construction phase| 96 |
+| hnsw_efsearch | For the HNSW indexing for descriptors, controls the breadth of the search during the search query| 64 |
+| hnsw_M | For the HNSW indexing for descriptors, controls the maximum number of neighbors that each descriptor can have at each layer| 48 |
 | images_path | Path to folder where images (all formats) will be stored | images (db/images) |
+| ivf_nlist | For the IVF FLAT indexing for descriptors, specify the number of partitions to create using the k-means algorithm| 16 |
+| k8s_container | Boolean whether to use Kubernetes orchestration | false |
 | max_simultaneous_clients | Number of max simultaneous connections open| 500 |
-| pmgd_path | Path to folder where PMGD graph will be stored | db |
 | pmgd_num_allocators | Number of allocators when creating a new PMGD graph (this will only be used when creating a new graph, and ignored if the graph already exist) | 1 |
+| pmgd_path | Path to folder where PMGD graph will be stored | db |
 | port | TCP port for incoming connections| 55555 |
 | proxy_host | Address of the proxy (optional). Example: "a.proxy.from.intel.com" | |
 | proxy_port | Port number of the proxy. This parameter is needed when "proxy_host" parameter is set | |
@@ -38,14 +46,6 @@ All the parameters in the configuration file are optional, as VDMS has default v
 | tmp_path| Path to the temporary directory (optional) | `/tmp/tmp` |
 | unit | Unit of the `autoreplicate_interval` variable. Accepted values: `h` (hour), `m` (minute), or `s` (seconds) | s |
 | use_endpoint | Boolean whether to use an AWS storage mocking server (MinIO). This parameter is valid when the "storage_type" parameter is set to "aws" value | false |
-| flinng_num_rows | For the FLINNG indexing for descriptors, controls the number of distance sensitive LSH vectors | 3 |
-| flinng_cells_per_row | For the FLINNG indexing for descriptors, controls the number of bits in the distance sensitive LSH vector for each row| 1000 |
-| flinng_num_hash_tables | For the FLINNG indexing for descriptors, controls the number of hash tables (permutations) to be used for the dataset for group testing| 10 |
-| flinng_hashes_per_table | For the FLINNG indexing for descriptors, controls the number of hash functions to be used per table for group testing| 12 |
-| ivf_nlist | For the IVF FLAT indexing for descriptors, specify the number of partitions to create using the k-means algorithm| 16 |
-| hnsw_efsearch | For the HNSW indexing for descriptors, controls the breadth of the search during the search query| 64 |
-| hnsw_efConstruction | For the HNSW indexing for descriptors, controls the breadth of the search during the index construction phase| 96 |
-| hnsw_M | For the HNSW indexing for descriptors, controls the maximum number of neighbors that each descriptor can have at each layer| 48 |
 
 
 ## Config File Example
