@@ -1,5 +1,3 @@
-***WIP: Updating for v2.11.0 ***
-
 # VDMS Test Suite
 After you are ready for commit, run the tests from the tests folder.
 Make sure all the tests passes, if not, please fix the code, or the failing tests, or contact the person who wrote the test for help.

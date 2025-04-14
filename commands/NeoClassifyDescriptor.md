@@ -1,8 +1,8 @@
 # NeoClassifyDescriptor Command
 
-***WIP: Updating for v2.11.0***
+***WIP: Support in future release***
 
-Note: This is largely the same as the legacy ClassifyDescriptor command.
+***Note:*** This is largely the same as the legacy ClassifyDescriptor command.
 
 When a new feature vector is extracted from an image, a query to VDMS can be issued to classify that feature vector based on the indexed features in VDMS. VDMS can respond to the query with the label associated with that descriptor.
 

@@ -1,8 +1,6 @@
 # NeoAddDescriptorSet Command
 
-***WIP: Updating for v2.11.0***
-
-Note this is largely the same as the legacy DescriptorSet, however we do not support metadata links for Neo4J as of yet.
+***Note:*** This is largely the same as the legacy DescriptorSet, however we do not support metadata links for Neo4J as of yet.
 
 A DescriptorSet is a group of descriptors with a fixed number of dimensions that are
 the result of the same algorithm for feature extraction. For instance, we can

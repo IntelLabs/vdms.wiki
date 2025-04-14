@@ -1,8 +1,6 @@
 # NeoFindDescriptor Command
 
-***WIP: Updating for v2.11.0***
-
-Note this is largely the same as the legacy FindDescriptor call however does not currently support links through the _ref block.
+***Note:*** This is largely the same as the legacy FindDescriptor call however does not currently support links through the _ref block.
 
 We can perform queries to find descriptors that have some specific properties. We can also perform queries to find descriptors that are similar to some "query" descriptor. Descriptor blob(s) are returned unless "blob" is explicitly set to false in the "results" block (please see "results" block).
 

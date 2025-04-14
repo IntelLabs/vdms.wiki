@@ -1,8 +1,6 @@
 # NeoAddDescriptor Command
 
-***WIP: Updating for v2.11.0***
-
-Note: This is largely the same as the legacy AddDescriptor command, but does not support metadata links (_ref) as of yet.
+***Note:*** This is largely the same as the legacy AddDescriptor command, but does not support metadata links (_ref) as of yet.
 
 VDMS natively supports high-dimensional feature vector operations allowing efficient similarity searches, particularly useful in ML pipelines. Feature vectors or descriptors are intermediate results of various machine learning or computer vision algorithms when run on visual data. These vectors can be labeled and classified to build search indexes. VDMS does not extract descriptors but once they are available, it can store, index, and search for similarity.
 
