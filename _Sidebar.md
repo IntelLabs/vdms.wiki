@@ -35,7 +35,7 @@
 
 [Kubernetes Orchestration in VDMS](Kubernetes-Orchestration)
 
-[Neo4j based Scale Out](Neo4J‐Based‐Scale‐Out‐VDMS)
+[Neo4j based Scale Out](Neo4J-Based-Scale-Out-VDMS)
 
 [Query Handler Development](Query-Handler-Development)
 
