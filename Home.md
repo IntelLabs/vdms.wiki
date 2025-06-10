@@ -1,4 +1,6 @@
-# VDMS: Your Favorite Visual Data Management System
+Wiki has moved to https://intellabs.github.io/vdms/.
+
+<!-- # VDMS: Your Favorite Visual Data Management System
 
 VDMS is a storage solution for efficient access of big-”visual”-data that aims
 to achieve cloud scale by searching for relevant visual data via visual
@@ -56,4 +58,4 @@ HotStorage @ ATC 2017 | [Paper](https://www.usenix.org/conference/hotstorage17/p
 
 - **Open Visual Cloud:** VDMS is used as a meta data store in a [Video Curation sample application](https://github.com/OpenVisualCloud/Video-Curation-Sample)
  and a [Streaming Video Curation sample application](https://github.com/IntelLabs/Video-Curation-Sample-DEV).
-
+ -->
